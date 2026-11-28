@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { BookOpen, Megaphone, PenLine, Store } from "lucide-react";
 import type { ReactNode } from "react";
+import { AccountMenu } from "./AccountMenu";
 import { Logo } from "./Logo";
 
 const nav = [
@@ -32,15 +33,19 @@ export function AppShell({ children }: { children: ReactNode }) {
             </Link>
           ))}
         </nav>
-        <div className="mt-auto m-3 rounded-xl border border-sidebar-border p-4 text-xs leading-relaxed opacity-80">
-          <BookOpen className="mb-2 size-4 text-sidebar-primary" />
-          Your projects are saved in this browser automatically.
+        <div className="mt-auto border-t border-sidebar-border p-4">
+          <AccountMenu />
+          <p className="mt-3 flex items-start gap-2 text-xs leading-relaxed opacity-60">
+            <BookOpen className="mt-0.5 size-3.5 shrink-0 text-sidebar-primary" />
+            Accounts and projects are saved in this browser only.
+          </p>
         </div>
       </aside>
 
       <div className="min-w-0">
         <header className="sticky top-0 z-20 flex items-center justify-between border-b bg-sidebar px-4 py-3 text-sidebar-accent-foreground md:hidden">
           <Logo />
+          <AccountMenu compact />
         </header>
         <main className="pb-24 md:pb-0">{children}</main>
         <nav
