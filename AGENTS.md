@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Frontend-only for now: app data persists in localStorage via src/lib/store.ts (useSyncExternalStore, empty server snapshot) — the user asked for no backend yet.
+- App shell (sidebar nav for Studio / Marketplace / Marketing) lives in src/components/AppShell.tsx, wrapped around <Outlet /> in __root.tsx — one shared layout.
