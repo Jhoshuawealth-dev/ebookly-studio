@@ -1,0 +1,2608 @@
+This is what we should build now, buuld only the frontend for this, dont remove or miss anything build it as I pasted it below: 
+
+
+EBOOOKLY — COMPLETE MASTER PRODUCT SPECIFICATION AND LOVABLE BUILD INSTRUCTIONS
+
+Official brand: Eboookly
+Official domain: https://eboookly.cc
+Brand tagline: Create. Publish. Sell. Grow.
+Primary positioning: The all-in-one AI-powered digital publishing ecosystem.
+This document is the authoritative product specification for building Eboookly.
+Treat every requirement, product decision, feature, business rule, pricing decision, user journey and technical requirement in this document as part of the intended product.
+Do not remove features, simplify the business model, change pricing, invent alternative commission structures, rename the products or reinterpret the platform into a different business.
+If a technical implementation requires a decision that has not been specified, explain the issue and propose a solution before making a decision that could change the business model.
+
+PART 1 — OFFICIAL BRAND IDENTITY
+
+1.1 Brand name
+
+The official brand is:
+EBOOOKLY
+Exact spelling: E-B-O-O-O-K-L-Y.
+Official website:
+https://eboookly.cc
+The correct brand spelling is Eboookly, not Ebookly.
+Use Eboookly consistently in:
+
+Logo and wordmark.
+
+Website navigation.
+
+Page titles.
+
+Product names.
+
+Dashboard interfaces.
+
+Emails.
+
+Notifications.
+
+Generated content.
+
+SEO metadata.
+
+Documentation.
+
+Marketing materials.
+
+Application configuration.
+
+Public URLs and links.
+
+Never use the incorrect spelling Ebookly in user-facing content.
+The canonical production domain is https://eboookly.cc.
+
+1.2 Brand positioning
+
+Eboookly is an all-in-one AI-powered ebook creation, publishing, marketplace and marketing platform.
+Its central promise is:
+Turn Your Ideas Into Professional Ebooks With AI.
+Its tagline is:
+Create. Publish. Sell. Grow.
+Eboookly enables individuals, authors, entrepreneurs, independent publishers, businesses and readers to participate in one connected digital publishing ecosystem.
+
+1.3 Official visual reference
+
+The supplied Eboookly graphical illustration is the official visual design reference.
+Use it as the visual foundation for the homepage and overall brand identity.
+Recreate the composition as a real responsive website.
+Do not simply place the image as a full-page background or use it as a static screenshot.
+Build the actual components represented in the illustration.
+Preserve:
+
+Purple and indigo brand identity.
+
+White and light lavender backgrounds.
+
+Purple open-book logo concept.
+
+Premium typography.
+
+Central laptop showcase.
+
+Four product feature cards.
+
+Revenue streams section.
+
+Platform benefits.
+
+Final CTA.
+
+Clean, premium digital publishing appearance.
+
+1.4 Design system
+
+Use:
+
+Rich purple as the primary brand color.
+
+Deep indigo as a secondary color.
+
+Violet gradients as controlled accents.
+
+White and pale lavender surfaces.
+
+Modern, bold and readable typography.
+
+Rounded cards and buttons.
+
+Soft purple shadows.
+
+Subtle borders.
+
+Professional iconography.
+
+Clean spacing.
+
+Responsive layouts.
+
+Subtle animations and hover states.
+
+Avoid generic SaaS templates, excessive gradients, visual clutter, inconsistent icons and unnecessary decoration.
+
+PART 2 — WHAT EBOOOKLY IS
+
+Eboookly is one integrated digital publishing ecosystem containing four connected products.
+
+Eboookly Studio.
+
+Eboookly Marketplace.
+
+Eboookly Marketing Studio.
+
+Eboookly AI Ebook Factory.
+
+These are not four separate applications.
+They share:
+
+One unified account system.
+
+One user identity.
+
+One publishing infrastructure.
+
+One connected book catalogue.
+
+Shared file storage.
+
+Shared payment infrastructure where appropriate.
+
+Shared AI infrastructure.
+
+Shared notifications.
+
+Connected analytics.
+
+Shared security and permissions.
+
+Users should be able to move naturally between the products.
+A user can be a reader, author, creator, vendor and publisher using one account, subject to the relevant access requirements.
+
+2.1 The central Eboookly journey
+
+A user should be able to:
+
+Discover a book idea.
+
+Research the topic.
+
+Create a professional ebook.
+
+Generate and edit chapters.
+
+Design a cover.
+
+Format the manuscript.
+
+Export a PDF or EPUB.
+
+Submit the book for marketplace publication.
+
+Sell the book.
+
+Market the book.
+
+Track sales and performance.
+
+Grow a publishing business.
+
+Independent authors must also be able to skip the creation process and upload ebooks they have already created elsewhere.
+Readers must be able to discover and purchase ebooks without purchasing a creation subscription.
+Eboookly must also produce and sell its own books through its internal AI Ebook Factory.
+
+PART 3 — THE FOUR CORE PRODUCTS
+
+3. EBOOOKLY STUDIO
+
+Eboookly Studio is the AI-powered ebook creation and publishing workspace.
+Its purpose is to help beginners and professional creators produce high-quality digital books.
+
+3.1 AI ebook generator
+
+Allow users to provide:
+
+Topic or idea.
+
+Target audience.
+
+Book purpose.
+
+Writing style.
+
+Tone.
+
+Language.
+
+Desired length.
+
+Additional instructions.
+
+The AI should:
+
+Understand the topic.
+
+Identify the target audience.
+
+Suggest professional titles.
+
+Generate subtitles.
+
+Conduct relevant research.
+
+Propose a detailed table of contents.
+
+Create chapter descriptions.
+
+Present the outline for approval.
+
+The user must approve or edit the outline before full chapter generation.
+AI must not automatically take control of the author's project.
+
+3.2 AI research assistant
+
+Provide:
+
+Topic research.
+
+Research summaries.
+
+Supporting sources.
+
+Relevant statistics.
+
+Examples and case studies.
+
+Conflicting-claim identification.
+
+Unsupported-claim warnings.
+
+Research organization.
+
+Reference management.
+
+Distinguish verified sources from AI-generated suggestions.
+Never invent citations or represent unverified information as verified research.
+
+3.3 AI chapter generation
+
+Support generation of:
+
+Introduction.
+
+Chapters.
+
+Sections.
+
+Subsections.
+
+Examples.
+
+Case studies.
+
+Exercises.
+
+Checklists.
+
+FAQs.
+
+Conclusion.
+
+Glossary.
+
+References.
+
+Generate chapters individually.
+Save successful outputs incrementally so a failed chapter does not require the whole ebook to be regenerated.
+
+3.4 Ebook editor
+
+Create a professional manuscript editor.
+Features:
+
+Direct text editing.
+
+AI rewriting.
+
+Grammar correction.
+
+Readability improvements.
+
+Expand content.
+
+Shorten content.
+
+Change writing tone.
+
+Regenerate selected sections.
+
+Add images.
+
+Add captions.
+
+Headings and subheadings.
+
+Formatting controls.
+
+Autosave.
+
+Version history.
+
+Undo and redo.
+
+The author must retain control of the manuscript.
+
+3.5 AI cover designer
+
+Allow users to:
+
+Generate ebook covers.
+
+Enter title and subtitle.
+
+Select genres.
+
+Select design styles.
+
+Customize colors.
+
+Customize typography.
+
+Add author names.
+
+Upload images.
+
+Edit and regenerate covers.
+
+Preview 3D book mockups.
+
+3.6 Formatting and exports
+
+Support:
+
+Professional ebook formatting.
+
+Chapter numbering.
+
+Table of contents.
+
+Page numbering where appropriate.
+
+Headers and footers where appropriate.
+
+Images and captions.
+
+Consistent typography.
+
+PDF export.
+
+EPUB export.
+
+Preview before export.
+
+Preserve formatting across supported export formats.
+
+3.7 Quality assurance
+
+Assess:
+
+Completeness.
+
+Accuracy concerns.
+
+Readability.
+
+Repetition.
+
+Chapter consistency.
+
+References.
+
+Formatting.
+
+Originality and similarity indicators.
+
+Copyright concerns.
+
+Practical usefulness.
+
+Generate actionable quality reports.
+Do not claim that automated originality checks guarantee legal originality.
+
+3.8 Manuscript uploads
+
+Support suitable document uploads, including:
+
+DOCX.
+
+PDF.
+
+Validate file types, size and content.
+Allow users to import existing manuscripts into the editing workflow where supported.
+
+3.9 Ebook library
+
+Every user should have a personal project library.
+Statuses:
+
+Draft.
+
+Generating.
+
+Completed.
+
+Pending review.
+
+Published.
+
+Rejected.
+
+Requires revision.
+
+Archived.
+
+PART 4 — EBOOOKLY MARKETPLACE
+
+4. MULTI-VENDOR DIGITAL EBOOK MARKETPLACE
+
+The Eboookly Marketplace is a digital bookstore where independent authors, publishers and creators can sell ebooks.
+The marketplace must not be restricted to books generated using Eboookly Studio.
+Independent vendors must be able to upload books created using other tools, including Word, Canva, Adobe InDesign and similar software.
+
+4.1 Reader experience
+
+Readers must be able to:
+
+Browse ebooks.
+
+Search by title.
+
+Search by author.
+
+Search by keyword.
+
+Browse categories.
+
+Filter by price.
+
+Sort by popularity.
+
+Sort by newest.
+
+Sort by rating.
+
+View product details.
+
+Preview books.
+
+Purchase books.
+
+Access their library.
+
+Download authorized books.
+
+Leave reviews.
+
+Give ratings.
+
+Save favourites.
+
+View purchase history.
+
+Access receipts.
+
+4.2 Marketplace categories
+
+Provide configurable categories, initially including:
+
+Business.
+
+Technology.
+
+Education.
+
+Health and wellness.
+
+Finance.
+
+Self-development.
+
+Fiction.
+
+Lifestyle.
+
+Marketing.
+
+Religion and spirituality.
+
+Allow the platform's permitted publishing team to add, edit and manage categories.
+
+4.3 Book product pages
+
+Each listing must include:
+
+Cover.
+
+Title.
+
+Subtitle.
+
+Author.
+
+Description.
+
+Category.
+
+Price.
+
+Rating.
+
+Reviews.
+
+Preview.
+
+Purchase button.
+
+Related books.
+
+Vendor or publisher information.
+
+4.4 Vendor registration
+
+Users must be able to apply to become vendors.
+Vendor onboarding should collect the necessary profile, business and payout information, subject to eligibility and applicable compliance checks.
+An independent vendor must not be required to purchase an Eboookly creation subscription simply to sell an existing ebook.
+
+4.5 Vendor storefronts
+
+Every approved vendor receives a dedicated public storefront.
+Example:
+https://eboookly.cc/store/johnsmith
+Storefront features:
+
+Logo.
+
+Banner.
+
+Vendor name.
+
+Biography.
+
+Store description.
+
+Social links.
+
+Published ebooks.
+
+Categories.
+
+Ratings.
+
+Reviews.
+
+4.6 Vendor business dashboard
+
+Build a dedicated vendor dashboard with:
+
+Overview.
+
+My Books.
+
+Add New Book.
+
+Storefront.
+
+Orders.
+
+Customers.
+
+Earnings.
+
+Withdrawals.
+
+Promotions.
+
+Reviews.
+
+Marketing.
+
+Analytics.
+
+Settings.
+
+Overview
+
+Display relevant business metrics:
+
+Total sales.
+
+Total orders.
+
+Revenue.
+
+Pending earnings.
+
+Available earnings.
+
+Published books.
+
+Book views.
+
+Sales performance.
+
+My Books
+
+Allow vendors to:
+
+Upload books.
+
+Edit metadata.
+
+Update pricing.
+
+Manage covers.
+
+View publication status.
+
+View approval feedback.
+
+Resubmit revised books.
+
+Archive permitted listings.
+
+Orders
+
+Display:
+
+Order details.
+
+Purchased products.
+
+Purchase dates.
+
+Order statuses.
+
+Transaction references.
+
+Relevant customer information.
+
+Customers
+
+Allow access only to information vendors are legally and operationally permitted to view.
+
+Earnings
+
+Display:
+
+Gross sales.
+
+Eboookly commission.
+
+Processing fees where applicable.
+
+Refund adjustments.
+
+Pending earnings.
+
+Available earnings.
+
+Withdrawals
+
+Allow vendors to:
+
+Manage payout methods.
+
+Request withdrawals.
+
+View payout statuses.
+
+View payout history.
+
+4.7 Book approval workflow
+
+The book submission process must be:
+
+Vendor uploads the ebook and cover.
+
+Vendor provides title, description, category and price.
+
+System validates files and metadata.
+
+Vendor submits the book.
+
+Editorial reviewer evaluates the submission.
+
+Reviewer approves, rejects or requests revisions.
+
+Approved books become publicly available.
+
+Store approval history and rejection reasons.
+Never publish a vendor submission automatically merely because the upload succeeded.
+
+PART 5 — EBOOOKLY MARKETING STUDIO
+
+5. AI MARKETING AND CONTENT GROWTH PLATFORM
+
+Marketing Studio helps authors, vendors and eligible users promote their books and publishing businesses.
+
+5.1 AI Article Writer
+
+Generate:
+
+Article ideas.
+
+Research.
+
+Outlines.
+
+Full articles.
+
+SEO titles.
+
+Meta descriptions.
+
+Keywords.
+
+Featured image suggestions.
+
+Internal links.
+
+Calls to action.
+
+Allow users to connect articles to their books and storefronts.
+
+5.2 Blog publishing
+
+Support:
+
+Article creation.
+
+Editing.
+
+Images.
+
+Categories.
+
+SEO metadata.
+
+Drafts.
+
+Scheduling.
+
+Publishing.
+
+Book links.
+
+Storefront links.
+
+5.3 Social media content generation
+
+Target:
+
+Instagram.
+
+Facebook.
+
+TikTok.
+
+LinkedIn.
+
+X.
+
+Pinterest.
+
+Generate:
+
+Captions.
+
+Hashtags.
+
+Carousel content.
+
+Promotional graphics.
+
+Video scripts.
+
+Short-form video ideas.
+
+Book launch announcements.
+
+Product promotion content.
+
+Calls to action.
+
+Content must be adapted to each platform.
+
+5.4 Social account integrations
+
+Allow users to connect supported accounts through official OAuth APIs.
+Store access tokens securely on the backend.
+Only implement publishing features supported by the relevant platform APIs.
+Do not use unofficial browser automation or promise unsupported social publishing capabilities.
+
+5.5 Publishing modes
+
+Provide three modes:
+Manual: The user creates and publishes content themselves.
+Approval: AI creates content and waits for the user's approval.
+Automatic: Pre-approved content rules, schedules and limits control publishing.
+Automatic mode must include:
+
+Topic restrictions.
+
+Scheduling rules.
+
+Content limits.
+
+Approval settings.
+
+Pause controls.
+
+Disconnect controls.
+
+5.6 Content calendar
+
+Provide:
+
+Daily view.
+
+Weekly view.
+
+Monthly view.
+
+Drafts.
+
+Pending approvals.
+
+Scheduled content.
+
+Published content.
+
+Failed content.
+
+Users must be able to edit, reschedule, delete and retry posts.
+
+5.7 Marketing campaigns
+
+Allow campaigns for:
+
+Ebook launches.
+
+Discounts.
+
+Store promotions.
+
+Author branding.
+
+Seasonal promotions.
+
+Audience growth.
+
+AI should be able to propose:
+
+Campaign strategy.
+
+Target audience.
+
+Articles.
+
+Captions.
+
+Graphics.
+
+Video scripts.
+
+Hashtags.
+
+Calls to action.
+
+Publishing calendar.
+
+5.8 Marketing analytics
+
+Where data is available, track:
+
+Content generated.
+
+Content published.
+
+Publishing failures.
+
+Impressions.
+
+Engagement.
+
+Website visits.
+
+Ebook views.
+
+Campaign clicks.
+
+Attributed sales.
+
+Top-performing content.
+
+Never fabricate analytics or display simulated figures as real performance.
+
+PART 6 — EBOOOKLY AI EBOOK FACTORY
+
+6. INTERNAL EBOOOKLY-OWNED PUBLISHING BUSINESS
+
+Eboookly must operate as a publisher in addition to being a publishing technology platform.
+The AI Ebook Factory is the internal production engine responsible for creating books owned by Eboookly.
+These books must be kept separate from independent vendor books.
+
+6.1 Market discovery
+
+Identify possible publishing opportunities using:
+
+Search trends.
+
+Common questions.
+
+Audience problems.
+
+Topic demand.
+
+Competition.
+
+Content gaps.
+
+Commercial potential.
+
+6.2 Opportunity validation
+
+Evaluate:
+
+Audience need.
+
+Topic usefulness.
+
+Competition.
+
+Existing alternatives.
+
+Market relevance.
+
+Commercial potential.
+
+6.3 Research and production
+
+Generate:
+
+Research.
+
+Titles.
+
+Outlines.
+
+Chapters.
+
+Examples.
+
+References.
+
+Cover designs.
+
+Professional formatting.
+
+6.4 Quality assurance
+
+Check:
+
+Accuracy concerns.
+
+Completeness.
+
+Readability.
+
+Originality indicators.
+
+Repetition.
+
+References.
+
+Formatting.
+
+Practical usefulness.
+
+6.5 Editorial approval
+
+Human editorial approval is mandatory.
+AI must never publish an Eboookly-owned publication without the required human approval.
+
+6.6 Publishing and marketing
+
+Approved books are published under Eboookly's own publisher identity.
+Use Marketing Studio to promote the publications.
+
+6.7 Production target
+
+The operational target is one new Eboookly-owned ebook every 72 hours, subject to research, quality and editorial approval.
+Quality takes priority over meeting this target.
+
+6.8 Ownership separation
+
+Eboookly-owned publications must have separate:
+
+Ownership records.
+
+Publisher identity.
+
+Book records.
+
+Financial reporting.
+
+Sales records.
+
+Revenue classification.
+
+Do not classify Eboookly-owned book sales as third-party vendor commission.
+
+PART 7 — SUBSCRIPTION AND PRICING MODEL
+
+7. OFFICIAL SUBSCRIPTION PLANS
+
+The following monthly prices are fixed business decisions.
+PlanMonthly priceFree$0Personal$9.99Business$15.99Creator$29.99 
+Do not change these prices.
+
+7.1 Free
+
+Includes:
+
+Limited AI credits.
+
+Limited ebook creation.
+
+AI outlines.
+
+AI drafts.
+
+Save projects.
+
+Preview ebooks.
+
+Browse marketplace.
+
+Does not include complete PDF or EPUB export.
+
+7.2 Personal — $9.99/month
+
+Includes:
+
+Everything in Free.
+
+AI ebook creation.
+
+Chapter generation.
+
+AI editing and rewriting.
+
+Cover design.
+
+PDF export.
+
+EPUB export.
+
+Basic research.
+
+Personal library.
+
+Basic quality checks.
+
+Personal-use export rights.
+
+7.3 Business — $15.99/month
+
+Includes:
+
+Everything in Personal.
+
+Higher AI usage allowance.
+
+More projects.
+
+Business ebooks and documents.
+
+Brand templates.
+
+Custom logos and colors.
+
+Advanced research.
+
+Enhanced formatting.
+
+Enhanced cover tools.
+
+Commercial-use export rights under the applicable license.
+
+Basic vendor dashboard.
+
+Marketplace selling tools.
+
+Orders and sales management.
+
+Basic analytics.
+
+Promotions.
+
+7.4 Creator — $29.99/month
+
+Includes:
+
+Everything in Business.
+
+Higher AI usage allowance.
+
+More projects.
+
+Advanced research.
+
+Premium editing.
+
+Premium formatting.
+
+Advanced storefront customization.
+
+Full vendor dashboard.
+
+Advanced marketplace publishing tools.
+
+Sales and revenue analytics.
+
+AI marketing campaigns.
+
+AI article writer.
+
+Social media content generation.
+
+Social account connections.
+
+Content scheduling.
+
+Supported automatic publishing.
+
+Advanced SEO.
+
+Priority support.
+
+7.5 Subscription rules
+
+Subscriptions govern access to creation and marketing functionality.
+They do not change the marketplace commission.
+Do not advertise unlimited AI without a sustainable cost model.
+Make usage allowances configurable:
+
+AI credits.
+
+Project limits.
+
+Storage limits.
+
+Connected social accounts.
+
+Other usage restrictions.
+
+Enforce entitlements server-side.
+Marketplace buyers do not need a creation subscription.
+Independent vendors do not need a creation subscription simply to sell existing books.
+
+PART 8 — MARKETPLACE COMMISSION
+
+8. ONE STANDARD 10% COMMISSION
+
+This is a fixed and non-negotiable business rule.
+Eboookly charges one standard commission of 10% on every eligible successful third-party marketplace ebook sale.
+There are:
+
+No tiered commissions.
+
+No subscription-based commission discounts.
+
+No special vendor percentages.
+
+No discounted commission for Creator users.
+
+No difference based on whether an ebook was created using Eboookly.
+
+Every eligible vendor pays the same standard 10%.
+
+8.1 Example
+
+A customer buys an ebook for $50.
+
+Customer pays: $50.
+
+Eboookly commission: $5.
+
+Vendor proceeds: $45 before applicable adjustments.
+
+Processing fees, taxes, refunds and chargebacks must be accounted for transparently.
+
+8.2 Commission rules
+
+Free downloads do not generate commission.
+
+Refunds and chargebacks require corresponding financial reversals.
+
+Record the commission rate at the time of purchase.
+
+Historical transactions must retain their original commission rate.
+
+A future commission change applies only to future eligible transactions.
+
+Never retroactively recalculate historical commission.
+
+Subscription revenue and marketplace commission revenue must be tracked separately.
+Eboookly-owned book revenue must also be separately identifiable.
+
+PART 9 — PAYMENTS AND FINANCIAL SYSTEM
+
+9. MARKETPLACE AND SUBSCRIPTION PAYMENTS
+
+Build a secure financial infrastructure supporting:
+
+Subscription checkout.
+
+Recurring billing where supported.
+
+Marketplace checkout.
+
+Shopping carts.
+
+Multi-vendor orders.
+
+Payment verification.
+
+Order allocation.
+
+Commission calculations.
+
+Vendor earnings.
+
+Pending balances.
+
+Available balances.
+
+Withdrawals.
+
+Payout history.
+
+Refunds.
+
+Chargebacks.
+
+Reconciliation.
+
+9.1 Multi-vendor checkout
+
+A single cart can contain books from multiple vendors.
+The system must allocate order items to the correct vendors.
+Calculate the 10% commission for each eligible third-party book sale.
+Eboookly-owned book sales must be classified separately.
+
+9.2 Payment providers
+
+Evaluate Paystack and Flutterwave.
+Verify:
+
+Country availability.
+
+International payments.
+
+Card payments.
+
+Recurring billing.
+
+Refunds.
+
+Payouts.
+
+Vendor settlement capabilities.
+
+Webhook support.
+
+Supported payment methods.
+
+Do not assume unsupported functionality.
+Use a payment-provider abstraction.
+
+9.3 Financial security
+
+Never trust frontend payment confirmation.
+All payment verification must happen server-side.
+Verify webhook signatures.
+Use idempotency for financial operations.
+Maintain an auditable financial ledger.
+Prevent duplicate charges, orders, commissions, withdrawals and refunds.
+
+PART 10 — ACCOUNTS AND ONBOARDING
+
+10. ONE UNIFIED ACCOUNT SYSTEM
+
+Eboookly must have one account system.
+Roles:
+
+Reader.
+
+Author.
+
+Creator.
+
+Vendor.
+
+Publisher.
+
+Editorial Reviewer.
+
+A single user can hold multiple roles.
+
+10.1 Onboarding
+
+Ask new users whether they want to:
+
+Create ebooks.
+
+Sell ebooks.
+
+Read and purchase ebooks.
+
+Build a publishing business.
+
+Configure their initial dashboard based on their answers.
+Users should be able to activate other eligible features later.
+
+10.2 Authentication
+
+Implement:
+
+Registration.
+
+Email verification.
+
+Login.
+
+Password recovery.
+
+Secure sessions.
+
+Profiles.
+
+Subscription details.
+
+Notifications.
+
+Settings.
+
+Use server-verified authentication and authorization.
+
+PART 11 — READER EXPERIENCE
+
+11. EBOOOKLY DIGITAL READING LIBRARY
+
+Readers should have:
+
+Personal library.
+
+Purchased books.
+
+Book previews.
+
+Authorized downloads.
+
+Purchase history.
+
+Order receipts.
+
+Saved favourites.
+
+Author profiles.
+
+Reviews and ratings.
+
+Recommendations.
+
+Marketplace buyers do not need an Eboookly creation subscription.
+Protect paid ebook files using private storage and secure download mechanisms.
+
+PART 12 — NOTIFICATIONS AND SUPPORT
+
+12. NOTIFICATION INFRASTRUCTURE
+
+Support in-app and email notifications for:
+
+Registration.
+
+Email verification.
+
+Subscription payments.
+
+Renewals.
+
+Expiry.
+
+AI completion.
+
+AI failure.
+
+Book submission.
+
+Book approval.
+
+Book rejection.
+
+Marketplace sales.
+
+Buyer purchases.
+
+Withdrawals.
+
+Refunds.
+
+Scheduled content.
+
+Failed social publishing.
+
+Provide notification preferences.
+
+12.1 Customer support
+
+Implement:
+
+Help centre.
+
+FAQs.
+
+Contact support.
+
+Support tickets.
+
+Ticket tracking.
+
+Email notifications.
+
+12.2 Legal pages
+
+Provide:
+
+Terms of Service.
+
+Privacy Policy.
+
+Cookie Policy.
+
+Subscription and Billing Policy.
+
+Vendor Agreement.
+
+Buyer Policy.
+
+Refund Policy.
+
+Copyright Policy.
+
+Acceptable Use Policy.
+
+Content Moderation Policy.
+
+Do not invent legal guarantees.
+
+PART 13 — WEBSITE ROUTES AND NAVIGATION
+
+13. PUBLIC WEBSITE
+
+The main domain must open to the Eboookly Studio homepage, not directly to the marketplace.
+Public navigation:
+
+Home.
+
+How It Works.
+
+Explore Marketplace.
+
+Pricing.
+
+Sign In.
+
+Get Started.
+
+Public routes:
+
+/
+
+/how-it-works
+
+/marketplace
+
+/marketplace/category/:slug
+
+/book/:slug
+
+/store/:username
+
+/pricing
+
+/login
+
+/signup
+
+/forgot-password
+
+All production public URLs must use the canonical domain:
+https://eboookly.cc
+
+13.1 USER AND STUDIO ROUTES
+
+/dashboard
+
+/studio
+
+/studio/create
+
+/studio/editor/:id
+
+/studio/my-books
+
+/studio/cover-designer
+
+/library
+
+/notifications
+
+/settings
+
+/pricing/subscription
+
+13.2 VENDOR ROUTES
+
+/vendor
+
+/vendor/books
+
+/vendor/orders
+
+/vendor/earnings
+
+/vendor/withdrawals
+
+/vendor/storefront
+
+/vendor/analytics
+
+Also provide vendor interfaces for:
+
+Adding books.
+
+Managing customers.
+
+Promotions.
+
+Reviews.
+
+Marketing.
+
+Settings.
+
+13.3 MARKETING ROUTES
+
+/marketing
+
+/marketing/articles
+
+/marketing/social
+
+/marketing/calendar
+
+/marketing/campaigns
+
+/marketing/accounts
+
+13.4 EBOOOKLY AI EBOOK FACTORY
+
+Create dedicated internal screens for:
+
+Opportunity discovery.
+
+Topic validation.
+
+Research.
+
+Book projects.
+
+Production.
+
+Quality reports.
+
+Editorial approval.
+
+Publishing.
+
+Performance monitoring.
+
+These are publishing operations, not independent vendor interfaces.
+
+PART 14 — HOMEPAGE DESIGN IMPLEMENTATION
+
+14. OFFICIAL EBOOOKLY HOMEPAGE
+
+The homepage must follow the supplied Eboookly illustration as closely as possible.
+
+14.1 Navigation
+
+Left:
+
+Eboookly logo.
+
+Eboookly wordmark.
+
+Center:
+
+Home.
+
+How It Works.
+
+Marketplace.
+
+Pricing.
+
+Right:
+
+Sign In.
+
+Get Started.
+
+14.2 Hero
+
+Display:
+EBOOOKLY
+Create • Publish • Sell • Grow
+Headline:
+Turn Your Ideas Into Professional Ebooks With AI.
+Supporting text:
+Create, design, publish and sell ebooks with one powerful platform.
+
+14.3 Laptop showcase
+
+Create a realistic laptop mockup centered in the hero.
+Its screen should show a miniature Eboookly Studio interface.
+Include:
+
+Eboookly navigation.
+
+Hero headline.
+
+Start Creating with AI.
+
+Explore Marketplace.
+
+Ebook covers.
+
+Digital book imagery.
+
+The laptop should be a showcase, not the entire website.
+
+14.4 Four feature cards
+
+Card 1 — Eboookly Studio:
+
+Create ebooks with AI.
+
+Generate ideas and outlines.
+
+Write and edit.
+
+Design covers.
+
+Export PDF and EPUB.
+
+Card 2 — Eboookly Marketplace:
+
+Buy and sell ebooks.
+
+Multi-vendor marketplace.
+
+Dedicated storefronts.
+
+10% commission.
+
+Secure checkout.
+
+Card 3 — Eboookly Marketing Studio:
+
+AI article writer.
+
+Social content.
+
+Campaigns.
+
+Content calendar.
+
+Analytics.
+
+Card 4 — Eboookly AI Ebook Factory:
+
+Discover opportunities.
+
+Research and create.
+
+Quality assurance.
+
+Editorial approval.
+
+Publish under Eboookly.
+
+On desktop, recreate the surrounding-card composition from the reference.
+On mobile, stack the cards without overlap.
+
+14.5 Revenue section
+
+Heading:
+Two Powerful Revenue Streams
+Left:
+Ebook Creation Subscriptions.
+
+Free — $0.
+
+Personal — $9.99/month.
+
+Business — $15.99/month.
+
+Creator — $29.99/month.
+
+Right:
+Marketplace Commission.
+10%
+One standard commission on every eligible marketplace sale.
+Keep these revenue streams visually separate.
+
+14.6 Benefits section
+
+Display five benefits:
+
+Read & Purchase Books.
+
+Vendor Dashboards & Analytics.
+
+Secure & Reliable.
+
+Your Content, Your Business.
+
+All-in-One Publishing Ecosystem.
+
+14.7 Final CTA
+
+Join Eboookly Today →
+Create. Publish. Profit.
+Link to /signup.
+
+14.8 Decorative elements
+
+Use appropriate book-themed decorations, including:
+
+Stacked books.
+
+Eboookly-branded mug.
+
+Subtle greenery.
+
+Glowing book illustrations.
+
+Soft purple lighting.
+
+Elegant shadows.
+
+Keep decoration secondary.
+
+14.9 Homepage functionality
+
+Implement real:
+
+Navigation.
+
+Signup links.
+
+Login links.
+
+Marketplace navigation.
+
+Pricing navigation.
+
+Responsive mobile menu.
+
+Feature cards.
+
+CTA links.
+
+Hover states.
+
+Do not claim that AI generation, payments, social publishing or backend functionality is operational unless actually implemented and connected.
+
+PART 15 — TECHNICAL ARCHITECTURE
+
+15. FRONTEND
+
+Use:
+
+React.
+
+TypeScript.
+
+Tailwind CSS.
+
+Reusable components.
+
+Accessible semantic HTML.
+
+Responsive layouts.
+
+SEO-friendly routing.
+
+Create reusable components for:
+
+EboooklyLogo.
+
+NavigationBar.
+
+HeroSection.
+
+LaptopShowcase.
+
+StudioFeatureCard.
+
+MarketplaceFeatureCard.
+
+MarketingFeatureCard.
+
+EbookFactoryFeatureCard.
+
+RevenueStreams.
+
+BenefitsSection.
+
+FinalCTA.
+
+Footer.
+
+Use consistent shared UI components throughout the product.
+
+15.1 BACKEND
+
+Use Supabase for:
+
+PostgreSQL.
+
+Authentication.
+
+Storage.
+
+Row Level Security.
+
+Realtime features where appropriate.
+
+Edge Functions where appropriate.
+
+Use secure server-side APIs for sensitive business operations.
+
+15.2 AI
+
+Use OpenAI as the primary AI provider.
+All API keys and privileged operations must remain server-side.
+Use AI for:
+
+Research.
+
+Ebook generation.
+
+Chapter writing.
+
+Editing.
+
+Cover generation.
+
+Quality checks.
+
+Article writing.
+
+Social content.
+
+Campaign generation.
+
+Ebook Factory production.
+
+Implement provider abstraction only where it offers genuine architectural value.
+
+15.3 BACKGROUND JOBS
+
+Use asynchronous processing for:
+
+Book generation.
+
+Chapter generation.
+
+File analysis.
+
+Quality checks.
+
+Marketing generation.
+
+Scheduled publishing.
+
+Ebook Factory production.
+
+AI job states:
+
+queued.
+
+processing.
+
+completed.
+
+failed.
+
+cancelled.
+
+Persist partial results.
+Provide retries where safe.
+Do not regenerate successful chapters unnecessarily.
+
+PART 16 — DATABASE ARCHITECTURE
+
+16. REQUIRED DATA AREAS
+
+Design a normalized database with suitable foreign keys, indexes, constraints and transactional operations.
+Important entities include:
+Accounts
+
+profiles.
+
+user_roles.
+
+Creators
+
+creator_profiles.
+
+Vendors
+
+vendor_profiles.
+
+vendor_stores.
+
+Books
+
+books.
+
+book_chapters.
+
+book_files.
+
+book_versions.
+
+book_categories.
+
+book_listings.
+
+book_references.
+
+Reviews and approval
+
+book_reviews.
+
+book_approvals.
+
+book_quality_reports.
+
+Commerce
+
+orders.
+
+order_items.
+
+payments.
+
+Subscriptions
+
+subscriptions.
+
+subscription_plans.
+
+plan_entitlements.
+
+AI usage
+
+usage_credits.
+
+ai_jobs.
+
+ai_job_outputs.
+
+Financial operations
+
+marketplace_commission_settings.
+
+vendor_earnings.
+
+financial_ledger.
+
+vendor_payouts.
+
+refunds.
+
+Marketing
+
+articles.
+
+social_accounts.
+
+social_posts.
+
+content_schedules.
+
+marketing_campaigns.
+
+marketing_analytics.
+
+Ebook Factory
+
+ebook_factory_projects.
+
+ebook_factory_reviews.
+
+Communication
+
+notifications.
+
+support_tickets.
+
+Auditing
+
+audit_logs.
+
+Introduce additional tables as required, without weakening the required business relationships.
+
+PART 17 — SECURITY AND DATA PROTECTION
+
+17. MANDATORY SECURITY RULES
+
+Implement:
+
+Server-side authentication.
+
+Role-based authorization.
+
+Supabase Row Level Security.
+
+Vendor data isolation.
+
+Secure file access.
+
+Private unpublished manuscripts.
+
+Protected paid ebook downloads.
+
+Server-side subscription entitlements.
+
+Verified payment webhooks.
+
+Idempotent financial operations.
+
+AI usage limits.
+
+Secure OAuth token storage.
+
+File upload validation.
+
+Audit logs.
+
+Never trust frontend state for financial or access decisions.
+A vendor must never access another vendor's private books, financial information or unauthorized customer records.
+A reader must not download a protected paid ebook without appropriate entitlement.
+A Free user must not bypass export restrictions through frontend manipulation.
+Eboookly AI Ebook Factory publications must not bypass mandatory human editorial approval.
+
+PART 18 — SEO AND PERFORMANCE
+
+18. SEO
+
+Configure:
+
+Search-friendly URLs.
+
+Page titles.
+
+Meta descriptions.
+
+Canonical URLs.
+
+XML sitemap.
+
+Robots.txt.
+
+Structured data.
+
+Book metadata.
+
+Author metadata.
+
+Storefront SEO.
+
+Category SEO.
+
+Internal linking.
+
+Image optimization.
+
+Use https://eboookly.cc as the canonical production domain.
+
+18.1 PERFORMANCE
+
+Prioritize:
+
+Fast page loading.
+
+Responsive image handling.
+
+Efficient database queries.
+
+Pagination.
+
+Caching where appropriate.
+
+Background processing.
+
+Optimized assets.
+
+Error handling.
+
+Accessible design.
+
+PART 19 — FINAL BUSINESS RULES
+
+These rules are authoritative.
+
+The official brand is Eboookly.
+
+The official domain is eboookly.cc.
+
+The main domain opens to the Eboookly Studio homepage.
+
+There is one unified account system.
+
+There are four connected core products.
+
+Independent authors can sell ebooks created elsewhere.
+
+Selling existing books does not require a creation subscription.
+
+Marketplace buyers do not need a creation subscription.
+
+Free users can create within limits and preview, but cannot export complete ebooks.
+
+Personal costs $9.99/month.
+
+Business costs $15.99/month.
+
+Creator costs $29.99/month.
+
+One standard 10% marketplace commission applies to eligible third-party sales.
+
+There are no tiered commissions.
+
+There are no subscription-based commission discounts.
+
+Refunds and chargebacks must be reflected in the ledger.
+
+Historical commission rates must not change retroactively.
+
+Eboookly-owned books are separate from third-party vendor books.
+
+Ebook Factory publications require human editorial approval.
+
+Vendors can access only their own private business data.
+
+Payment verification and financial calculations must happen server-side.
+
+AI usage limits must be enforced server-side.
+
+Unpublished manuscripts and paid ebook files must be protected.
+
+Social publishing must use officially supported integrations.
+
+AI must not publish internal Eboookly Factory books without editorial approval.
+
+Do not contradict these rules.
+
+PART 20 — DEVELOPMENT ROADMAP
+
+20. IMPLEMENT IN PHASES
+
+Do not attempt to implement the entire application in one operation.
+Use the following sequence:
+PHASE 1 — Brand and public website
+
+Eboookly branding.
+
+Design system.
+
+Homepage.
+
+Public pages.
+
+Route architecture.
+
+Navigation.
+
+Responsive layouts.
+
+Dashboard layout shells.
+
+PHASE 2 — Platform foundation
+
+Supabase configuration.
+
+Authentication.
+
+User profiles.
+
+Roles.
+
+Onboarding.
+
+Access control.
+
+PHASE 3 — AI ebook generation
+
+Project creation.
+
+Idea generation.
+
+Research.
+
+Titles.
+
+Outlines.
+
+Chapter generation.
+
+PHASE 4 — Ebook production
+
+Manuscript editor.
+
+Cover designer.
+
+Formatting.
+
+PDF and EPUB export.
+
+Quality assurance.
+
+PHASE 5 — Subscriptions
+
+Subscription plans.
+
+Billing.
+
+Entitlements.
+
+AI credits.
+
+Usage limits.
+
+PHASE 6 — Marketplace
+
+Browsing.
+
+Categories.
+
+Search.
+
+Book pages.
+
+Buyer library.
+
+Cart.
+
+PHASE 7 — Vendor system
+
+Vendor onboarding.
+
+Storefronts.
+
+Book uploads.
+
+Approvals.
+
+Vendor dashboard.
+
+PHASE 8 — Financial infrastructure
+
+Checkout.
+
+Payment verification.
+
+Standard 10% commission.
+
+Financial ledger.
+
+Vendor earnings.
+
+Withdrawals.
+
+Refunds.
+
+PHASE 9 — Marketing Studio
+
+AI articles.
+
+Content generation.
+
+Campaigns.
+
+Marketing workspace.
+
+PHASE 10 — Social publishing
+
+Account connections.
+
+Content calendar.
+
+Scheduling.
+
+Approval workflows.
+
+Supported publishing.
+
+Analytics.
+
+PHASE 11 — AI Ebook Factory
+
+Opportunity discovery.
+
+Research.
+
+Book generation.
+
+Quality assurance.
+
+Editorial approval.
+
+Publication.
+
+Monitoring.
+
+PHASE 12 — Production readiness
+
+Security testing.
+
+Performance testing.
+
+Integrations.
+
+SEO.
+
+Legal pages.
+
+Notifications.
+
+Support.
+
+Launch preparation.
+
+PART 21 — HOW YOU MUST WORK AS LOVABLE
+
+Follow these instructions carefully.
+
+STEP 1 — ANALYZE THE ENTIRE SPECIFICATION
+
+Before coding, analyze this complete document.
+Do not begin implementing immediately.
+Produce a comprehensive architecture and implementation plan covering:
+
+Overall application architecture.
+
+All four products.
+
+Every route.
+
+User journeys.
+
+User roles.
+
+Dashboard structures.
+
+Components.
+
+Database schema.
+
+Authentication.
+
+Storage.
+
+AI integrations.
+
+Payment architecture.
+
+Subscription entitlements.
+
+Marketplace commission calculations.
+
+Vendor financial operations.
+
+Permissions.
+
+Security.
+
+Background jobs.
+
+Notifications.
+
+SEO.
+
+External dependencies.
+
+Development phases.
+
+Testing requirements.
+
+STEP 2 — IDENTIFY TECHNICAL RISKS
+
+Identify:
+
+Missing configuration.
+
+External integrations requiring credentials.
+
+Payment provider limitations.
+
+Social API limitations.
+
+AI cost risks.
+
+Database dependencies.
+
+Security considerations.
+
+Financial settlement risks.
+
+Unresolved technical decisions.
+
+Do not invent service credentials or claim that integrations are connected when they are not.
+
+STEP 3 — PRESERVE THIS SPECIFICATION
+
+Save this complete product specification in the Lovable project's Knowledge document.
+Use it as the authoritative reference throughout development.
+Do not silently remove or change any requirement.
+If an implementation requires a change, explain why and seek approval before changing the established business rules.
+
+STEP 4 — IMPLEMENT PHASE 1 ONLY
+
+After the plan is presented and technical questions are identified, implement Phase 1 only.
+Phase 1 includes:
+
+Brand identity.
+
+Design system.
+
+Homepage.
+
+Public website pages.
+
+Route structure.
+
+Working public navigation.
+
+Responsive desktop, tablet and mobile layouts.
+
+Dashboard layout shells.
+
+Recreate the official Eboookly visual reference as closely as possible.
+Do not start implementing Phase 2 or later without approval.
+
+STEP 5 — PHASE 1 ACCEPTANCE TESTING
+
+At completion, verify:
+
+Correct Eboookly spelling everywhere.
+
+Correct domain references.
+
+Correct purple visual identity.
+
+Homepage composition matches the reference.
+
+All four product cards are present.
+
+Subscription and 10% commission sections are correct.
+
+Public navigation works.
+
+CTA links work.
+
+Responsive layouts work.
+
+No horizontal overflow.
+
+No broken images.
+
+No console errors introduced by the implementation.
+
+Public routes resolve correctly.
+
+Report:
+
+Completed work.
+
+Pages and routes implemented.
+
+Components created.
+
+Working functionality.
+
+Placeholder functionality.
+
+External dependencies.
+
+Technical decisions requiring approval.
+
+Testing results.
+
+Readiness for Phase 2.
+
+STEP 6 — DO NOT CLAIM PLACEHOLDERS ARE FUNCTIONAL
+
+If a feature has only a visual interface, clearly identify it as a placeholder.
+Do not claim that:
+
+AI generation is working without a connected AI backend.
+
+Payments are working without verified integration.
+
+Social publishing is working without official API integration.
+
+Books are being saved without database persistence.
+
+Vendor earnings are real without financial transactions.
+
+A book has been published without the actual publishing workflow.
+
+Build genuine functionality when its development phase is approved.
+
+STEP 7 — PRESERVE EXISTING WORK
+
+If the Lovable project already contains working components or features:
+
+Inspect the existing architecture.
+
+Preserve working functionality.
+
+Reuse suitable components.
+
+Avoid unnecessary rewrites.
+
+Avoid destructive database changes.
+
+Do not overwrite working integrations.
+
+Do not remove existing user data.
+
+Keep changes scoped to the approved phase.
+
+Do not introduce unrelated layout or functionality changes.
+
+FINAL INSTRUCTION
+
+Build Eboookly as one cohesive, scalable, secure AI-powered digital publishing ecosystem.
+Do not reduce it to an AI writing website.
+Do not reduce it to an ebook marketplace.
+Do not reduce it to a marketing dashboard.
+Do not treat its four products as disconnected applications.
+The complete vision is:
+Eboookly is a platform where anyone can create professional ebooks, independent publishers can sell their existing books, readers can discover and purchase digital publications, creators can market their products, and Eboookly can operate its own AI-assisted publishing business.
+Preserve the complete specification.
+Use the official brand name Eboookly.
+Use the official domain https://eboookly.cc.
+Follow the approved pricing and standard 10% marketplace commission.
+Use the supplied visual reference.
+Implement one phase at a time.
+The final objective is to build Eboookly into a complete digital publishing ecosystem — Create. Publish. Sell. Grow.

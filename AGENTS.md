@@ -33,3 +33,4 @@ use the editor.
 - Frontend-only for now: app data persists in localStorage via src/lib/store.ts (useSyncExternalStore, empty server snapshot) — the user asked for no backend yet.
 - App shell (sidebar nav for Studio / Marketplace / Marketing) lives in src/components/AppShell.tsx, wrapped around <Outlet /> in __root.tsx — one shared layout.
 - Accounts are browser-only demo accounts in src/lib/auth.ts (localStorage, SHA-256 password hash) — user chose no backend; replace with real auth if a backend is added.
+- Preserve the verbatim product reference under `.lovable/knowledge/eboookly-master-specification.txt` and keep phase-scoped plans separate from it, so implementation does not silently discard deferred requirements.
