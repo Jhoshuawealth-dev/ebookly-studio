@@ -4,23 +4,15 @@ import { AuthCard } from "@/components/AuthCard";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { pageHead } from "@/lib/product";
 import { signIn } from "@/lib/auth";
 
 export const Route = createFileRoute("/signin")({
-  head: () => ({
-    meta: [
-      { title: "Sign in — Eboookly" },
-      { name: "description", content: "Sign in to your Eboookly account." },
-      { property: "og:title", content: "Sign in to Eboookly" },
-      { property: "og:description", content: "Pick up where you left off." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () => pageHead("Sign in", "Sign in to your browser-only Eboookly demo account.", "/signin"),
   component: SignIn,
 });
 
-function SignIn() {
+export function SignIn() {
   const navigate = useNavigate();
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -32,7 +24,7 @@ function SignIn() {
     setError("");
     try {
       const u = await signIn(String(f.get("email")), String(f.get("password")));
-      navigate({ to: u.onboarded ? "/" : "/onboarding" });
+      navigate({ to: u.onboarded ? "/studio" : "/onboarding" });
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong.");
     } finally {
@@ -41,7 +33,7 @@ function SignIn() {
   }
 
   return (
-    <AuthCard title="Welcome back" subtitle="Sign in to continue to your writing desk.">
+    <AuthCard title="Welcome back" subtitle="Demo account · Saved in this browser only.">
       <form onSubmit={submit} className="grid gap-4">
         <div className="grid gap-1.5">
           <Label htmlFor="email">Email</Label>

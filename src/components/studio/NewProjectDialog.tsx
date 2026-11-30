@@ -26,8 +26,8 @@ export function NewProjectDialog({
   onOpenChange: (o: boolean) => void;
   onCreated: (p: Project) => void;
 }) {
-  const [tone, setTone] = useState(tones[0]!);
-  const [length, setLength] = useState(lengths[1]!);
+  const [tone, setTone] = useState(tones[0] ?? "Friendly");
+  const [length, setLength] = useState(lengths[1] ?? "Medium (≈15k words)");
 
   function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();

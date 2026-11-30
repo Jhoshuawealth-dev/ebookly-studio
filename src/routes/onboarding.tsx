@@ -3,19 +3,11 @@ import { BookOpen, Building2, Check, PenLine } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
+import { pageHead } from "@/lib/product";
 import { updateCurrentUser, useCurrentUser, type Role } from "@/lib/auth";
 
 export const Route = createFileRoute("/onboarding")({
-  head: () => ({
-    meta: [
-      { title: "Welcome — Eboookly" },
-      { name: "description", content: "Set up your Eboookly account." },
-      { property: "og:title", content: "Welcome to Eboookly" },
-      { property: "og:description", content: "Set up your Eboookly account." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () => pageHead("Welcome", "Choose your goals and topics for your Eboookly demo account.", "/onboarding"),
   component: Onboarding,
 });
 
@@ -50,7 +42,7 @@ function Onboarding() {
   function next() {
     if (step < 2) return setStep(step + 1);
     updateCurrentUser({ roles, interests, goal, onboarded: true });
-    navigate({ to: roles.includes("author") || roles.includes("publisher") ? "/" : "/marketplace" });
+    navigate({ to: roles.includes("author") || roles.includes("publisher") ? "/studio" : "/marketplace" });
   }
 
   return (

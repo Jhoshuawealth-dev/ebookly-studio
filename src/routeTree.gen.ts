@@ -10,15 +10,111 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as FactoryRouteImport } from './routes/factory'
+import { Route as FaqRouteImport } from './routes/faq'
+import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
+import { Route as HelpRouteImport } from './routes/help'
+import { Route as HowItWorksRouteImport } from './routes/how-it-works'
+import { Route as LibraryRouteImport } from './routes/library'
+import { Route as LoginRouteImport } from './routes/login'
 import { Route as MarketingRouteImport } from './routes/marketing'
 import { Route as MarketplaceRouteImport } from './routes/marketplace'
+import { Route as NotificationsRouteImport } from './routes/notifications'
 import { Route as OnboardingRouteImport } from './routes/onboarding'
+import { Route as PricingRouteImport } from './routes/pricing'
+import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as SigninRouteImport } from './routes/signin'
 import { Route as SignupRouteImport } from './routes/signup'
+import { Route as StudioRouteImport } from './routes/studio'
+import { Route as SupportRouteImport } from './routes/support'
+import { Route as VendorRouteImport } from './routes/vendor'
+import { Route as FactoryEditorialRouteImport } from './routes/factory_.editorial'
+import { Route as FactoryOpportunitiesRouteImport } from './routes/factory_.opportunities'
+import { Route as FactoryPerformanceRouteImport } from './routes/factory_.performance'
+import { Route as FactoryProductionRouteImport } from './routes/factory_.production'
+import { Route as FactoryProjectsRouteImport } from './routes/factory_.projects'
+import { Route as FactoryPublishingRouteImport } from './routes/factory_.publishing'
+import { Route as FactoryQualityRouteImport } from './routes/factory_.quality'
+import { Route as FactoryResearchRouteImport } from './routes/factory_.research'
+import { Route as FactoryValidationRouteImport } from './routes/factory_.validation'
+import { Route as LegalAcceptableUseRouteImport } from './routes/legal_.acceptable-use'
+import { Route as LegalBuyerPolicyRouteImport } from './routes/legal_.buyer-policy'
+import { Route as LegalContentModerationRouteImport } from './routes/legal_.content-moderation'
+import { Route as LegalCookiesRouteImport } from './routes/legal_.cookies'
+import { Route as LegalCopyrightRouteImport } from './routes/legal_.copyright'
+import { Route as LegalPrivacyRouteImport } from './routes/legal_.privacy'
+import { Route as LegalRefundsRouteImport } from './routes/legal_.refunds'
+import { Route as LegalSubscriptionBillingRouteImport } from './routes/legal_.subscription-billing'
+import { Route as LegalTermsRouteImport } from './routes/legal_.terms'
+import { Route as LegalVendorAgreementRouteImport } from './routes/legal_.vendor-agreement'
+import { Route as MarketingAccountsRouteImport } from './routes/marketing_.accounts'
+import { Route as MarketingArticlesRouteImport } from './routes/marketing_.articles'
+import { Route as MarketingCalendarRouteImport } from './routes/marketing_.calendar'
+import { Route as MarketingCampaignsRouteImport } from './routes/marketing_.campaigns'
+import { Route as MarketingSocialRouteImport } from './routes/marketing_.social'
+import { Route as PricingSubscriptionRouteImport } from './routes/pricing_.subscription'
+import { Route as StudioCoverDesignerRouteImport } from './routes/studio_.cover-designer'
+import { Route as StudioCreateRouteImport } from './routes/studio_.create'
+import { Route as StudioMyBooksRouteImport } from './routes/studio_.my-books'
+import { Route as SupportTicketsRouteImport } from './routes/support_.tickets'
+import { Route as VendorAnalyticsRouteImport } from './routes/vendor_.analytics'
+import { Route as VendorBooksRouteImport } from './routes/vendor_.books'
+import { Route as VendorCustomersRouteImport } from './routes/vendor_.customers'
+import { Route as VendorEarningsRouteImport } from './routes/vendor_.earnings'
+import { Route as VendorMarketingRouteImport } from './routes/vendor_.marketing'
+import { Route as VendorOrdersRouteImport } from './routes/vendor_.orders'
+import { Route as VendorPromotionsRouteImport } from './routes/vendor_.promotions'
+import { Route as VendorReviewsRouteImport } from './routes/vendor_.reviews'
+import { Route as VendorSettingsRouteImport } from './routes/vendor_.settings'
+import { Route as VendorStorefrontRouteImport } from './routes/vendor_.storefront'
+import { Route as VendorWithdrawalsRouteImport } from './routes/vendor_.withdrawals'
+import { Route as StudioEditorIdRouteImport } from './routes/studio_.editor.$id'
+import { Route as VendorBooksNewRouteImport } from './routes/vendor_.books_.new'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FactoryRoute = FactoryRouteImport.update({
+  id: '/factory',
+  path: '/factory',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FaqRoute = FaqRouteImport.update({
+  id: '/faq',
+  path: '/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
+  id: '/forgot-password',
+  path: '/forgot-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HelpRoute = HelpRouteImport.update({
+  id: '/help',
+  path: '/help',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HowItWorksRoute = HowItWorksRouteImport.update({
+  id: '/how-it-works',
+  path: '/how-it-works',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LibraryRoute = LibraryRouteImport.update({
+  id: '/library',
+  path: '/library',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MarketingRoute = MarketingRouteImport.update({
@@ -31,9 +127,24 @@ const MarketplaceRoute = MarketplaceRouteImport.update({
   path: '/marketplace',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NotificationsRoute = NotificationsRouteImport.update({
+  id: '/notifications',
+  path: '/notifications',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const OnboardingRoute = OnboardingRouteImport.update({
   id: '/onboarding',
   path: '/onboarding',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PricingRoute = PricingRouteImport.update({
+  id: '/pricing',
+  path: '/pricing',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SigninRoute = SigninRouteImport.update({
@@ -46,56 +157,684 @@ const SignupRoute = SignupRouteImport.update({
   path: '/signup',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StudioRoute = StudioRouteImport.update({
+  id: '/studio',
+  path: '/studio',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SupportRoute = SupportRouteImport.update({
+  id: '/support',
+  path: '/support',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VendorRoute = VendorRouteImport.update({
+  id: '/vendor',
+  path: '/vendor',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FactoryEditorialRoute = FactoryEditorialRouteImport.update({
+  id: '/factory_/editorial',
+  path: '/factory/editorial',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FactoryOpportunitiesRoute = FactoryOpportunitiesRouteImport.update({
+  id: '/factory_/opportunities',
+  path: '/factory/opportunities',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FactoryPerformanceRoute = FactoryPerformanceRouteImport.update({
+  id: '/factory_/performance',
+  path: '/factory/performance',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FactoryProductionRoute = FactoryProductionRouteImport.update({
+  id: '/factory_/production',
+  path: '/factory/production',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FactoryProjectsRoute = FactoryProjectsRouteImport.update({
+  id: '/factory_/projects',
+  path: '/factory/projects',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FactoryPublishingRoute = FactoryPublishingRouteImport.update({
+  id: '/factory_/publishing',
+  path: '/factory/publishing',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FactoryQualityRoute = FactoryQualityRouteImport.update({
+  id: '/factory_/quality',
+  path: '/factory/quality',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FactoryResearchRoute = FactoryResearchRouteImport.update({
+  id: '/factory_/research',
+  path: '/factory/research',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FactoryValidationRoute = FactoryValidationRouteImport.update({
+  id: '/factory_/validation',
+  path: '/factory/validation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LegalAcceptableUseRoute = LegalAcceptableUseRouteImport.update({
+  id: '/legal_/acceptable-use',
+  path: '/legal/acceptable-use',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LegalBuyerPolicyRoute = LegalBuyerPolicyRouteImport.update({
+  id: '/legal_/buyer-policy',
+  path: '/legal/buyer-policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LegalContentModerationRoute = LegalContentModerationRouteImport.update({
+  id: '/legal_/content-moderation',
+  path: '/legal/content-moderation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LegalCookiesRoute = LegalCookiesRouteImport.update({
+  id: '/legal_/cookies',
+  path: '/legal/cookies',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LegalCopyrightRoute = LegalCopyrightRouteImport.update({
+  id: '/legal_/copyright',
+  path: '/legal/copyright',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LegalPrivacyRoute = LegalPrivacyRouteImport.update({
+  id: '/legal_/privacy',
+  path: '/legal/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LegalRefundsRoute = LegalRefundsRouteImport.update({
+  id: '/legal_/refunds',
+  path: '/legal/refunds',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LegalSubscriptionBillingRoute =
+  LegalSubscriptionBillingRouteImport.update({
+    id: '/legal_/subscription-billing',
+    path: '/legal/subscription-billing',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const LegalTermsRoute = LegalTermsRouteImport.update({
+  id: '/legal_/terms',
+  path: '/legal/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LegalVendorAgreementRoute = LegalVendorAgreementRouteImport.update({
+  id: '/legal_/vendor-agreement',
+  path: '/legal/vendor-agreement',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MarketingAccountsRoute = MarketingAccountsRouteImport.update({
+  id: '/marketing_/accounts',
+  path: '/marketing/accounts',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MarketingArticlesRoute = MarketingArticlesRouteImport.update({
+  id: '/marketing_/articles',
+  path: '/marketing/articles',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MarketingCalendarRoute = MarketingCalendarRouteImport.update({
+  id: '/marketing_/calendar',
+  path: '/marketing/calendar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MarketingCampaignsRoute = MarketingCampaignsRouteImport.update({
+  id: '/marketing_/campaigns',
+  path: '/marketing/campaigns',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MarketingSocialRoute = MarketingSocialRouteImport.update({
+  id: '/marketing_/social',
+  path: '/marketing/social',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PricingSubscriptionRoute = PricingSubscriptionRouteImport.update({
+  id: '/pricing_/subscription',
+  path: '/pricing/subscription',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StudioCoverDesignerRoute = StudioCoverDesignerRouteImport.update({
+  id: '/studio_/cover-designer',
+  path: '/studio/cover-designer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StudioCreateRoute = StudioCreateRouteImport.update({
+  id: '/studio_/create',
+  path: '/studio/create',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StudioMyBooksRoute = StudioMyBooksRouteImport.update({
+  id: '/studio_/my-books',
+  path: '/studio/my-books',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SupportTicketsRoute = SupportTicketsRouteImport.update({
+  id: '/support_/tickets',
+  path: '/support/tickets',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VendorAnalyticsRoute = VendorAnalyticsRouteImport.update({
+  id: '/vendor_/analytics',
+  path: '/vendor/analytics',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VendorBooksRoute = VendorBooksRouteImport.update({
+  id: '/vendor_/books',
+  path: '/vendor/books',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VendorCustomersRoute = VendorCustomersRouteImport.update({
+  id: '/vendor_/customers',
+  path: '/vendor/customers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VendorEarningsRoute = VendorEarningsRouteImport.update({
+  id: '/vendor_/earnings',
+  path: '/vendor/earnings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VendorMarketingRoute = VendorMarketingRouteImport.update({
+  id: '/vendor_/marketing',
+  path: '/vendor/marketing',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VendorOrdersRoute = VendorOrdersRouteImport.update({
+  id: '/vendor_/orders',
+  path: '/vendor/orders',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VendorPromotionsRoute = VendorPromotionsRouteImport.update({
+  id: '/vendor_/promotions',
+  path: '/vendor/promotions',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VendorReviewsRoute = VendorReviewsRouteImport.update({
+  id: '/vendor_/reviews',
+  path: '/vendor/reviews',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VendorSettingsRoute = VendorSettingsRouteImport.update({
+  id: '/vendor_/settings',
+  path: '/vendor/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VendorStorefrontRoute = VendorStorefrontRouteImport.update({
+  id: '/vendor_/storefront',
+  path: '/vendor/storefront',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VendorWithdrawalsRoute = VendorWithdrawalsRouteImport.update({
+  id: '/vendor_/withdrawals',
+  path: '/vendor/withdrawals',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StudioEditorIdRoute = StudioEditorIdRouteImport.update({
+  id: '/studio_/editor/$id',
+  path: '/studio/editor/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VendorBooksNewRoute = VendorBooksNewRouteImport.update({
+  id: '/vendor_/books_/new',
+  path: '/vendor/books/new',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/dashboard': typeof DashboardRoute
+  '/factory': typeof FactoryRoute
+  '/faq': typeof FaqRoute
+  '/forgot-password': typeof ForgotPasswordRoute
+  '/help': typeof HelpRoute
+  '/how-it-works': typeof HowItWorksRoute
+  '/library': typeof LibraryRoute
+  '/login': typeof LoginRoute
   '/marketing': typeof MarketingRoute
   '/marketplace': typeof MarketplaceRoute
+  '/notifications': typeof NotificationsRoute
   '/onboarding': typeof OnboardingRoute
+  '/pricing': typeof PricingRoute
+  '/settings': typeof SettingsRoute
   '/signin': typeof SigninRoute
   '/signup': typeof SignupRoute
+  '/studio': typeof StudioRoute
+  '/support': typeof SupportRoute
+  '/vendor': typeof VendorRoute
+  '/factory/editorial': typeof FactoryEditorialRoute
+  '/factory/opportunities': typeof FactoryOpportunitiesRoute
+  '/factory/performance': typeof FactoryPerformanceRoute
+  '/factory/production': typeof FactoryProductionRoute
+  '/factory/projects': typeof FactoryProjectsRoute
+  '/factory/publishing': typeof FactoryPublishingRoute
+  '/factory/quality': typeof FactoryQualityRoute
+  '/factory/research': typeof FactoryResearchRoute
+  '/factory/validation': typeof FactoryValidationRoute
+  '/legal/acceptable-use': typeof LegalAcceptableUseRoute
+  '/legal/buyer-policy': typeof LegalBuyerPolicyRoute
+  '/legal/content-moderation': typeof LegalContentModerationRoute
+  '/legal/cookies': typeof LegalCookiesRoute
+  '/legal/copyright': typeof LegalCopyrightRoute
+  '/legal/privacy': typeof LegalPrivacyRoute
+  '/legal/refunds': typeof LegalRefundsRoute
+  '/legal/subscription-billing': typeof LegalSubscriptionBillingRoute
+  '/legal/terms': typeof LegalTermsRoute
+  '/legal/vendor-agreement': typeof LegalVendorAgreementRoute
+  '/marketing/accounts': typeof MarketingAccountsRoute
+  '/marketing/articles': typeof MarketingArticlesRoute
+  '/marketing/calendar': typeof MarketingCalendarRoute
+  '/marketing/campaigns': typeof MarketingCampaignsRoute
+  '/marketing/social': typeof MarketingSocialRoute
+  '/pricing/subscription': typeof PricingSubscriptionRoute
+  '/studio/cover-designer': typeof StudioCoverDesignerRoute
+  '/studio/create': typeof StudioCreateRoute
+  '/studio/my-books': typeof StudioMyBooksRoute
+  '/support/tickets': typeof SupportTicketsRoute
+  '/vendor/analytics': typeof VendorAnalyticsRoute
+  '/vendor/books': typeof VendorBooksRoute
+  '/vendor/customers': typeof VendorCustomersRoute
+  '/vendor/earnings': typeof VendorEarningsRoute
+  '/vendor/marketing': typeof VendorMarketingRoute
+  '/vendor/orders': typeof VendorOrdersRoute
+  '/vendor/promotions': typeof VendorPromotionsRoute
+  '/vendor/reviews': typeof VendorReviewsRoute
+  '/vendor/settings': typeof VendorSettingsRoute
+  '/vendor/storefront': typeof VendorStorefrontRoute
+  '/vendor/withdrawals': typeof VendorWithdrawalsRoute
+  '/studio/editor/$id': typeof StudioEditorIdRoute
+  '/vendor/books/new': typeof VendorBooksNewRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/dashboard': typeof DashboardRoute
+  '/factory': typeof FactoryRoute
+  '/faq': typeof FaqRoute
+  '/forgot-password': typeof ForgotPasswordRoute
+  '/help': typeof HelpRoute
+  '/how-it-works': typeof HowItWorksRoute
+  '/library': typeof LibraryRoute
+  '/login': typeof LoginRoute
   '/marketing': typeof MarketingRoute
   '/marketplace': typeof MarketplaceRoute
+  '/notifications': typeof NotificationsRoute
   '/onboarding': typeof OnboardingRoute
+  '/pricing': typeof PricingRoute
+  '/settings': typeof SettingsRoute
   '/signin': typeof SigninRoute
   '/signup': typeof SignupRoute
+  '/studio': typeof StudioRoute
+  '/support': typeof SupportRoute
+  '/vendor': typeof VendorRoute
+  '/factory/editorial': typeof FactoryEditorialRoute
+  '/factory/opportunities': typeof FactoryOpportunitiesRoute
+  '/factory/performance': typeof FactoryPerformanceRoute
+  '/factory/production': typeof FactoryProductionRoute
+  '/factory/projects': typeof FactoryProjectsRoute
+  '/factory/publishing': typeof FactoryPublishingRoute
+  '/factory/quality': typeof FactoryQualityRoute
+  '/factory/research': typeof FactoryResearchRoute
+  '/factory/validation': typeof FactoryValidationRoute
+  '/legal/acceptable-use': typeof LegalAcceptableUseRoute
+  '/legal/buyer-policy': typeof LegalBuyerPolicyRoute
+  '/legal/content-moderation': typeof LegalContentModerationRoute
+  '/legal/cookies': typeof LegalCookiesRoute
+  '/legal/copyright': typeof LegalCopyrightRoute
+  '/legal/privacy': typeof LegalPrivacyRoute
+  '/legal/refunds': typeof LegalRefundsRoute
+  '/legal/subscription-billing': typeof LegalSubscriptionBillingRoute
+  '/legal/terms': typeof LegalTermsRoute
+  '/legal/vendor-agreement': typeof LegalVendorAgreementRoute
+  '/marketing/accounts': typeof MarketingAccountsRoute
+  '/marketing/articles': typeof MarketingArticlesRoute
+  '/marketing/calendar': typeof MarketingCalendarRoute
+  '/marketing/campaigns': typeof MarketingCampaignsRoute
+  '/marketing/social': typeof MarketingSocialRoute
+  '/pricing/subscription': typeof PricingSubscriptionRoute
+  '/studio/cover-designer': typeof StudioCoverDesignerRoute
+  '/studio/create': typeof StudioCreateRoute
+  '/studio/my-books': typeof StudioMyBooksRoute
+  '/support/tickets': typeof SupportTicketsRoute
+  '/vendor/analytics': typeof VendorAnalyticsRoute
+  '/vendor/books': typeof VendorBooksRoute
+  '/vendor/customers': typeof VendorCustomersRoute
+  '/vendor/earnings': typeof VendorEarningsRoute
+  '/vendor/marketing': typeof VendorMarketingRoute
+  '/vendor/orders': typeof VendorOrdersRoute
+  '/vendor/promotions': typeof VendorPromotionsRoute
+  '/vendor/reviews': typeof VendorReviewsRoute
+  '/vendor/settings': typeof VendorSettingsRoute
+  '/vendor/storefront': typeof VendorStorefrontRoute
+  '/vendor/withdrawals': typeof VendorWithdrawalsRoute
+  '/studio/editor/$id': typeof StudioEditorIdRoute
+  '/vendor/books/new': typeof VendorBooksNewRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/dashboard': typeof DashboardRoute
+  '/factory': typeof FactoryRoute
+  '/faq': typeof FaqRoute
+  '/forgot-password': typeof ForgotPasswordRoute
+  '/help': typeof HelpRoute
+  '/how-it-works': typeof HowItWorksRoute
+  '/library': typeof LibraryRoute
+  '/login': typeof LoginRoute
   '/marketing': typeof MarketingRoute
   '/marketplace': typeof MarketplaceRoute
+  '/notifications': typeof NotificationsRoute
   '/onboarding': typeof OnboardingRoute
+  '/pricing': typeof PricingRoute
+  '/settings': typeof SettingsRoute
   '/signin': typeof SigninRoute
   '/signup': typeof SignupRoute
+  '/studio': typeof StudioRoute
+  '/support': typeof SupportRoute
+  '/vendor': typeof VendorRoute
+  '/factory_/editorial': typeof FactoryEditorialRoute
+  '/factory_/opportunities': typeof FactoryOpportunitiesRoute
+  '/factory_/performance': typeof FactoryPerformanceRoute
+  '/factory_/production': typeof FactoryProductionRoute
+  '/factory_/projects': typeof FactoryProjectsRoute
+  '/factory_/publishing': typeof FactoryPublishingRoute
+  '/factory_/quality': typeof FactoryQualityRoute
+  '/factory_/research': typeof FactoryResearchRoute
+  '/factory_/validation': typeof FactoryValidationRoute
+  '/legal_/acceptable-use': typeof LegalAcceptableUseRoute
+  '/legal_/buyer-policy': typeof LegalBuyerPolicyRoute
+  '/legal_/content-moderation': typeof LegalContentModerationRoute
+  '/legal_/cookies': typeof LegalCookiesRoute
+  '/legal_/copyright': typeof LegalCopyrightRoute
+  '/legal_/privacy': typeof LegalPrivacyRoute
+  '/legal_/refunds': typeof LegalRefundsRoute
+  '/legal_/subscription-billing': typeof LegalSubscriptionBillingRoute
+  '/legal_/terms': typeof LegalTermsRoute
+  '/legal_/vendor-agreement': typeof LegalVendorAgreementRoute
+  '/marketing_/accounts': typeof MarketingAccountsRoute
+  '/marketing_/articles': typeof MarketingArticlesRoute
+  '/marketing_/calendar': typeof MarketingCalendarRoute
+  '/marketing_/campaigns': typeof MarketingCampaignsRoute
+  '/marketing_/social': typeof MarketingSocialRoute
+  '/pricing_/subscription': typeof PricingSubscriptionRoute
+  '/studio_/cover-designer': typeof StudioCoverDesignerRoute
+  '/studio_/create': typeof StudioCreateRoute
+  '/studio_/my-books': typeof StudioMyBooksRoute
+  '/support_/tickets': typeof SupportTicketsRoute
+  '/vendor_/analytics': typeof VendorAnalyticsRoute
+  '/vendor_/books': typeof VendorBooksRoute
+  '/vendor_/customers': typeof VendorCustomersRoute
+  '/vendor_/earnings': typeof VendorEarningsRoute
+  '/vendor_/marketing': typeof VendorMarketingRoute
+  '/vendor_/orders': typeof VendorOrdersRoute
+  '/vendor_/promotions': typeof VendorPromotionsRoute
+  '/vendor_/reviews': typeof VendorReviewsRoute
+  '/vendor_/settings': typeof VendorSettingsRoute
+  '/vendor_/storefront': typeof VendorStorefrontRoute
+  '/vendor_/withdrawals': typeof VendorWithdrawalsRoute
+  '/studio_/editor/$id': typeof StudioEditorIdRoute
+  '/vendor_/books_/new': typeof VendorBooksNewRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/marketing' | '/marketplace' | '/onboarding' | '/signin' | '/signup'
+    | '/'
+    | '/dashboard'
+    | '/factory'
+    | '/faq'
+    | '/forgot-password'
+    | '/help'
+    | '/how-it-works'
+    | '/library'
+    | '/login'
+    | '/marketing'
+    | '/marketplace'
+    | '/notifications'
+    | '/onboarding'
+    | '/pricing'
+    | '/settings'
+    | '/signin'
+    | '/signup'
+    | '/studio'
+    | '/support'
+    | '/vendor'
+    | '/factory/editorial'
+    | '/factory/opportunities'
+    | '/factory/performance'
+    | '/factory/production'
+    | '/factory/projects'
+    | '/factory/publishing'
+    | '/factory/quality'
+    | '/factory/research'
+    | '/factory/validation'
+    | '/legal/acceptable-use'
+    | '/legal/buyer-policy'
+    | '/legal/content-moderation'
+    | '/legal/cookies'
+    | '/legal/copyright'
+    | '/legal/privacy'
+    | '/legal/refunds'
+    | '/legal/subscription-billing'
+    | '/legal/terms'
+    | '/legal/vendor-agreement'
+    | '/marketing/accounts'
+    | '/marketing/articles'
+    | '/marketing/calendar'
+    | '/marketing/campaigns'
+    | '/marketing/social'
+    | '/pricing/subscription'
+    | '/studio/cover-designer'
+    | '/studio/create'
+    | '/studio/my-books'
+    | '/support/tickets'
+    | '/vendor/analytics'
+    | '/vendor/books'
+    | '/vendor/customers'
+    | '/vendor/earnings'
+    | '/vendor/marketing'
+    | '/vendor/orders'
+    | '/vendor/promotions'
+    | '/vendor/reviews'
+    | '/vendor/settings'
+    | '/vendor/storefront'
+    | '/vendor/withdrawals'
+    | '/studio/editor/$id'
+    | '/vendor/books/new'
   fileRoutesByTo: FileRoutesByTo
   to:
-    '/' | '/marketing' | '/marketplace' | '/onboarding' | '/signin' | '/signup'
+    | '/'
+    | '/dashboard'
+    | '/factory'
+    | '/faq'
+    | '/forgot-password'
+    | '/help'
+    | '/how-it-works'
+    | '/library'
+    | '/login'
+    | '/marketing'
+    | '/marketplace'
+    | '/notifications'
+    | '/onboarding'
+    | '/pricing'
+    | '/settings'
+    | '/signin'
+    | '/signup'
+    | '/studio'
+    | '/support'
+    | '/vendor'
+    | '/factory/editorial'
+    | '/factory/opportunities'
+    | '/factory/performance'
+    | '/factory/production'
+    | '/factory/projects'
+    | '/factory/publishing'
+    | '/factory/quality'
+    | '/factory/research'
+    | '/factory/validation'
+    | '/legal/acceptable-use'
+    | '/legal/buyer-policy'
+    | '/legal/content-moderation'
+    | '/legal/cookies'
+    | '/legal/copyright'
+    | '/legal/privacy'
+    | '/legal/refunds'
+    | '/legal/subscription-billing'
+    | '/legal/terms'
+    | '/legal/vendor-agreement'
+    | '/marketing/accounts'
+    | '/marketing/articles'
+    | '/marketing/calendar'
+    | '/marketing/campaigns'
+    | '/marketing/social'
+    | '/pricing/subscription'
+    | '/studio/cover-designer'
+    | '/studio/create'
+    | '/studio/my-books'
+    | '/support/tickets'
+    | '/vendor/analytics'
+    | '/vendor/books'
+    | '/vendor/customers'
+    | '/vendor/earnings'
+    | '/vendor/marketing'
+    | '/vendor/orders'
+    | '/vendor/promotions'
+    | '/vendor/reviews'
+    | '/vendor/settings'
+    | '/vendor/storefront'
+    | '/vendor/withdrawals'
+    | '/studio/editor/$id'
+    | '/vendor/books/new'
   id:
     | '__root__'
     | '/'
+    | '/dashboard'
+    | '/factory'
+    | '/faq'
+    | '/forgot-password'
+    | '/help'
+    | '/how-it-works'
+    | '/library'
+    | '/login'
     | '/marketing'
     | '/marketplace'
+    | '/notifications'
     | '/onboarding'
+    | '/pricing'
+    | '/settings'
     | '/signin'
     | '/signup'
+    | '/studio'
+    | '/support'
+    | '/vendor'
+    | '/factory_/editorial'
+    | '/factory_/opportunities'
+    | '/factory_/performance'
+    | '/factory_/production'
+    | '/factory_/projects'
+    | '/factory_/publishing'
+    | '/factory_/quality'
+    | '/factory_/research'
+    | '/factory_/validation'
+    | '/legal_/acceptable-use'
+    | '/legal_/buyer-policy'
+    | '/legal_/content-moderation'
+    | '/legal_/cookies'
+    | '/legal_/copyright'
+    | '/legal_/privacy'
+    | '/legal_/refunds'
+    | '/legal_/subscription-billing'
+    | '/legal_/terms'
+    | '/legal_/vendor-agreement'
+    | '/marketing_/accounts'
+    | '/marketing_/articles'
+    | '/marketing_/calendar'
+    | '/marketing_/campaigns'
+    | '/marketing_/social'
+    | '/pricing_/subscription'
+    | '/studio_/cover-designer'
+    | '/studio_/create'
+    | '/studio_/my-books'
+    | '/support_/tickets'
+    | '/vendor_/analytics'
+    | '/vendor_/books'
+    | '/vendor_/customers'
+    | '/vendor_/earnings'
+    | '/vendor_/marketing'
+    | '/vendor_/orders'
+    | '/vendor_/promotions'
+    | '/vendor_/reviews'
+    | '/vendor_/settings'
+    | '/vendor_/storefront'
+    | '/vendor_/withdrawals'
+    | '/studio_/editor/$id'
+    | '/vendor_/books_/new'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DashboardRoute: typeof DashboardRoute
+  FactoryRoute: typeof FactoryRoute
+  FaqRoute: typeof FaqRoute
+  ForgotPasswordRoute: typeof ForgotPasswordRoute
+  HelpRoute: typeof HelpRoute
+  HowItWorksRoute: typeof HowItWorksRoute
+  LibraryRoute: typeof LibraryRoute
+  LoginRoute: typeof LoginRoute
   MarketingRoute: typeof MarketingRoute
   MarketplaceRoute: typeof MarketplaceRoute
+  NotificationsRoute: typeof NotificationsRoute
   OnboardingRoute: typeof OnboardingRoute
+  PricingRoute: typeof PricingRoute
+  SettingsRoute: typeof SettingsRoute
   SigninRoute: typeof SigninRoute
   SignupRoute: typeof SignupRoute
+  StudioRoute: typeof StudioRoute
+  SupportRoute: typeof SupportRoute
+  VendorRoute: typeof VendorRoute
+  FactoryEditorialRoute: typeof FactoryEditorialRoute
+  FactoryOpportunitiesRoute: typeof FactoryOpportunitiesRoute
+  FactoryPerformanceRoute: typeof FactoryPerformanceRoute
+  FactoryProductionRoute: typeof FactoryProductionRoute
+  FactoryProjectsRoute: typeof FactoryProjectsRoute
+  FactoryPublishingRoute: typeof FactoryPublishingRoute
+  FactoryQualityRoute: typeof FactoryQualityRoute
+  FactoryResearchRoute: typeof FactoryResearchRoute
+  FactoryValidationRoute: typeof FactoryValidationRoute
+  LegalAcceptableUseRoute: typeof LegalAcceptableUseRoute
+  LegalBuyerPolicyRoute: typeof LegalBuyerPolicyRoute
+  LegalContentModerationRoute: typeof LegalContentModerationRoute
+  LegalCookiesRoute: typeof LegalCookiesRoute
+  LegalCopyrightRoute: typeof LegalCopyrightRoute
+  LegalPrivacyRoute: typeof LegalPrivacyRoute
+  LegalRefundsRoute: typeof LegalRefundsRoute
+  LegalSubscriptionBillingRoute: typeof LegalSubscriptionBillingRoute
+  LegalTermsRoute: typeof LegalTermsRoute
+  LegalVendorAgreementRoute: typeof LegalVendorAgreementRoute
+  MarketingAccountsRoute: typeof MarketingAccountsRoute
+  MarketingArticlesRoute: typeof MarketingArticlesRoute
+  MarketingCalendarRoute: typeof MarketingCalendarRoute
+  MarketingCampaignsRoute: typeof MarketingCampaignsRoute
+  MarketingSocialRoute: typeof MarketingSocialRoute
+  PricingSubscriptionRoute: typeof PricingSubscriptionRoute
+  StudioCoverDesignerRoute: typeof StudioCoverDesignerRoute
+  StudioCreateRoute: typeof StudioCreateRoute
+  StudioMyBooksRoute: typeof StudioMyBooksRoute
+  SupportTicketsRoute: typeof SupportTicketsRoute
+  VendorAnalyticsRoute: typeof VendorAnalyticsRoute
+  VendorBooksRoute: typeof VendorBooksRoute
+  VendorCustomersRoute: typeof VendorCustomersRoute
+  VendorEarningsRoute: typeof VendorEarningsRoute
+  VendorMarketingRoute: typeof VendorMarketingRoute
+  VendorOrdersRoute: typeof VendorOrdersRoute
+  VendorPromotionsRoute: typeof VendorPromotionsRoute
+  VendorReviewsRoute: typeof VendorReviewsRoute
+  VendorSettingsRoute: typeof VendorSettingsRoute
+  VendorStorefrontRoute: typeof VendorStorefrontRoute
+  VendorWithdrawalsRoute: typeof VendorWithdrawalsRoute
+  StudioEditorIdRoute: typeof StudioEditorIdRoute
+  VendorBooksNewRoute: typeof VendorBooksNewRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -105,6 +844,62 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/factory': {
+      id: '/factory'
+      path: '/factory'
+      fullPath: '/factory'
+      preLoaderRoute: typeof FactoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/faq': {
+      id: '/faq'
+      path: '/faq'
+      fullPath: '/faq'
+      preLoaderRoute: typeof FaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/forgot-password': {
+      id: '/forgot-password'
+      path: '/forgot-password'
+      fullPath: '/forgot-password'
+      preLoaderRoute: typeof ForgotPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/help': {
+      id: '/help'
+      path: '/help'
+      fullPath: '/help'
+      preLoaderRoute: typeof HelpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/how-it-works': {
+      id: '/how-it-works'
+      path: '/how-it-works'
+      fullPath: '/how-it-works'
+      preLoaderRoute: typeof HowItWorksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/library': {
+      id: '/library'
+      path: '/library'
+      fullPath: '/library'
+      preLoaderRoute: typeof LibraryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/marketing': {
@@ -121,11 +916,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MarketplaceRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/notifications': {
+      id: '/notifications'
+      path: '/notifications'
+      fullPath: '/notifications'
+      preLoaderRoute: typeof NotificationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/onboarding': {
       id: '/onboarding'
       path: '/onboarding'
       fullPath: '/onboarding'
       preLoaderRoute: typeof OnboardingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pricing': {
+      id: '/pricing'
+      path: '/pricing'
+      fullPath: '/pricing'
+      preLoaderRoute: typeof PricingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/signin': {
@@ -142,16 +958,387 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SignupRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/studio': {
+      id: '/studio'
+      path: '/studio'
+      fullPath: '/studio'
+      preLoaderRoute: typeof StudioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/support': {
+      id: '/support'
+      path: '/support'
+      fullPath: '/support'
+      preLoaderRoute: typeof SupportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vendor': {
+      id: '/vendor'
+      path: '/vendor'
+      fullPath: '/vendor'
+      preLoaderRoute: typeof VendorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/factory_/editorial': {
+      id: '/factory_/editorial'
+      path: '/factory/editorial'
+      fullPath: '/factory/editorial'
+      preLoaderRoute: typeof FactoryEditorialRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/factory_/opportunities': {
+      id: '/factory_/opportunities'
+      path: '/factory/opportunities'
+      fullPath: '/factory/opportunities'
+      preLoaderRoute: typeof FactoryOpportunitiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/factory_/performance': {
+      id: '/factory_/performance'
+      path: '/factory/performance'
+      fullPath: '/factory/performance'
+      preLoaderRoute: typeof FactoryPerformanceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/factory_/production': {
+      id: '/factory_/production'
+      path: '/factory/production'
+      fullPath: '/factory/production'
+      preLoaderRoute: typeof FactoryProductionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/factory_/projects': {
+      id: '/factory_/projects'
+      path: '/factory/projects'
+      fullPath: '/factory/projects'
+      preLoaderRoute: typeof FactoryProjectsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/factory_/publishing': {
+      id: '/factory_/publishing'
+      path: '/factory/publishing'
+      fullPath: '/factory/publishing'
+      preLoaderRoute: typeof FactoryPublishingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/factory_/quality': {
+      id: '/factory_/quality'
+      path: '/factory/quality'
+      fullPath: '/factory/quality'
+      preLoaderRoute: typeof FactoryQualityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/factory_/research': {
+      id: '/factory_/research'
+      path: '/factory/research'
+      fullPath: '/factory/research'
+      preLoaderRoute: typeof FactoryResearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/factory_/validation': {
+      id: '/factory_/validation'
+      path: '/factory/validation'
+      fullPath: '/factory/validation'
+      preLoaderRoute: typeof FactoryValidationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/legal_/acceptable-use': {
+      id: '/legal_/acceptable-use'
+      path: '/legal/acceptable-use'
+      fullPath: '/legal/acceptable-use'
+      preLoaderRoute: typeof LegalAcceptableUseRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/legal_/buyer-policy': {
+      id: '/legal_/buyer-policy'
+      path: '/legal/buyer-policy'
+      fullPath: '/legal/buyer-policy'
+      preLoaderRoute: typeof LegalBuyerPolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/legal_/content-moderation': {
+      id: '/legal_/content-moderation'
+      path: '/legal/content-moderation'
+      fullPath: '/legal/content-moderation'
+      preLoaderRoute: typeof LegalContentModerationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/legal_/cookies': {
+      id: '/legal_/cookies'
+      path: '/legal/cookies'
+      fullPath: '/legal/cookies'
+      preLoaderRoute: typeof LegalCookiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/legal_/copyright': {
+      id: '/legal_/copyright'
+      path: '/legal/copyright'
+      fullPath: '/legal/copyright'
+      preLoaderRoute: typeof LegalCopyrightRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/legal_/privacy': {
+      id: '/legal_/privacy'
+      path: '/legal/privacy'
+      fullPath: '/legal/privacy'
+      preLoaderRoute: typeof LegalPrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/legal_/refunds': {
+      id: '/legal_/refunds'
+      path: '/legal/refunds'
+      fullPath: '/legal/refunds'
+      preLoaderRoute: typeof LegalRefundsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/legal_/subscription-billing': {
+      id: '/legal_/subscription-billing'
+      path: '/legal/subscription-billing'
+      fullPath: '/legal/subscription-billing'
+      preLoaderRoute: typeof LegalSubscriptionBillingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/legal_/terms': {
+      id: '/legal_/terms'
+      path: '/legal/terms'
+      fullPath: '/legal/terms'
+      preLoaderRoute: typeof LegalTermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/legal_/vendor-agreement': {
+      id: '/legal_/vendor-agreement'
+      path: '/legal/vendor-agreement'
+      fullPath: '/legal/vendor-agreement'
+      preLoaderRoute: typeof LegalVendorAgreementRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/marketing_/accounts': {
+      id: '/marketing_/accounts'
+      path: '/marketing/accounts'
+      fullPath: '/marketing/accounts'
+      preLoaderRoute: typeof MarketingAccountsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/marketing_/articles': {
+      id: '/marketing_/articles'
+      path: '/marketing/articles'
+      fullPath: '/marketing/articles'
+      preLoaderRoute: typeof MarketingArticlesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/marketing_/calendar': {
+      id: '/marketing_/calendar'
+      path: '/marketing/calendar'
+      fullPath: '/marketing/calendar'
+      preLoaderRoute: typeof MarketingCalendarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/marketing_/campaigns': {
+      id: '/marketing_/campaigns'
+      path: '/marketing/campaigns'
+      fullPath: '/marketing/campaigns'
+      preLoaderRoute: typeof MarketingCampaignsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/marketing_/social': {
+      id: '/marketing_/social'
+      path: '/marketing/social'
+      fullPath: '/marketing/social'
+      preLoaderRoute: typeof MarketingSocialRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pricing_/subscription': {
+      id: '/pricing_/subscription'
+      path: '/pricing/subscription'
+      fullPath: '/pricing/subscription'
+      preLoaderRoute: typeof PricingSubscriptionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/studio_/cover-designer': {
+      id: '/studio_/cover-designer'
+      path: '/studio/cover-designer'
+      fullPath: '/studio/cover-designer'
+      preLoaderRoute: typeof StudioCoverDesignerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/studio_/create': {
+      id: '/studio_/create'
+      path: '/studio/create'
+      fullPath: '/studio/create'
+      preLoaderRoute: typeof StudioCreateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/studio_/my-books': {
+      id: '/studio_/my-books'
+      path: '/studio/my-books'
+      fullPath: '/studio/my-books'
+      preLoaderRoute: typeof StudioMyBooksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/support_/tickets': {
+      id: '/support_/tickets'
+      path: '/support/tickets'
+      fullPath: '/support/tickets'
+      preLoaderRoute: typeof SupportTicketsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vendor_/analytics': {
+      id: '/vendor_/analytics'
+      path: '/vendor/analytics'
+      fullPath: '/vendor/analytics'
+      preLoaderRoute: typeof VendorAnalyticsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vendor_/books': {
+      id: '/vendor_/books'
+      path: '/vendor/books'
+      fullPath: '/vendor/books'
+      preLoaderRoute: typeof VendorBooksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vendor_/customers': {
+      id: '/vendor_/customers'
+      path: '/vendor/customers'
+      fullPath: '/vendor/customers'
+      preLoaderRoute: typeof VendorCustomersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vendor_/earnings': {
+      id: '/vendor_/earnings'
+      path: '/vendor/earnings'
+      fullPath: '/vendor/earnings'
+      preLoaderRoute: typeof VendorEarningsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vendor_/marketing': {
+      id: '/vendor_/marketing'
+      path: '/vendor/marketing'
+      fullPath: '/vendor/marketing'
+      preLoaderRoute: typeof VendorMarketingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vendor_/orders': {
+      id: '/vendor_/orders'
+      path: '/vendor/orders'
+      fullPath: '/vendor/orders'
+      preLoaderRoute: typeof VendorOrdersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vendor_/promotions': {
+      id: '/vendor_/promotions'
+      path: '/vendor/promotions'
+      fullPath: '/vendor/promotions'
+      preLoaderRoute: typeof VendorPromotionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vendor_/reviews': {
+      id: '/vendor_/reviews'
+      path: '/vendor/reviews'
+      fullPath: '/vendor/reviews'
+      preLoaderRoute: typeof VendorReviewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vendor_/settings': {
+      id: '/vendor_/settings'
+      path: '/vendor/settings'
+      fullPath: '/vendor/settings'
+      preLoaderRoute: typeof VendorSettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vendor_/storefront': {
+      id: '/vendor_/storefront'
+      path: '/vendor/storefront'
+      fullPath: '/vendor/storefront'
+      preLoaderRoute: typeof VendorStorefrontRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vendor_/withdrawals': {
+      id: '/vendor_/withdrawals'
+      path: '/vendor/withdrawals'
+      fullPath: '/vendor/withdrawals'
+      preLoaderRoute: typeof VendorWithdrawalsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/studio_/editor/$id': {
+      id: '/studio_/editor/$id'
+      path: '/studio/editor/$id'
+      fullPath: '/studio/editor/$id'
+      preLoaderRoute: typeof StudioEditorIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vendor_/books_/new': {
+      id: '/vendor_/books_/new'
+      path: '/vendor/books/new'
+      fullPath: '/vendor/books/new'
+      preLoaderRoute: typeof VendorBooksNewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DashboardRoute: DashboardRoute,
+  FactoryRoute: FactoryRoute,
+  FaqRoute: FaqRoute,
+  ForgotPasswordRoute: ForgotPasswordRoute,
+  HelpRoute: HelpRoute,
+  HowItWorksRoute: HowItWorksRoute,
+  LibraryRoute: LibraryRoute,
+  LoginRoute: LoginRoute,
   MarketingRoute: MarketingRoute,
   MarketplaceRoute: MarketplaceRoute,
+  NotificationsRoute: NotificationsRoute,
   OnboardingRoute: OnboardingRoute,
+  PricingRoute: PricingRoute,
+  SettingsRoute: SettingsRoute,
   SigninRoute: SigninRoute,
   SignupRoute: SignupRoute,
+  StudioRoute: StudioRoute,
+  SupportRoute: SupportRoute,
+  VendorRoute: VendorRoute,
+  FactoryEditorialRoute: FactoryEditorialRoute,
+  FactoryOpportunitiesRoute: FactoryOpportunitiesRoute,
+  FactoryPerformanceRoute: FactoryPerformanceRoute,
+  FactoryProductionRoute: FactoryProductionRoute,
+  FactoryProjectsRoute: FactoryProjectsRoute,
+  FactoryPublishingRoute: FactoryPublishingRoute,
+  FactoryQualityRoute: FactoryQualityRoute,
+  FactoryResearchRoute: FactoryResearchRoute,
+  FactoryValidationRoute: FactoryValidationRoute,
+  LegalAcceptableUseRoute: LegalAcceptableUseRoute,
+  LegalBuyerPolicyRoute: LegalBuyerPolicyRoute,
+  LegalContentModerationRoute: LegalContentModerationRoute,
+  LegalCookiesRoute: LegalCookiesRoute,
+  LegalCopyrightRoute: LegalCopyrightRoute,
+  LegalPrivacyRoute: LegalPrivacyRoute,
+  LegalRefundsRoute: LegalRefundsRoute,
+  LegalSubscriptionBillingRoute: LegalSubscriptionBillingRoute,
+  LegalTermsRoute: LegalTermsRoute,
+  LegalVendorAgreementRoute: LegalVendorAgreementRoute,
+  MarketingAccountsRoute: MarketingAccountsRoute,
+  MarketingArticlesRoute: MarketingArticlesRoute,
+  MarketingCalendarRoute: MarketingCalendarRoute,
+  MarketingCampaignsRoute: MarketingCampaignsRoute,
+  MarketingSocialRoute: MarketingSocialRoute,
+  PricingSubscriptionRoute: PricingSubscriptionRoute,
+  StudioCoverDesignerRoute: StudioCoverDesignerRoute,
+  StudioCreateRoute: StudioCreateRoute,
+  StudioMyBooksRoute: StudioMyBooksRoute,
+  SupportTicketsRoute: SupportTicketsRoute,
+  VendorAnalyticsRoute: VendorAnalyticsRoute,
+  VendorBooksRoute: VendorBooksRoute,
+  VendorCustomersRoute: VendorCustomersRoute,
+  VendorEarningsRoute: VendorEarningsRoute,
+  VendorMarketingRoute: VendorMarketingRoute,
+  VendorOrdersRoute: VendorOrdersRoute,
+  VendorPromotionsRoute: VendorPromotionsRoute,
+  VendorReviewsRoute: VendorReviewsRoute,
+  VendorSettingsRoute: VendorSettingsRoute,
+  VendorStorefrontRoute: VendorStorefrontRoute,
+  VendorWithdrawalsRoute: VendorWithdrawalsRoute,
+  StudioEditorIdRoute: StudioEditorIdRoute,
+  VendorBooksNewRoute: VendorBooksNewRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

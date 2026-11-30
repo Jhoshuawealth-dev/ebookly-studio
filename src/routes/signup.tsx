@@ -4,19 +4,11 @@ import { AuthCard } from "@/components/AuthCard";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { pageHead } from "@/lib/product";
 import { signUp } from "@/lib/auth";
 
 export const Route = createFileRoute("/signup")({
-  head: () => ({
-    meta: [
-      { title: "Create your account — Eboookly" },
-      { name: "description", content: "Create an Eboookly account to write, publish and sell ebooks." },
-      { property: "og:title", content: "Create your Eboookly account" },
-      { property: "og:description", content: "Write, publish and sell ebooks with Eboookly." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () => pageHead("Create your account", "Create a browser-only Eboookly demo account and start your publishing journey.", "/signup"),
   component: SignUp,
 });
 
@@ -41,7 +33,7 @@ function SignUp() {
   }
 
   return (
-    <AuthCard title="Create your account" subtitle="Start writing your first ebook in minutes.">
+    <AuthCard title="Create your account" subtitle="Demo account · Saved in this browser only.">
       <form onSubmit={submit} className="grid gap-4">
         <div className="grid gap-1.5">
           <Label htmlFor="name">Your name</Label>
