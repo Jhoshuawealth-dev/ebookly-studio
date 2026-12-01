@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 export function BookCover({
   title,
   author = "",
@@ -11,11 +12,8 @@ export function BookCover({
 }) {
   return (
     <div
-      className={`relative flex aspect-[2/3] flex-col justify-between overflow-hidden rounded-md p-3 shadow-page ${className}`}
-      style={{
-        background: `linear-gradient(160deg, oklch(0.42 0.11 ${hue}), oklch(0.22 0.06 ${hue}))`,
-        color: "oklch(0.97 0.01 80)",
-      }}
+      className={`book-cover relative flex aspect-[2/3] flex-col justify-between overflow-hidden rounded-md p-3 shadow-page ${className}`}
+      style={{ "--cover-hue": hue } as CSSProperties}
     >
       <div className="absolute inset-y-0 left-0 w-1.5 bg-foreground/20" />
       <span className="text-[10px] uppercase tracking-[0.2em] opacity-70">Eboookly</span>

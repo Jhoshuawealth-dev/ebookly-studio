@@ -38,7 +38,7 @@ export function StudioWorkspace({ create = false, editorId }: { create?: boolean
       <PageHeader
         eyebrow="Eboookly Studio"
         title="Your writing desk"
-        description="Turn an idea into a finished ebook — outline, write, design the cover and export."
+        description="Your browser-saved manuscripts. AI generation and complete exports are not connected yet."
         actions={
           <Button onClick={() => setOpen(true)} className="bg-accent text-accent-foreground hover:bg-accent/90">
             <Plus /> New ebook
@@ -47,7 +47,7 @@ export function StudioWorkspace({ create = false, editorId }: { create?: boolean
       />
       <div className="px-5 py-8 md:px-10">
         {projects.length === 0 ? (
-          <div className="mx-auto max-w-2xl rounded-2xl border border-dashed bg-card p-10 text-center">
+          <div className="mx-auto max-w-2xl border-y bg-secondary/20 p-8 text-center">
             <Sparkles className="mx-auto size-8 text-accent" />
             <h2 className="mt-4 text-2xl font-semibold">Every book starts with an idea</h2>
             <p className="mt-2 text-muted-foreground">

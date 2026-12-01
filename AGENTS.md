@@ -31,6 +31,10 @@ use the editor.
 
 ## Project rules
 - Frontend-only for now: app data persists in localStorage via src/lib/store.ts (useSyncExternalStore, empty server snapshot) — the user asked for no backend yet.
-- App shell (sidebar nav for Studio / Marketplace / Marketing) lives in src/components/AppShell.tsx, wrapped around <Outlet /> in __root.tsx — one shared layout.
+- AppShell wraps the root Outlet and chooses public or workspace navigation by pathname; keep one shared layout so product navigation stays connected.
 - Accounts are browser-only demo accounts in src/lib/auth.ts (localStorage, SHA-256 password hash) — user chose no backend; replace with real auth if a backend is added.
 - Preserve the verbatim product reference under `.lovable/knowledge/eboookly-master-specification.txt` and keep phase-scoped plans separate from it, so implementation does not silently discard deferred requirements.
+
+- Use un-nested route filenames for full-page subviews and the shared page catalog for deferred workspace shells, so each URL has its own content and metadata without hiding children behind a parent page.
+- Keep reusable sign-in and Studio UI outside route modules, so automatic route code splitting preserves shared components.
+- Centralize plan data and page metadata in src/lib/product.ts, so prices and canonical URLs stay consistent across public pages.

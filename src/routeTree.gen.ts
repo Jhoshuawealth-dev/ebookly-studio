@@ -29,6 +29,7 @@ import { Route as SignupRouteImport } from './routes/signup'
 import { Route as StudioRouteImport } from './routes/studio'
 import { Route as SupportRouteImport } from './routes/support'
 import { Route as VendorRouteImport } from './routes/vendor'
+import { Route as BookSlugRouteImport } from './routes/book.$slug'
 import { Route as FactoryEditorialRouteImport } from './routes/factory_.editorial'
 import { Route as FactoryOpportunitiesRouteImport } from './routes/factory_.opportunities'
 import { Route as FactoryPerformanceRouteImport } from './routes/factory_.performance'
@@ -54,6 +55,7 @@ import { Route as MarketingCalendarRouteImport } from './routes/marketing_.calen
 import { Route as MarketingCampaignsRouteImport } from './routes/marketing_.campaigns'
 import { Route as MarketingSocialRouteImport } from './routes/marketing_.social'
 import { Route as PricingSubscriptionRouteImport } from './routes/pricing_.subscription'
+import { Route as StoreUsernameRouteImport } from './routes/store.$username'
 import { Route as StudioCoverDesignerRouteImport } from './routes/studio_.cover-designer'
 import { Route as StudioCreateRouteImport } from './routes/studio_.create'
 import { Route as StudioMyBooksRouteImport } from './routes/studio_.my-books'
@@ -69,6 +71,7 @@ import { Route as VendorReviewsRouteImport } from './routes/vendor_.reviews'
 import { Route as VendorSettingsRouteImport } from './routes/vendor_.settings'
 import { Route as VendorStorefrontRouteImport } from './routes/vendor_.storefront'
 import { Route as VendorWithdrawalsRouteImport } from './routes/vendor_.withdrawals'
+import { Route as MarketplaceCategorySlugRouteImport } from './routes/marketplace_.category.$slug'
 import { Route as StudioEditorIdRouteImport } from './routes/studio_.editor.$id'
 import { Route as VendorBooksNewRouteImport } from './routes/vendor_.books_.new'
 
@@ -170,6 +173,11 @@ const SupportRoute = SupportRouteImport.update({
 const VendorRoute = VendorRouteImport.update({
   id: '/vendor',
   path: '/vendor',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BookSlugRoute = BookSlugRouteImport.update({
+  id: '/book/$slug',
+  path: '/book/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FactoryEditorialRoute = FactoryEditorialRouteImport.update({
@@ -298,6 +306,11 @@ const PricingSubscriptionRoute = PricingSubscriptionRouteImport.update({
   path: '/pricing/subscription',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StoreUsernameRoute = StoreUsernameRouteImport.update({
+  id: '/store/$username',
+  path: '/store/$username',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const StudioCoverDesignerRoute = StudioCoverDesignerRouteImport.update({
   id: '/studio_/cover-designer',
   path: '/studio/cover-designer',
@@ -373,6 +386,11 @@ const VendorWithdrawalsRoute = VendorWithdrawalsRouteImport.update({
   path: '/vendor/withdrawals',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MarketplaceCategorySlugRoute = MarketplaceCategorySlugRouteImport.update({
+  id: '/marketplace_/category/$slug',
+  path: '/marketplace/category/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const StudioEditorIdRoute = StudioEditorIdRouteImport.update({
   id: '/studio_/editor/$id',
   path: '/studio/editor/$id',
@@ -405,6 +423,7 @@ export interface FileRoutesByFullPath {
   '/studio': typeof StudioRoute
   '/support': typeof SupportRoute
   '/vendor': typeof VendorRoute
+  '/book/$slug': typeof BookSlugRoute
   '/factory/editorial': typeof FactoryEditorialRoute
   '/factory/opportunities': typeof FactoryOpportunitiesRoute
   '/factory/performance': typeof FactoryPerformanceRoute
@@ -430,6 +449,7 @@ export interface FileRoutesByFullPath {
   '/marketing/campaigns': typeof MarketingCampaignsRoute
   '/marketing/social': typeof MarketingSocialRoute
   '/pricing/subscription': typeof PricingSubscriptionRoute
+  '/store/$username': typeof StoreUsernameRoute
   '/studio/cover-designer': typeof StudioCoverDesignerRoute
   '/studio/create': typeof StudioCreateRoute
   '/studio/my-books': typeof StudioMyBooksRoute
@@ -445,6 +465,7 @@ export interface FileRoutesByFullPath {
   '/vendor/settings': typeof VendorSettingsRoute
   '/vendor/storefront': typeof VendorStorefrontRoute
   '/vendor/withdrawals': typeof VendorWithdrawalsRoute
+  '/marketplace/category/$slug': typeof MarketplaceCategorySlugRoute
   '/studio/editor/$id': typeof StudioEditorIdRoute
   '/vendor/books/new': typeof VendorBooksNewRoute
 }
@@ -469,6 +490,7 @@ export interface FileRoutesByTo {
   '/studio': typeof StudioRoute
   '/support': typeof SupportRoute
   '/vendor': typeof VendorRoute
+  '/book/$slug': typeof BookSlugRoute
   '/factory/editorial': typeof FactoryEditorialRoute
   '/factory/opportunities': typeof FactoryOpportunitiesRoute
   '/factory/performance': typeof FactoryPerformanceRoute
@@ -494,6 +516,7 @@ export interface FileRoutesByTo {
   '/marketing/campaigns': typeof MarketingCampaignsRoute
   '/marketing/social': typeof MarketingSocialRoute
   '/pricing/subscription': typeof PricingSubscriptionRoute
+  '/store/$username': typeof StoreUsernameRoute
   '/studio/cover-designer': typeof StudioCoverDesignerRoute
   '/studio/create': typeof StudioCreateRoute
   '/studio/my-books': typeof StudioMyBooksRoute
@@ -509,6 +532,7 @@ export interface FileRoutesByTo {
   '/vendor/settings': typeof VendorSettingsRoute
   '/vendor/storefront': typeof VendorStorefrontRoute
   '/vendor/withdrawals': typeof VendorWithdrawalsRoute
+  '/marketplace/category/$slug': typeof MarketplaceCategorySlugRoute
   '/studio/editor/$id': typeof StudioEditorIdRoute
   '/vendor/books/new': typeof VendorBooksNewRoute
 }
@@ -534,6 +558,7 @@ export interface FileRoutesById {
   '/studio': typeof StudioRoute
   '/support': typeof SupportRoute
   '/vendor': typeof VendorRoute
+  '/book/$slug': typeof BookSlugRoute
   '/factory_/editorial': typeof FactoryEditorialRoute
   '/factory_/opportunities': typeof FactoryOpportunitiesRoute
   '/factory_/performance': typeof FactoryPerformanceRoute
@@ -559,6 +584,7 @@ export interface FileRoutesById {
   '/marketing_/campaigns': typeof MarketingCampaignsRoute
   '/marketing_/social': typeof MarketingSocialRoute
   '/pricing_/subscription': typeof PricingSubscriptionRoute
+  '/store/$username': typeof StoreUsernameRoute
   '/studio_/cover-designer': typeof StudioCoverDesignerRoute
   '/studio_/create': typeof StudioCreateRoute
   '/studio_/my-books': typeof StudioMyBooksRoute
@@ -574,6 +600,7 @@ export interface FileRoutesById {
   '/vendor_/settings': typeof VendorSettingsRoute
   '/vendor_/storefront': typeof VendorStorefrontRoute
   '/vendor_/withdrawals': typeof VendorWithdrawalsRoute
+  '/marketplace_/category/$slug': typeof MarketplaceCategorySlugRoute
   '/studio_/editor/$id': typeof StudioEditorIdRoute
   '/vendor_/books_/new': typeof VendorBooksNewRoute
 }
@@ -600,6 +627,7 @@ export interface FileRouteTypes {
     | '/studio'
     | '/support'
     | '/vendor'
+    | '/book/$slug'
     | '/factory/editorial'
     | '/factory/opportunities'
     | '/factory/performance'
@@ -625,6 +653,7 @@ export interface FileRouteTypes {
     | '/marketing/campaigns'
     | '/marketing/social'
     | '/pricing/subscription'
+    | '/store/$username'
     | '/studio/cover-designer'
     | '/studio/create'
     | '/studio/my-books'
@@ -640,6 +669,7 @@ export interface FileRouteTypes {
     | '/vendor/settings'
     | '/vendor/storefront'
     | '/vendor/withdrawals'
+    | '/marketplace/category/$slug'
     | '/studio/editor/$id'
     | '/vendor/books/new'
   fileRoutesByTo: FileRoutesByTo
@@ -664,6 +694,7 @@ export interface FileRouteTypes {
     | '/studio'
     | '/support'
     | '/vendor'
+    | '/book/$slug'
     | '/factory/editorial'
     | '/factory/opportunities'
     | '/factory/performance'
@@ -689,6 +720,7 @@ export interface FileRouteTypes {
     | '/marketing/campaigns'
     | '/marketing/social'
     | '/pricing/subscription'
+    | '/store/$username'
     | '/studio/cover-designer'
     | '/studio/create'
     | '/studio/my-books'
@@ -704,6 +736,7 @@ export interface FileRouteTypes {
     | '/vendor/settings'
     | '/vendor/storefront'
     | '/vendor/withdrawals'
+    | '/marketplace/category/$slug'
     | '/studio/editor/$id'
     | '/vendor/books/new'
   id:
@@ -728,6 +761,7 @@ export interface FileRouteTypes {
     | '/studio'
     | '/support'
     | '/vendor'
+    | '/book/$slug'
     | '/factory_/editorial'
     | '/factory_/opportunities'
     | '/factory_/performance'
@@ -753,6 +787,7 @@ export interface FileRouteTypes {
     | '/marketing_/campaigns'
     | '/marketing_/social'
     | '/pricing_/subscription'
+    | '/store/$username'
     | '/studio_/cover-designer'
     | '/studio_/create'
     | '/studio_/my-books'
@@ -768,6 +803,7 @@ export interface FileRouteTypes {
     | '/vendor_/settings'
     | '/vendor_/storefront'
     | '/vendor_/withdrawals'
+    | '/marketplace_/category/$slug'
     | '/studio_/editor/$id'
     | '/vendor_/books_/new'
   fileRoutesById: FileRoutesById
@@ -793,6 +829,7 @@ export interface RootRouteChildren {
   StudioRoute: typeof StudioRoute
   SupportRoute: typeof SupportRoute
   VendorRoute: typeof VendorRoute
+  BookSlugRoute: typeof BookSlugRoute
   FactoryEditorialRoute: typeof FactoryEditorialRoute
   FactoryOpportunitiesRoute: typeof FactoryOpportunitiesRoute
   FactoryPerformanceRoute: typeof FactoryPerformanceRoute
@@ -818,6 +855,7 @@ export interface RootRouteChildren {
   MarketingCampaignsRoute: typeof MarketingCampaignsRoute
   MarketingSocialRoute: typeof MarketingSocialRoute
   PricingSubscriptionRoute: typeof PricingSubscriptionRoute
+  StoreUsernameRoute: typeof StoreUsernameRoute
   StudioCoverDesignerRoute: typeof StudioCoverDesignerRoute
   StudioCreateRoute: typeof StudioCreateRoute
   StudioMyBooksRoute: typeof StudioMyBooksRoute
@@ -833,6 +871,7 @@ export interface RootRouteChildren {
   VendorSettingsRoute: typeof VendorSettingsRoute
   VendorStorefrontRoute: typeof VendorStorefrontRoute
   VendorWithdrawalsRoute: typeof VendorWithdrawalsRoute
+  MarketplaceCategorySlugRoute: typeof MarketplaceCategorySlugRoute
   StudioEditorIdRoute: typeof StudioEditorIdRoute
   VendorBooksNewRoute: typeof VendorBooksNewRoute
 }
@@ -977,6 +1016,13 @@ declare module '@tanstack/react-router' {
       path: '/vendor'
       fullPath: '/vendor'
       preLoaderRoute: typeof VendorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/book/$slug': {
+      id: '/book/$slug'
+      path: '/book/$slug'
+      fullPath: '/book/$slug'
+      preLoaderRoute: typeof BookSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/factory_/editorial': {
@@ -1154,6 +1200,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PricingSubscriptionRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/store/$username': {
+      id: '/store/$username'
+      path: '/store/$username'
+      fullPath: '/store/$username'
+      preLoaderRoute: typeof StoreUsernameRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/studio_/cover-designer': {
       id: '/studio_/cover-designer'
       path: '/studio/cover-designer'
@@ -1259,6 +1312,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VendorWithdrawalsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/marketplace_/category/$slug': {
+      id: '/marketplace_/category/$slug'
+      path: '/marketplace/category/$slug'
+      fullPath: '/marketplace/category/$slug'
+      preLoaderRoute: typeof MarketplaceCategorySlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/studio_/editor/$id': {
       id: '/studio_/editor/$id'
       path: '/studio/editor/$id'
@@ -1297,6 +1357,7 @@ const rootRouteChildren: RootRouteChildren = {
   StudioRoute: StudioRoute,
   SupportRoute: SupportRoute,
   VendorRoute: VendorRoute,
+  BookSlugRoute: BookSlugRoute,
   FactoryEditorialRoute: FactoryEditorialRoute,
   FactoryOpportunitiesRoute: FactoryOpportunitiesRoute,
   FactoryPerformanceRoute: FactoryPerformanceRoute,
@@ -1322,6 +1383,7 @@ const rootRouteChildren: RootRouteChildren = {
   MarketingCampaignsRoute: MarketingCampaignsRoute,
   MarketingSocialRoute: MarketingSocialRoute,
   PricingSubscriptionRoute: PricingSubscriptionRoute,
+  StoreUsernameRoute: StoreUsernameRoute,
   StudioCoverDesignerRoute: StudioCoverDesignerRoute,
   StudioCreateRoute: StudioCreateRoute,
   StudioMyBooksRoute: StudioMyBooksRoute,
@@ -1337,6 +1399,7 @@ const rootRouteChildren: RootRouteChildren = {
   VendorSettingsRoute: VendorSettingsRoute,
   VendorStorefrontRoute: VendorStorefrontRoute,
   VendorWithdrawalsRoute: VendorWithdrawalsRoute,
+  MarketplaceCategorySlugRoute: MarketplaceCategorySlugRoute,
   StudioEditorIdRoute: StudioEditorIdRoute,
   VendorBooksNewRoute: VendorBooksNewRoute,
 }

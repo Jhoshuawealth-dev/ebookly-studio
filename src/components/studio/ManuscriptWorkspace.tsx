@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { Download, FileText, Image, Palette, Plus, Trash2 } from "lucide-react";
 import { toast } from "sonner";
@@ -93,9 +94,7 @@ export function ManuscriptWorkspace({ project, onDeleted }: { project: Project; 
             onValueChange={([h]) => updateProject(project.id, { coverHue: h ?? 0 })}
             aria-label="Cover colour"
           />
-          <Button variant="outline" size="sm" className="mt-4 w-full" onClick={() => toast("Cover designer is coming in the next phase")}>
-            <Image /> Open cover designer
-          </Button>
+          <Button asChild variant="outline" size="sm" className="mt-4 w-full"><Link to="/studio/cover-designer"><Image /> Open cover designer</Link></Button>
         </section>
         <section className="rounded-xl border bg-card p-4">
           <h3 className="mb-3 flex items-center gap-2 text-base font-semibold"><Download className="size-4 text-accent" /> Export</h3>
@@ -106,6 +105,7 @@ export function ManuscriptWorkspace({ project, onDeleted }: { project: Project; 
               </Button>
             ))}
           </div>
+          <p className="mt-3 text-xs text-muted-foreground">Complete exports are not available in this preview.</p>
         </section>
         <section className="rounded-xl border bg-card p-4">
           <h3 className="mb-2 text-base font-semibold">Details</h3>
