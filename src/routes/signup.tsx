@@ -6,9 +6,10 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { pageHead } from "@/lib/product";
 import { signUp } from "@/lib/auth";
+import { SocialSignIn } from "@/components/SocialSignIn";
 
 export const Route = createFileRoute("/signup")({
-  head: () => pageHead("Create your account", "Create a browser-only Eboookly demo account and start your publishing journey.", "/signup"),
+  head: () => pageHead("Create your account", "Create your Eboookly account and start your publishing journey.", "/signup"),
   component: SignUp,
 });
 
@@ -16,6 +17,7 @@ function SignUp() {
   const navigate = useNavigate();
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [sentTo, setSentTo] = useState("");
 
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -23,8 +25,10 @@ function SignUp() {
     setBusy(true);
     setError("");
     try {
-      await signUp(String(f.get("name")), String(f.get("email")), String(f.get("password")));
-      navigate({ to: "/onboarding" });
+      const email = String(f.get("email"));
+      const { needsConfirmation } = await signUp(String(f.get("name")), email, String(f.get("password")));
+      if (needsConfirmation) setSentTo(email);
+      else navigate({ to: "/onboarding" });
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong.");
     } finally {
@@ -32,8 +36,18 @@ function SignUp() {
     }
   }
 
+  if (sentTo) {
+    return (
+      <AuthCard title="Check your email" subtitle={`We sent a confirmation link to ${sentTo}.`}>
+        <p className="text-sm text-muted-foreground">Open the link to confirm your account, then you'll continue to setup.</p>
+        <Link to="/signin" className="mt-4 inline-block text-sm font-medium underline">Back to sign in</Link>
+      </AuthCard>
+    );
+  }
+
   return (
-    <AuthCard title="Create your account" subtitle="Demo account · Saved in this browser only.">
+    <AuthCard title="Create your account" subtitle="One account for Studio, Marketplace and Marketing.">
+      <SocialSignIn onDone={() => navigate({ to: "/onboarding" })} />
       <form onSubmit={submit} className="grid gap-4">
         <div className="grid gap-1.5">
           <Label htmlFor="name">Your name</Label>

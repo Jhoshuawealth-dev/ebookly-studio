@@ -30,7 +30,7 @@ export function AccountMenu({ compact = false }: { compact?: boolean }) {
         </span>
       )}
       <Button size="icon" variant="ghost" aria-label="Sign out" className="size-8 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
-        onClick={() => { signOut(); navigate({ to: "/signin" }); }}>
+        onClick={async () => { await signOut(); navigate({ to: "/signin", replace: true }); }}>
         <LogOut />
       </Button>
     </div>

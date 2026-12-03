@@ -7,7 +7,7 @@ import { pageHead } from "@/lib/product";
 import { updateCurrentUser, useCurrentUser, type Role } from "@/lib/auth";
 
 export const Route = createFileRoute("/onboarding")({
-  head: () => pageHead("Welcome", "Choose your goals and topics for your Eboookly demo account.", "/onboarding"),
+  head: () => pageHead("Welcome", "Choose your roles, goals and topics for your Eboookly account.", "/onboarding"),
   component: Onboarding,
 });
 
@@ -26,6 +26,8 @@ function Onboarding() {
   const [roles, setRoles] = useState<Role[]>([]);
   const [interests, setInterests] = useState<string[]>([]);
   const [goal, setGoal] = useState("");
+  const [error, setError] = useState("");
+  const [saving, setSaving] = useState(false);
 
   if (!user) {
     return (
@@ -39,9 +41,11 @@ function Onboarding() {
   const toggle = <T,>(list: T[], v: T) => (list.includes(v) ? list.filter((x) => x !== v) : [...list, v]);
   const canNext = step === 0 ? roles.length > 0 : step === 1 ? interests.length > 0 : goal !== "";
 
-  function next() {
+  async function next() {
     if (step < 2) return setStep(step + 1);
-    updateCurrentUser({ roles, interests, goal, onboarded: true });
+    setSaving(true); setError("");
+    try { await updateCurrentUser({ roles, interests, goal, onboarded: true }); }
+    catch (e) { setError(e instanceof Error ? e.message : "Could not save."); setSaving(false); return; }
     navigate({ to: roles.includes("author") || roles.includes("publisher") ? "/studio" : "/marketplace" });
   }
 
@@ -91,9 +95,10 @@ function Onboarding() {
           </div>
         </>
       )}
+      {error && <p role="alert" className="mt-6 text-sm text-destructive">{error}</p>}
       <div className="mt-8 flex justify-between">
         <Button variant="ghost" disabled={step === 0} onClick={() => setStep(step - 1)}>Back</Button>
-        <Button disabled={!canNext} onClick={next} className="bg-accent text-accent-foreground hover:bg-accent/90">
+        <Button disabled={!canNext || saving} onClick={next} className="bg-accent text-accent-foreground hover:bg-accent/90">
           {step < 2 ? "Continue" : "Finish setup"}
         </Button>
       </div>

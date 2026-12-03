@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { signIn } from "@/lib/auth";
+import { SocialSignIn } from "@/components/SocialSignIn";
 
 export function SignIn() {
   const navigate = useNavigate();
@@ -27,7 +28,8 @@ export function SignIn() {
   }
 
   return (
-    <AuthCard title="Welcome back" subtitle="Demo account · Saved in this browser only.">
+    <AuthCard title="Welcome back" subtitle="Sign in to your Eboookly account.">
+      <SocialSignIn onDone={() => navigate({ to: "/studio" })} />
       <form onSubmit={submit} className="grid gap-4">
         <div className="grid gap-1.5">
           <Label htmlFor="email">Email</Label>

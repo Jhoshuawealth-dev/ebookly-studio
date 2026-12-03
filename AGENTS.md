@@ -30,9 +30,9 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
-- Frontend-only for now: app data persists in localStorage via src/lib/store.ts (useSyncExternalStore, empty server snapshot) — the user asked for no backend yet.
+- Manuscript projects still persist in localStorage via src/lib/store.ts until the Studio data phase moves them to Lovable Cloud.
 - AppShell wraps the root Outlet and chooses public or workspace navigation by pathname; keep one shared layout so product navigation stays connected.
-- Accounts are browser-only demo accounts in src/lib/auth.ts (localStorage, SHA-256 password hash) — user chose no backend; replace with real auth if a backend is added.
+- Accounts use Lovable Cloud auth via src/lib/auth.ts (email/password, Google, Lovable); profile fields in public.profiles, roles in public.user_roles (reader/author/publisher, no admin) — Phase 2 approved a backend; roles never live on profiles to avoid escalation.
 - Preserve the verbatim product reference under `.lovable/knowledge/eboookly-master-specification.txt` and keep phase-scoped plans separate from it, so implementation does not silently discard deferred requirements.
 
 - Use un-nested route filenames for full-page subviews and the shared page catalog for deferred workspace shells, so each URL has its own content and metadata without hiding children behind a parent page.
