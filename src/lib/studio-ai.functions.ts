@@ -1,0 +1,67 @@
+import { createServerFn } from "@tanstack/react-start";
+import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { z } from "zod";
+import { briefSchema, operationSchema, outlineSchema, savedOutputSchema, requireApprovedChapter, type AIDraft } from "./studio-ai";
+import type { Database } from "@/integrations/supabase/types";
+
+type DraftRow = Database["public"]["Tables"]["studio_ai_drafts"]["Row"];
+function draftDTO(row: DraftRow): AIDraft {
+  return { id: row.id, brief: briefSchema.parse(row.brief), outline: z.array(outlineSchema.element).parse(row.outline),
+    approved: row.approved, results: z.record(z.string(), savedOutputSchema).parse(row.results), state: row.state,
+    operation: row.operation, error: row.error_message };
+}
+const projectInput = z.object({ projectId: z.string().uuid() });
+export const getAIDraft = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth])
+  .inputValidator(input => projectInput.parse(input))
+  .handler(async ({ data, context }) => {
+    const { data: row, error } = await context.supabase.from("studio_ai_drafts").select("*").eq("user_id", context.userId).eq("project_id", data.projectId).maybeSingle();
+    if (error) throw new Error("Could not load saved AI work.");
+    return row ? draftDTO(row) : null;
+  });
+
+export const approveAIOutline = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth])
+  .inputValidator(input => projectInput.extend({ outline: outlineSchema, brief: briefSchema }).parse(input))
+  .handler(async ({ data, context }) => {
+    const { data: row, error } = await context.supabase.from("studio_ai_drafts").update({ outline: data.outline, brief: data.brief, approved: true, updated_at: new Date().toISOString() })
+      .eq("user_id", context.userId).eq("project_id", data.projectId).neq("state", "running").select("*").maybeSingle();
+    if (error || !row) throw new Error("Wait for the writing attempt to finish before approving your outline.");
+    return draftDTO(row);
+  });
+
+export const generateStudioAI = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth])
+  .inputValidator(input => projectInput.extend({ brief: briefSchema, operation: operationSchema, chapterId: z.string().default(""), replace: z.boolean().default(false) }).parse(input))
+  .handler(async ({ data, context }) => {
+    const db = context.supabase;
+    const { error: insertError } = await db.from("studio_ai_drafts").upsert({ user_id: context.userId, project_id: data.projectId, brief: data.brief }, { onConflict: "user_id,project_id", ignoreDuplicates: true });
+    if (insertError) throw new Error("Could not save the book brief. No writing attempt was started.");
+    const { data: row, error } = await db.from("studio_ai_drafts").select("*").eq("user_id", context.userId).eq("project_id", data.projectId).single();
+    if (error || !row) throw new Error("Could not load your book brief.");
+    const draft = draftDTO(row);
+    if (row.state === "running") throw new Error("A writing attempt is already running. Check its saved results before starting another.");
+    if (data.operation === "chapter") {
+      requireApprovedChapter(draft.outline, draft.approved, data.chapterId);
+      if (JSON.stringify(draft.brief) !== JSON.stringify(data.brief)) throw new Error("The brief changed. Approve the outline again before drafting chapters.");
+      if (!data.replace && draft.results[data.chapterId]) return { draft, error: "" };
+    }
+    const requestId = crypto.randomUUID();
+    const { data: lock, error: lockError } = await db.from("studio_ai_drafts").update({ state: "running", operation: data.operation, request_id: requestId, error_message: "", updated_at: new Date().toISOString() })
+      .eq("id", row.id).eq("updated_at", row.updated_at).neq("state", "running").select("id").maybeSingle();
+    if (lockError || !lock) throw new Error("Your AI work changed in another window. Refresh before starting an attempt.");
+    const { writeWithAI, writingError } = await import("./studio-ai.server");
+    try {
+      const output = await writeWithAI(data.operation, data.brief, draft.outline, data.chapterId, draft.results["research"]?.research ?? "");
+      const key = data.operation === "chapter" ? data.chapterId : data.operation;
+      const nextOutline = data.operation === "outline" ? output.outline.map(item => ({ ...item, id: crypto.randomUUID() })) : draft.outline;
+      const changedBrief = JSON.stringify(draft.brief) !== JSON.stringify(data.brief);
+      const { data: saved, error: saveError } = await db.from("studio_ai_drafts").update({
+        brief: data.brief, outline: nextOutline, approved: data.operation === "outline" || changedBrief ? false : draft.approved,
+        results: { ...draft.results, [key]: output }, state: "idle", error_message: "", updated_at: new Date().toISOString(),
+      }).eq("id", row.id).eq("request_id", requestId).select("*").single();
+      if (saveError || !saved) throw new Error("Writing completed but could not be saved. Check saved results before starting another attempt.");
+      return { draft: draftDTO(saved), error: "" };
+    } catch (error) {
+      const message = writingError(error);
+      await db.from("studio_ai_drafts").update({ state: "failed", error_message: message, updated_at: new Date().toISOString() }).eq("id", row.id).eq("request_id", requestId);
+      return { draft: { ...draft, state: "failed", error: message }, error: message };
+    }
+  });

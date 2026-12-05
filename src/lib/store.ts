@@ -16,6 +16,10 @@ export interface Project {
   audience: string;
   tone: string;
   length: string;
+  purpose?: string;
+  style?: string;
+  language?: string;
+  instructions?: string;
   status: ProjectStatus;
   coverHue: number;
   chapters: Chapter[];
@@ -56,7 +60,7 @@ export function useProjects(): Project[] {
 }
 
 export function createProject(
-  input: Pick<Project, "title" | "topic" | "audience" | "tone" | "length">,
+  input: Pick<Project, "title" | "topic" | "audience" | "tone" | "length"> & Partial<Pick<Project, "purpose" | "style" | "language" | "instructions">>,
 ): Project {
   const now = Date.now();
   const project: Project = {

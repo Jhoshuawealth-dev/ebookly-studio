@@ -8,6 +8,13 @@
       "when": 1796256129154,
       "tag": "0000_profiles_and_roles",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796456082812,
+      "tag": "0001_studio_ai_drafts",
+      "breakpoints": true
     }
   ]
 }

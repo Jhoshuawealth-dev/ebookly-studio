@@ -45,6 +45,63 @@ export type Database = {
         }
         Relationships: []
       }
+      studio_ai_drafts: {
+        Row: {
+          approved: boolean
+          brief: NonNullable<Json>
+          created_at: string
+          error_message: string
+          id: string
+          operation: string
+          outline: NonNullable<Json>
+          project_id: string
+          request_id: string | null
+          results: NonNullable<Json>
+          state: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          approved?: boolean
+          brief?: NonNullable<Json>
+          created_at?: string
+          error_message?: string
+          id?: string
+          operation?: string
+          outline?: NonNullable<Json>
+          project_id: string
+          request_id?: string | null
+          results?: NonNullable<Json>
+          state?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          approved?: boolean
+          brief?: NonNullable<Json>
+          created_at?: string
+          error_message?: string
+          id?: string
+          operation?: string
+          outline?: NonNullable<Json>
+          project_id?: string
+          request_id?: string | null
+          results?: NonNullable<Json>
+          state?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "studio_ai_drafts_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       user_roles: {
         Row: {
           created_at: string

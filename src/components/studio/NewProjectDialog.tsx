@@ -40,6 +40,10 @@ export function NewProjectDialog({
       audience: String(f.get("audience") ?? "").trim(),
       tone,
       length,
+      purpose: String(f.get("purpose") ?? "Teach and inform").trim(),
+      style: String(f.get("style") ?? "Practical guide").trim(),
+      language: String(f.get("language") ?? "English").trim() || "English",
+      instructions: String(f.get("instructions") ?? "").trim(),
     });
     toast.success("Project created", { description: project.title });
     onOpenChange(false);
@@ -48,7 +52,7 @@ export function NewProjectDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-lg">
+      <DialogContent className="max-h-[85dvh] overflow-y-auto sm:max-w-xl">
         <DialogHeader>
           <DialogTitle className="font-display text-2xl">Start a new ebook</DialogTitle>
           <DialogDescription>Tell us the idea. You can refine everything later.</DialogDescription>
@@ -56,15 +60,20 @@ export function NewProjectDialog({
         <form onSubmit={submit} className="grid gap-4">
           <div className="grid gap-1.5">
             <Label htmlFor="topic">Ebook idea or topic</Label>
-            <Textarea id="topic" name="topic" required placeholder="e.g. A beginner's guide to growing vegetables on a balcony" />
+            <Textarea id="topic" name="topic" required minLength={3} maxLength={3000} placeholder="e.g. A beginner's guide to growing vegetables on a balcony" />
           </div>
           <div className="grid gap-1.5">
             <Label htmlFor="title">Working title (optional)</Label>
-            <Input id="title" name="title" placeholder="Leave blank to use your topic" />
+            <Input id="title" name="title" maxLength={300} placeholder="Leave blank to use your topic" />
           </div>
           <div className="grid gap-1.5">
             <Label htmlFor="audience">Who is it for?</Label>
-            <Input id="audience" name="audience" placeholder="e.g. City dwellers with no gardening experience" />
+            <Input id="audience" name="audience" maxLength={500} placeholder="e.g. City dwellers with no gardening experience" />
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid gap-1.5"><Label htmlFor="purpose">Book purpose</Label><Input id="purpose" name="purpose" maxLength={500} defaultValue="Teach and inform" /></div>
+            <div className="grid gap-1.5"><Label htmlFor="style">Writing style</Label><Input id="style" name="style" maxLength={100} defaultValue="Practical guide" /></div>
+            <div className="grid gap-1.5"><Label htmlFor="language">Language</Label><Input id="language" name="language" maxLength={100} defaultValue="English" required /></div>
           </div>
           <div className="grid gap-1.5">
             <span className="text-sm font-medium">Tone</span>
@@ -82,6 +91,7 @@ export function NewProjectDialog({
               ))}
             </div>
           </div>
+          <div className="grid gap-1.5"><Label htmlFor="instructions">Additional instructions (optional)</Label><Textarea id="instructions" name="instructions" maxLength={3000} /></div>
           <Button type="submit" className="mt-2 bg-accent text-accent-foreground hover:bg-accent/90">
             <Sparkles /> Create project
           </Button>
@@ -93,15 +103,14 @@ export function NewProjectDialog({
 
 function Chip({ active, onClick, children }: { active: boolean; onClick: () => void; children: string }) {
   return (
-    <button
+    <Button
       type="button"
+      variant={active ? "secondary" : "outline"}
+      size="sm"
       aria-pressed={active}
       onClick={onClick}
-      className={`rounded-full border px-3 py-1 text-sm transition-colors ${
-        active ? "border-accent bg-accent-soft text-foreground" : "hover:bg-muted"
-      }`}
     >
       {children}
-    </button>
+    </Button>
   );
 }

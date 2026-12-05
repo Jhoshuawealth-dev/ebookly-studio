@@ -38,3 +38,6 @@ use the editor.
 - Use un-nested route filenames for full-page subviews and the shared page catalog for deferred workspace shells, so each URL has its own content and metadata without hiding children behind a parent page.
 - Keep reusable sign-in and Studio UI outside route modules, so automatic route code splitting preserves shared components.
 - Centralize plan data and page metadata in src/lib/product.ts, so prices and canonical URLs stay consistent across public pages.
+- Studio AI uses authenticated server functions and the AI Gateway SDK; saved AI drafts belong to the signed-in author, while manuscript projects remain browser-persisted until the production data phase.
+- Store author-approved outlines and individual AI outputs separately from manuscript text; drafting requires approval and inserting output is explicit, so AI never replaces author writing automatically.
+- Use a persisted per-draft writing lock and conditional revision updates; never automatically replay an interrupted inference, because its billing outcome may be unknown.

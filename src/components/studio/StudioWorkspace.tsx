@@ -5,7 +5,9 @@ import { BookCover } from "@/components/BookCover";
 import { PageHeader } from "@/components/PageHeader";
 import { ManuscriptWorkspace } from "@/components/studio/ManuscriptWorkspace";
 import { NewProjectDialog } from "@/components/studio/NewProjectDialog";
+import { AIWorkspace } from "@/components/studio/AIWorkspace";
 import { Button } from "@/components/ui/button";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { useProjects } from "@/lib/store";
 
@@ -28,7 +30,7 @@ export function StudioWorkspace({ create = false, editorId }: { create?: boolean
           </Button>
           <h1 className="min-w-0 truncate text-xl font-semibold">{current.title}</h1>
         </div>
-        <ManuscriptWorkspace key={current.id} project={current} onDeleted={() => openProject(undefined)} />
+        <ProjectWorkspace key={current.id} project={current} onDeleted={() => openProject(undefined)} />
       </div>
     );
   }
@@ -38,7 +40,7 @@ export function StudioWorkspace({ create = false, editorId }: { create?: boolean
       <PageHeader
         eyebrow="Eboookly Studio"
         title="Your writing desk"
-        description="Your browser-saved manuscripts. AI generation and complete exports are not connected yet."
+        description="Your browser-saved manuscripts, with AI ideas, research and chapter drafts. Complete exports arrive in the production phase."
         actions={
           <Button onClick={() => setOpen(true)} className="bg-accent text-accent-foreground hover:bg-accent/90">
             <Plus /> New ebook
@@ -102,4 +104,13 @@ export function StudioWorkspace({ create = false, editorId }: { create?: boolean
       <NewProjectDialog open={open} onOpenChange={setOpen} onCreated={(p) => openProject(p.id)} />
     </>
   );
+}
+
+function ProjectWorkspace({ project, onDeleted }: { project: import("@/lib/store").Project; onDeleted: () => void }) {
+  const [tab, setTab] = useState(project.chapters.some(chapter => chapter.body.trim()) ? "manuscript" : "ai");
+  return <Tabs value={tab} onValueChange={setTab}>
+    <TabsList className="mb-6"><TabsTrigger value="ai"><Sparkles className="mr-2 size-4" /> AI writing</TabsTrigger><TabsTrigger value="manuscript">Manuscript</TabsTrigger></TabsList>
+    <TabsContent value="ai"><AIWorkspace project={project} onManuscript={() => setTab("manuscript")} /></TabsContent>
+    <TabsContent value="manuscript"><ManuscriptWorkspace project={project} onDeleted={onDeleted} /></TabsContent>
+  </Tabs>;
 }
