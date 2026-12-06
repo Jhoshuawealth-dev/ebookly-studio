@@ -10,5 +10,8 @@
 - [x] Phase 3: editable outlines with required author approval.
 - [x] Phase 3: individual chapter drafts saved per chapter, explicit insert.
 - [ ] Phase 3: live AI run in preview by a signed-in author (not yet exercised).
-- [ ] Phase 4 next: production editor, covers, PDF/EPUB export.
+- [ ] Phase 4: rich manuscript editing, chapter management and book formatting.
+- [ ] Phase 4: saved cover designs, author metadata and cover image export.
+- [ ] Phase 4: PDF/EPUB generation and quality checks, respecting Free preview-only rights.
+- [ ] Phase 4: automated tests and browser verification of editing, persistence and downloaded books.
 - [ ] Phases 4–12: production, subscriptions, marketplace, vendors, finances, marketing, social, factory, launch readiness.

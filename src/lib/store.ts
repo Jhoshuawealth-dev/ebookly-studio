@@ -6,6 +6,24 @@ export interface Chapter {
   id: string;
   title: string;
   body: string;
+  revisions?: { id: string; body: string; title: string; savedAt: number }[];
+}
+
+export interface BookFormat {
+  font: "serif" | "sans";
+  size: number;
+  lineHeight: number;
+  pageSize: "A4" | "Letter";
+  numbering: boolean;
+  contents: boolean;
+  pageNumbers: boolean;
+}
+export interface CoverDesign {
+  template: "editorial" | "minimal" | "photo";
+  palette: "violet" | "forest" | "rose" | "ink";
+  font: "serif" | "sans";
+  genre: string;
+  image?: string;
 }
 
 export interface Project {
@@ -22,6 +40,10 @@ export interface Project {
   instructions?: string;
   status: ProjectStatus;
   coverHue: number;
+  author?: string;
+  copyright?: string;
+  format?: BookFormat;
+  cover?: CoverDesign;
   chapters: Chapter[];
   updatedAt: number;
 }
@@ -43,8 +65,8 @@ function read(): Project[] {
 }
 
 function write(next: Project[]) {
-  cache = next;
   localStorage.setItem(KEY, JSON.stringify(next));
+  cache = next;
   listeners.forEach((l) => l());
 }
 
