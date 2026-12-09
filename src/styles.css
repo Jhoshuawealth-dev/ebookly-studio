@@ -11,6 +11,31 @@
 
 @custom-variant dark (&:is(.dark *));
 
+:root {
+  --book-paper: #ffffff;
+  --book-ink: #24212c;
+  --cover-violet: #4d287b;
+  --cover-forest: #164f43;
+  --cover-rose: #843a53;
+  --cover-ink: #26252e;
+}
+.manuscript-editor { min-height: 430px; outline: none; overflow-wrap: anywhere; }
+.manuscript-editor p { margin-block: 0.8em; }
+.manuscript-editor h2 { font-size: 1.5em; font-weight: 700; margin-block: 1em 0.5em; }
+.manuscript-editor h3 { font-size: 1.2em; font-weight: 700; margin-block: 1em 0.5em; }
+.manuscript-editor ul { list-style: disc; padding-left: 1.5em; }
+.manuscript-editor ol { list-style: decimal; padding-left: 1.5em; }
+.manuscript-editor blockquote { border-left: 3px solid var(--primary); padding-left: 1em; font-style: italic; }
+.manuscript-editor img { max-width: 100%; max-height: 450px; object-fit: contain; margin-block: 1em; }
+.manuscript-editor a { color: var(--primary); text-decoration: underline; }
+.book-reading-page { background: var(--book-paper); color: var(--book-ink); }
+.book-font-serif { font-family: Georgia, serif; }
+.book-font-sans { font-family: "DM Sans", sans-serif; }
+.book-size-10 { font-size: 14px; } .book-size-12 { font-size: 16px; } .book-size-14 { font-size: 18px; }
+.book-leading-14 { line-height: 1.4; } .book-leading-16 { line-height: 1.6; } .book-leading-18 { line-height: 1.8; }
+.cover-swatch-violet { background: var(--cover-violet); } .cover-swatch-forest { background: var(--cover-forest); }
+.cover-swatch-rose { background: var(--cover-rose); } .cover-swatch-ink { background: var(--cover-ink); }
+
 /*
  * Design system definition.
  *

@@ -41,3 +41,6 @@ use the editor.
 - Studio AI uses authenticated server functions and the AI Gateway SDK; saved AI drafts belong to the signed-in author, while manuscript projects remain browser-persisted until the production data phase.
 - Store author-approved outlines and individual AI outputs separately from manuscript text; drafting requires approval and inserting output is explicit, so AI never replaces author writing automatically.
 - Use a persisted per-draft writing lock and conditional revision updates; never automatically replay an interrupted inference, because its billing outcome may be unknown.
+- Keep manuscript bodies as Markdown shared by the rich editor and exporters; optional formatting, cover and revision fields preserve older browser projects.
+- Generate book previews client-side with bundled Unicode fonts and EPUB packaging, and keep complete exports unavailable until verified paid entitlements exist.
+- AI edits and cover artwork reuse owner-scoped draft storage and the persisted inference lock; applying suggestions is explicit and auxiliary operations do not invalidate approved outlines.

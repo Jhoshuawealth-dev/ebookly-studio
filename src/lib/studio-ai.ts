@@ -19,7 +19,7 @@ export const outlineItemSchema = z.object({
 });
 export const outlineSchema = z.array(outlineItemSchema).min(1).max(30);
 export type OutlineItem = z.infer<typeof outlineItemSchema>;
-export const operationSchema = z.enum(["ideas", "titles", "research", "outline", "chapter"]);
+export const operationSchema = z.enum(["ideas", "titles", "research", "outline", "chapter", "edit", "cover"]);
 export type AIOperation = z.infer<typeof operationSchema>;
 export const outputSchema = z.object({
   ideas: z.array(z.object({ title: z.string(), angle: z.string(), audience: z.string() })),
@@ -31,7 +31,7 @@ export const outputSchema = z.object({
 });
 export type AIOutput = z.infer<typeof outputSchema>;
 export const sourceSchema = z.object({ title: z.string(), url: z.string().url() });
-export const savedOutputSchema = outputSchema.extend({ sources: z.array(sourceSchema) });
+export const savedOutputSchema = outputSchema.extend({ sources: z.array(sourceSchema), original: z.string().optional() });
 export type SavedOutput = z.infer<typeof savedOutputSchema>;
 export type AIDraft = {
   id: string; brief: BookBrief; outline: OutlineItem[]; approved: boolean;

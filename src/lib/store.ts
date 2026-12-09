@@ -105,6 +105,10 @@ export function updateProject(id: string, patch: Partial<Project>) {
   write(read().map((p) => (p.id === id ? { ...p, ...patch, updatedAt: Date.now() } : p)));
 }
 
+export function getProject(id: string): Project | undefined {
+  return read().find(project => project.id === id);
+}
+
 export function deleteProject(id: string) {
   write(read().filter((p) => p.id !== id));
 }

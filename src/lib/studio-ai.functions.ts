@@ -29,7 +29,7 @@ export const approveAIOutline = createServerFn({ method: "POST" }).middleware([r
   });
 
 export const generateStudioAI = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth])
-  .inputValidator(input => projectInput.extend({ brief: briefSchema, operation: operationSchema, chapterId: z.string().default(""), replace: z.boolean().default(false) }).parse(input))
+  .inputValidator(input => projectInput.extend({ brief: briefSchema, operation: operationSchema, chapterId: z.string().default(""), replace: z.boolean().default(false), editText: z.string().max(12000).default(""), editAction: z.enum(["Improve readability", "Correct grammar", "Expand", "Shorten", "Rewrite", "Change tone"]).default("Improve readability") }).parse(input))
   .handler(async ({ data, context }) => {
     const db = context.supabase;
     const { error: insertError } = await db.from("studio_ai_drafts").upsert({ user_id: context.userId, project_id: data.projectId, brief: data.brief }, { onConflict: "user_id,project_id", ignoreDuplicates: true });
@@ -37,6 +37,7 @@ export const generateStudioAI = createServerFn({ method: "POST" }).middleware([r
     const { data: row, error } = await db.from("studio_ai_drafts").select("*").eq("user_id", context.userId).eq("project_id", data.projectId).single();
     if (error || !row) throw new Error("Could not load your book brief.");
     const draft = draftDTO(row);
+    if (data.operation === "edit" && !data.editText.trim()) throw new Error("Select a passage before asking for an edit.");
     if (row.state === "running") throw new Error("A writing attempt is already running. Check its saved results before starting another.");
     if (data.operation === "chapter") {
       requireApprovedChapter(draft.outline, draft.approved, data.chapterId);
@@ -49,12 +50,13 @@ export const generateStudioAI = createServerFn({ method: "POST" }).middleware([r
     if (lockError || !lock) throw new Error("Your AI work changed in another window. Refresh before starting an attempt.");
     const { writeWithAI, writingError } = await import("./studio-ai.server");
     try {
-      const output = await writeWithAI(data.operation, data.brief, draft.outline, data.chapterId, draft.results["research"]?.research ?? "");
+      const output = await writeWithAI(data.operation, data.brief, draft.outline, data.chapterId, draft.results["research"]?.research ?? "", data.editText, data.editAction);
       const key = data.operation === "chapter" ? data.chapterId : data.operation;
       const nextOutline = data.operation === "outline" ? output.outline.map(item => ({ ...item, id: crypto.randomUUID() })) : draft.outline;
-      const changedBrief = JSON.stringify(draft.brief) !== JSON.stringify(data.brief);
+      const auxiliary = data.operation === "edit" || data.operation === "cover";
+      const changedBrief = !auxiliary && JSON.stringify(draft.brief) !== JSON.stringify(data.brief);
       const { data: saved, error: saveError } = await db.from("studio_ai_drafts").update({
-        brief: data.brief, outline: nextOutline, approved: data.operation === "outline" || changedBrief ? false : draft.approved,
+        brief: auxiliary ? draft.brief : data.brief, outline: nextOutline, approved: data.operation === "outline" || changedBrief ? false : draft.approved,
         results: { ...draft.results, [key]: output }, state: "idle", error_message: "", updated_at: new Date().toISOString(),
       }).eq("id", row.id).eq("request_id", requestId).select("*").single();
       if (saveError || !saved) throw new Error("Writing completed but could not be saved. Check saved results before starting another attempt.");

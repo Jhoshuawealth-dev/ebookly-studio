@@ -1,145 +1,35 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { Download, FileText, Image, Palette, Plus, Trash2 } from "lucide-react";
+import { ArrowDown, ArrowUp, History, Image, Plus, Trash2 } from "lucide-react";
 import { toast } from "sonner";
-import { BookCover } from "@/components/BookCover";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Slider } from "@/components/ui/slider";
-import { deleteProject, updateProject, type Project, type ProjectStatus } from "@/lib/store";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { deleteProject, getProject, updateProject, type Chapter, type Project, type ProjectStatus } from "@/lib/store";
+import { defaultFormat, moveChapter, restoreRevision, saveRevision, wordCount } from "@/lib/book-production";
+import { RichManuscriptEditor } from "./RichManuscriptEditor";
+import { ProjectCover } from "./ProjectCover";
+import { ProductionPanel } from "./ProductionPanel";
 
 const statuses: ProjectStatus[] = ["Idea", "Outlining", "Drafting", "Ready"];
-
 export function ManuscriptWorkspace({ project, onDeleted }: { project: Project; onDeleted: () => void }) {
-  const [activeId, setActiveId] = useState(project.chapters[0]?.id ?? "");
-  const chapter = project.chapters.find((c) => c.id === activeId) ?? project.chapters[0];
-  const words = project.chapters.reduce((n, c) => n + (c.body.trim() ? c.body.trim().split(/\s+/).length : 0), 0);
-
-  function setChapter(patch: { title?: string; body?: string }) {
+  const [activeId, setActiveId] = useState(project.chapters[0]?.id ?? ""); const [history, setHistory] = useState(false); const [saveError, setSaveError] = useState("");
+  const chapter = project.chapters.find(c => c.id === activeId) ?? project.chapters[0];
+  const words = project.chapters.reduce((n, c) => n + wordCount(c.body), 0);
+  function changeChapter(patch: Partial<Chapter>, snapshot = false) {
     if (!chapter) return;
-    updateProject(project.id, {
-      chapters: project.chapters.map((c) => (c.id === chapter.id ? { ...c, ...patch } : c)),
-    });
+    const fresh = getProject(project.id) ?? project;
+    try { updateProject(project.id, { chapters: fresh.chapters.map(c => c.id === chapter.id ? { ...(snapshot ? saveRevision(c) : c), ...patch } : c) }); setSaveError(""); }
+    catch { setSaveError("Browser storage is full. Your latest edit has not been saved. Copy your writing before leaving this page."); }
   }
-
-  function addChapter() {
-    const c = { id: crypto.randomUUID(), title: `Chapter ${project.chapters.length}`, body: "" };
-    updateProject(project.id, { chapters: [...project.chapters, c] });
-    setActiveId(c.id);
-  }
-
-  return (
-    <div className="grid gap-6 lg:grid-cols-[220px_minmax(0,1fr)_260px]">
-      {/* Chapters */}
-      <div className="rounded-xl border bg-card p-3">
-        <div className="mb-2 flex items-center justify-between px-2">
-          <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Chapters</span>
-          <Button size="icon" variant="ghost" className="size-7" onClick={addChapter} aria-label="Add chapter">
-            <Plus />
-          </Button>
-        </div>
-        <ol className="flex flex-col gap-0.5">
-          {project.chapters.map((c, i) => (
-            <li key={c.id}>
-              <button
-                onClick={() => setActiveId(c.id)}
-                className={`flex w-full items-baseline gap-2 rounded-md px-2 py-1.5 text-left text-sm ${
-                  c.id === chapter?.id ? "bg-accent-soft font-medium" : "hover:bg-muted"
-                }`}
-              >
-                <span className="w-4 shrink-0 text-xs text-muted-foreground">{i + 1}</span>
-                <span className="min-w-0 truncate">{c.title || "Untitled"}</span>
-              </button>
-            </li>
-          ))}
-        </ol>
-        <p className="mt-3 border-t px-2 pt-3 text-xs text-muted-foreground">{words.toLocaleString()} words · saved</p>
-      </div>
-
-      {/* Page */}
-      <div className="rounded-xl bg-card p-6 shadow-page sm:p-10">
-        {chapter ? (
-          <>
-            <input
-              aria-label="Chapter title"
-              value={chapter.title}
-              onChange={(e) => setChapter({ title: e.target.value })}
-              className="w-full bg-transparent font-display text-3xl font-semibold outline-hidden"
-            />
-            <div className="my-4 h-px w-16 bg-accent" />
-            <textarea
-              aria-label="Chapter text"
-              value={chapter.body}
-              onChange={(e) => setChapter({ body: e.target.value })}
-              placeholder="Start writing… Your words are saved as you type."
-              className="min-h-[420px] w-full resize-none bg-transparent font-display text-lg leading-8 outline-hidden placeholder:text-muted-foreground"
-            />
-          </>
-        ) : (
-          <p className="text-muted-foreground">Add a chapter to begin.</p>
-        )}
-      </div>
-
-      {/* Quick access */}
-      <div className="flex flex-col gap-4">
-        <section className="rounded-xl border bg-card p-4">
-          <h3 className="mb-3 flex items-center gap-2 text-base font-semibold"><Palette className="size-4 text-accent" /> Cover</h3>
-          <BookCover title={project.title} hue={project.coverHue} className="mx-auto w-32" />
-          <label className="mt-4 block text-xs text-muted-foreground">Cover colour</label>
-          <Slider
-            className="mt-2"
-            value={[project.coverHue]}
-            max={359}
-            step={1}
-            onValueChange={([h]) => updateProject(project.id, { coverHue: h ?? 0 })}
-            aria-label="Cover colour"
-          />
-          <Button asChild variant="outline" size="sm" className="mt-4 w-full"><Link to="/studio/cover-designer"><Image /> Open cover designer</Link></Button>
-        </section>
-        <section className="rounded-xl border bg-card p-4">
-          <h3 className="mb-3 flex items-center gap-2 text-base font-semibold"><Download className="size-4 text-accent" /> Export</h3>
-          <div className="grid grid-cols-2 gap-2">
-            {["PDF", "EPUB"].map((f) => (
-              <Button key={f} variant="secondary" size="sm" onClick={() => toast(`${f} export is coming in the next phase`)}>
-                <FileText /> {f}
-              </Button>
-            ))}
-          </div>
-          <p className="mt-3 text-xs text-muted-foreground">Complete exports are not available in this preview.</p>
-        </section>
-        <section className="rounded-xl border bg-card p-4">
-          <h3 className="mb-2 text-base font-semibold">Details</h3>
-          <label className="text-xs text-muted-foreground" htmlFor="ptitle">Title</label>
-          <Input id="ptitle" value={project.title} onChange={(e) => updateProject(project.id, { title: e.target.value })} className="mb-2 mt-1" />
-          <span className="text-xs text-muted-foreground">Stage</span>
-          <div className="mt-1 flex flex-wrap gap-1">
-            {statuses.map((s) => (
-              <button
-                key={s}
-                aria-pressed={project.status === s}
-                onClick={() => updateProject(project.id, { status: s })}
-                className={`rounded-full border px-2.5 py-0.5 text-xs ${project.status === s ? "border-accent bg-accent-soft" : "hover:bg-muted"}`}
-              >
-                {s}
-              </button>
-            ))}
-          </div>
-          <p className="mt-3 text-xs text-muted-foreground">{project.tone} · {project.length}</p>
-          <Button
-            variant="ghost"
-            size="sm"
-            className="mt-3 w-full text-destructive hover:text-destructive"
-            onClick={() => {
-              if (confirm("Delete this project?")) {
-                deleteProject(project.id);
-                onDeleted();
-              }
-            }}
-          >
-            <Trash2 /> Delete project
-          </Button>
-        </section>
-      </div>
-    </div>
-  );
+  function snapshot() { changeChapter({}, true); toast.success("Version saved"); }
+  function add() { const c: Chapter = { id: crypto.randomUUID(), title: `Chapter ${project.chapters.length + 1}`, body: "" }; updateProject(project.id, { chapters: [...project.chapters, c] }); setActiveId(c.id); }
+  return <div className="grid items-start gap-6 xl:grid-cols-[190px_minmax(0,1fr)_280px]">
+    <aside className="min-w-0 border-y py-3 xl:border-y-0 xl:border-r xl:pr-4"><div className="mb-3 flex items-center justify-between"><h2 className="text-xs font-semibold uppercase text-muted-foreground">Chapters</h2><Button size="icon" variant="ghost" aria-label="Add chapter" title="Add chapter" onClick={add}><Plus /></Button></div>
+      <ol className="space-y-1">{project.chapters.map((c,i) => <li key={c.id} className="group"><Button variant={c.id === chapter?.id ? "secondary" : "ghost"} className="h-auto w-full justify-start whitespace-normal px-2 py-2 text-left" onClick={() => setActiveId(c.id)}><span className="shrink-0 text-xs text-muted-foreground">{i+1}</span><span className="min-w-0 break-words">{c.title || "Untitled"}</span></Button>{c.id === chapter?.id && <div className="flex justify-end"><Button variant="ghost" size="icon" className="size-7" aria-label="Move chapter up" title="Move chapter up" disabled={i === 0} onClick={() => updateProject(project.id, { chapters: moveChapter(project.chapters, c.id, -1) })}><ArrowUp /></Button><Button variant="ghost" size="icon" className="size-7" aria-label="Move chapter down" title="Move chapter down" disabled={i === project.chapters.length-1} onClick={() => updateProject(project.id, { chapters: moveChapter(project.chapters, c.id, 1) })}><ArrowDown /></Button><Button variant="ghost" size="icon" className="size-7" aria-label="Delete chapter" title="Delete chapter" onClick={() => { if (confirm(`Delete “${c.title}” and its saved versions?`)) updateProject(project.id, { chapters: project.chapters.filter(item => item.id !== c.id) }); }}><Trash2 /></Button></div>}</li>)}</ol><p className="mt-4 border-t pt-3 text-xs text-muted-foreground">{words.toLocaleString()} words · {saveError ? "Not saved" : "Saved in this browser"}</p>
+    </aside>
+    <main className="min-w-0"><div className="book-reading-page rounded-md border px-5 py-6 sm:px-8 sm:py-8">{chapter ? <><Input aria-label="Chapter title" value={chapter.title} onChange={e => changeChapter({ title: e.target.value })} className="h-auto border-0 bg-transparent p-0 text-2xl font-semibold shadow-none md:text-3xl" /><RichManuscriptEditor key={chapter.id} project={project} body={chapter.body} format={project.format ?? defaultFormat} onSnapshot={snapshot} onChange={body => { const fresh = getProject(project.id)?.chapters.find(c => c.id === chapter.id); const shouldSave = !fresh?.revisions?.[0] || Date.now() - fresh.revisions[0].savedAt > 60000; changeChapter({ body }, shouldSave); }} /><div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t pt-4"><span className="text-xs text-muted-foreground">{wordCount(chapter.body)} words in chapter</span><Button variant="ghost" size="sm" onClick={() => setHistory(true)}><History /> Version history</Button></div></> : <div className="py-16 text-center"><p className="mb-4 text-muted-foreground">Add a chapter to begin.</p><Button onClick={add}><Plus /> Add chapter</Button></div>}</div>{saveError && <p className="mt-3 text-sm text-destructive" role="alert">{saveError}</p>}</main>
+    <aside className="space-y-5"><section><div className="mx-auto w-32"><ProjectCover project={project} /></div><Button asChild variant="outline" size="sm" className="mt-4 w-full"><Link to="/studio/cover-designer" search={{ project: project.id }}><Image /> Open cover designer</Link></Button></section><ProductionPanel project={project} /><section className="space-y-3 border-t pt-4"><label className="text-sm font-semibold" htmlFor="project-stage">Stage</label><select id="project-stage" value={project.status} onChange={e => { const status = statuses.find(s => s === e.target.value); if (status) updateProject(project.id, { status }); }} className="h-9 w-full rounded-md border bg-background px-3 text-sm">{statuses.map(s => <option key={s}>{s}</option>)}</select><Button variant="ghost" size="sm" className="w-full text-destructive" onClick={() => { if (confirm("Delete this project and all its writing?")) { deleteProject(project.id); onDeleted(); } }}><Trash2 /> Delete project</Button></section></aside>
+    <Dialog open={history} onOpenChange={setHistory}><DialogContent className="max-h-[85dvh] overflow-auto"><DialogHeader><DialogTitle>Chapter versions</DialogTitle></DialogHeader><p className="text-xs text-muted-foreground">Browser-saved recovery points · latest 20 versions.</p><Button variant="outline" onClick={snapshot}><History /> Save current version</Button>{!chapter?.revisions?.length && <p className="py-6 text-sm text-muted-foreground">No saved versions yet.</p>}{chapter?.revisions?.map(revision => <article key={revision.id} className="border-t pt-4"><div className="flex items-center justify-between gap-3"><p className="text-xs text-muted-foreground">{new Date(revision.savedAt).toLocaleString()} · {wordCount(revision.body)} words</p><Button variant="outline" size="sm" onClick={() => { if (!confirm("Restore this version? Your current writing will be saved as a recovery point.")) return; changeChapter(restoreRevision(chapter, revision.id)); setHistory(false); }}>Restore</Button></div><h3 className="mt-3 text-sm font-semibold">{revision.title}</h3><p className="mt-2 line-clamp-3 whitespace-pre-wrap text-xs text-muted-foreground">{revision.body.slice(0, 500)}</p></article>)}</DialogContent></Dialog>
+  </div>;
 }

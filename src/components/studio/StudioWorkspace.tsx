@@ -2,6 +2,7 @@ import { useNavigate, useSearch } from "@tanstack/react-router";
 import { ArrowLeft, LayoutGrid, List, Plus, Sparkles } from "lucide-react";
 import { useState } from "react";
 import { BookCover } from "@/components/BookCover";
+import { ProjectCover } from "@/components/studio/ProjectCover";
 import { PageHeader } from "@/components/PageHeader";
 import { ManuscriptWorkspace } from "@/components/studio/ManuscriptWorkspace";
 import { NewProjectDialog } from "@/components/studio/NewProjectDialog";
@@ -40,7 +41,7 @@ export function StudioWorkspace({ create = false, editorId }: { create?: boolean
       <PageHeader
         eyebrow="Eboookly Studio"
         title="Your writing desk"
-        description="Your browser-saved manuscripts, with AI ideas, research and chapter drafts. Complete exports arrive in the production phase."
+        description="Your manuscripts, cover designs and production previews."
         actions={
           <Button onClick={() => setOpen(true)} className="bg-accent text-accent-foreground hover:bg-accent/90">
             <Plus /> New ebook
@@ -78,7 +79,7 @@ export function StudioWorkspace({ create = false, editorId }: { create?: boolean
               <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-5">
                 {projects.map((p) => (
                   <Button variant="ghost" key={p.id} onClick={() => openProject(p.id)} className="group block h-auto w-full whitespace-normal p-0 text-left hover:bg-transparent">
-                    <BookCover title={p.title} hue={p.coverHue} className="transition-transform group-hover:-translate-y-1" />
+                    <ProjectCover project={p} className="transition-transform group-hover:-translate-y-1" />
                     <p className="mt-3 truncate font-medium">{p.title}</p>
                     <p className="text-xs text-muted-foreground">{p.status} · {p.chapters.length} chapters</p>
                   </Button>

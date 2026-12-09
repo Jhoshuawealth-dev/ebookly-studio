@@ -14,7 +14,7 @@ import { updateProject, type Project } from "@/lib/store";
 import { approveAIOutline, generateStudioAI, getAIDraft } from "@/lib/studio-ai.functions";
 import { mergeOutlineChapters, projectBrief, type AIDraft, type AIOperation, type OutlineItem } from "@/lib/studio-ai";
 
-const names: Record<AIOperation, string> = { ideas: "Exploring book ideas", titles: "Finding titles", research: "Researching your topic", outline: "Preparing your outline", chapter: "Drafting your chapter" };
+const names: Record<AIOperation, string> = { ideas: "Exploring book ideas", titles: "Finding titles", research: "Researching your topic", outline: "Preparing your outline", chapter: "Drafting your chapter", edit: "Preparing an editorial suggestion", cover: "Creating cover artwork" };
 
 export function AIWorkspace({ project, onManuscript }: { project: Project; onManuscript: () => void }) {
   const user = useCurrentUser();
