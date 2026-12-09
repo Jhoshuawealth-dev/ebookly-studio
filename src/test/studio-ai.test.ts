@@ -18,6 +18,11 @@ describe("Author-controlled AI generation", () => {
   it("does not discard existing author writing on outline approval", () => {
     expect(mergeOutlineChapters([{ id: "legacy", title: "My chapter", body: "My own writing" }], outline).find(c => c.id === "legacy")?.body).toBe("My own writing");
   });
+  it("preserves chapter recovery history when an outline is approved again", () => {
+    const revisions = [{ id: "revision", body: "Earlier author writing", title: "Earlier title", savedAt: 1 }];
+    const merged = mergeOutlineChapters([{ id: outline[0]?.id ?? "", title: "Introduction", body: "Current writing", revisions }], outline);
+    expect(merged[0]?.revisions).toEqual(revisions);
+  });
   it("accepts only actual http sources and removes duplicates", () => {
     expect(safeResearchSources([{ title: "Source", url: "https://example.org/article" }, { title: "Duplicate", url: "https://example.org/article" }, { title: "Unsafe", url: "javascript:alert(1)" }])).toEqual([{ title: "Source", url: "https://example.org/article" }]);
   });

@@ -9,7 +9,8 @@ export async function renderCover(project: Project): Promise<HTMLCanvasElement> 
   await document.fonts.ready;
   const cover = project.cover ?? defaultCover;
   const canvas = document.createElement("canvas"); canvas.width = 800; canvas.height = 1200;
-  const ctx = canvas.getContext("2d"); if (!ctx) throw new Error("Cover preview is unavailable.");
+  const context = canvas.getContext("2d"); if (!context) throw new Error("Cover preview is unavailable.");
+  const ctx: CanvasRenderingContext2D = context;
   const bg = token(`cover-${cover.palette}`); const fg = token("book-paper"); const ink = token("book-ink");
   ctx.fillStyle = cover.template === "minimal" ? fg : bg; ctx.fillRect(0, 0, 800, 1200);
   if (cover.image && cover.template === "photo") {

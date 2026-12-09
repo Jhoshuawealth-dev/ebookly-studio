@@ -21,7 +21,12 @@ export async function exportPDF(original: Project): Promise<Blob> {
   const [regular, bold, italic] = await Promise.all([load("Regular"), load("Bold"), load("Italic")]);
   const size: [number, number] = format.pageSize === "A4" ? [595.28, 841.89] : [612, 792];
   const [width, height] = size; const margin = 54; const lineHeight = format.size * format.lineHeight;
-  const ink = rgb(0.12, 0.12, 0.15); const muted = rgb(0.42, 0.42, 0.46);
+  const color = (name: string) => {
+    const probe = document.createElement("span"); probe.style.color = `var(--${name})`; document.body.appendChild(probe);
+    const values = getComputedStyle(probe).color.match(/[\d.]+/g)?.map(Number); probe.remove();
+    return rgb((values?.[0] ?? 0) / 255, (values?.[1] ?? 0) / 255, (values?.[2] ?? 0) / 255);
+  };
+  const ink = color("book-ink"); const muted = ink;
   const cover = await pdf.embedPng(await (await png(await renderCover(project))).arrayBuffer());
   const coverPage = pdf.addPage(size); const coverWidth = height * 2 / 3; coverPage.drawImage(cover, { x: (width - coverWidth) / 2, y: 0, width: coverWidth, height });
   let page: PDFPage = pdf.addPage(size); let y = height - margin;

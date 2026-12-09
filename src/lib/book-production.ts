@@ -4,12 +4,16 @@ import type { BookFormat, Chapter, CoverDesign, Project } from "./store";
 export const defaultFormat: BookFormat = { font: "serif", size: 12, lineHeight: 1.6, pageSize: "A4", numbering: true, contents: true, pageNumbers: true };
 export const defaultCover: CoverDesign = { template: "editorial", palette: "violet", font: "serif", genre: "Non-fiction" };
 export const markdown = new MarkdownIt({ html: false, breaks: true, linkify: true });
+const validateLink = markdown.validateLink.bind(markdown);
+markdown.validateLink = url => /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(url) || validateLink(url);
 export const PREVIEW_WORD_LIMIT = 600;
 export function plainText(body: string) { return markdown.render(body).replace(/<[^>]*>/g, " ").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/\s+/g, " ").trim(); }
 export function wordCount(body: string) { const text = plainText(body); return text ? text.split(/\s+/).length : 0; }
 export function previewProject(project: Project): Project {
   const first = project.chapters.find(c => wordCount(c.body) > 0);
-  const body = first?.body.split(/\s+/).slice(0, PREVIEW_WORD_LIMIT).join(" ") ?? "";
+  const tokens = Array.from((first?.body ?? "").matchAll(/\S+/g));
+  const last = tokens[PREVIEW_WORD_LIMIT - 1];
+  const body = tokens.length > PREVIEW_WORD_LIMIT && last ? first?.body.slice(0, (last.index ?? 0) + last[0].length) ?? "" : first?.body ?? "";
   return { ...project, chapters: first ? [{ ...first, body }] : [] };
 }
 export function moveChapter(chapters: Chapter[], id: string, direction: number) {

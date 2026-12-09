@@ -53,8 +53,10 @@ export function requireApprovedChapter(outline: OutlineItem[], approved: boolean
 }
 
 export function mergeOutlineChapters(chapters: Chapter[], outline: OutlineItem[]): Chapter[] {
-  const planned = outline.map(item => ({ id: item.id, title: item.title,
-    body: chapters.find(chapter => chapter.id === item.id)?.body ?? "" }));
+  const planned = outline.map(item => {
+    const existing = chapters.find(chapter => chapter.id === item.id);
+    return { ...existing, id: item.id, title: item.title, body: existing?.body ?? "" };
+  });
   // Never discard an author's existing writing when they accept a new outline.
   const preserved = chapters.filter(chapter => chapter.body.trim() && !outline.some(item => item.id === chapter.id));
   return [...planned, ...preserved];
