@@ -48,9 +48,21 @@ export const generateStudioAI = createServerFn({ method: "POST" }).middleware([r
     const { data: lock, error: lockError } = await db.from("studio_ai_drafts").update({ state: "running", operation: data.operation, request_id: requestId, error_message: "", updated_at: new Date().toISOString() })
       .eq("id", row.id).eq("updated_at", row.updated_at).neq("state", "running").select("id").maybeSingle();
     if (lockError || !lock) throw new Error("Your AI work changed in another window. Refresh before starting an attempt.");
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { error: creditError } = await supabaseAdmin.rpc("reserve_ai_credits", {
+      _user_id: context.userId, _project_id: data.projectId, _request_id: requestId, _operation: data.operation,
+    });
+    if (creditError) {
+      await db.from("studio_ai_drafts").update({ state: "idle", error_message: "", updated_at: new Date().toISOString() }).eq("id", row.id).eq("request_id", requestId);
+      const known = ["Not enough AI credits.", "Monthly AI project allowance reached.", "This AI attempt was already charged."];
+      const message = known.some(prefix => creditError.message.startsWith(prefix)) ? creditError.message : "Could not reserve AI credits. No generation was started.";
+      throw new Error(message);
+    }
     const { writeWithAI, writingError } = await import("./studio-ai.server");
+    let outputReceived = false;
     try {
       const output = await writeWithAI(data.operation, data.brief, draft.outline, data.chapterId, draft.results["research"]?.research ?? "", data.editText, data.editAction);
+      outputReceived = true;
       const key = data.operation === "chapter" ? data.chapterId : data.operation;
       const nextOutline = data.operation === "outline" ? output.outline.map(item => ({ ...item, id: crypto.randomUUID() })) : draft.outline;
       const auxiliary = data.operation === "edit" || data.operation === "cover";
@@ -60,8 +72,15 @@ export const generateStudioAI = createServerFn({ method: "POST" }).middleware([r
         results: { ...draft.results, [key]: output }, state: "idle", error_message: "", updated_at: new Date().toISOString(),
       }).eq("id", row.id).eq("request_id", requestId).select("*").single();
       if (saveError || !saved) throw new Error("Writing completed but could not be saved. Check saved results before starting another attempt.");
+      await supabaseAdmin.from("credit_transactions").update({ state: "completed" }).eq("user_id", context.userId).eq("request_id", requestId);
       return { draft: draftDTO(saved), error: "" };
     } catch (error) {
+      const { GatewayError } = await import("@lovable.dev/ai-gateway");
+      if (error instanceof GatewayError && error.outcome === "not_started") {
+        await supabaseAdmin.rpc("refund_ai_reservation", { _user_id: context.userId, _request_id: requestId });
+      } else {
+        await supabaseAdmin.from("credit_transactions").update({ state: outputReceived ? "completed" : "unknown" }).eq("user_id", context.userId).eq("request_id", requestId);
+      }
       const message = writingError(error);
       await db.from("studio_ai_drafts").update({ state: "failed", error_message: message, updated_at: new Date().toISOString() }).eq("id", row.id).eq("request_id", requestId);
       return { draft: { ...draft, state: "failed", error: message }, error: message };

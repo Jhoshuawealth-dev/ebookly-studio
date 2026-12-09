@@ -14,6 +14,139 @@ export type Database = {
   }
   public: {
     Tables: {
+      ai_credit_costs: {
+        Row: {
+          credits: number
+          operation: string
+        }
+        ComputedFields: never
+        Insert: {
+          credits: number
+          operation: string
+        }
+        Update: {
+          credits?: number
+          operation?: string
+        }
+        Relationships: []
+      }
+      ai_project_usage: {
+        Row: {
+          created_at: string
+          period_start: string
+          project_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          period_start: string
+          project_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          period_start?: string
+          project_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ai_project_usage_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      billing_invoices: {
+        Row: {
+          amount_cents: number
+          created_at: string
+          currency: string
+          id: string
+          provider_invoice_id: string
+          receipt_url: string | null
+          status: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount_cents: number
+          created_at?: string
+          currency?: string
+          id?: string
+          provider_invoice_id: string
+          receipt_url?: string | null
+          status: string
+          user_id: string
+        }
+        Update: {
+          amount_cents?: number
+          created_at?: string
+          currency?: string
+          id?: string
+          provider_invoice_id?: string
+          receipt_url?: string | null
+          status?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "billing_invoices_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      credit_transactions: {
+        Row: {
+          amount: number
+          balance_after: number
+          created_at: string
+          id: string
+          operation: string
+          project_id: string | null
+          request_id: string | null
+          state: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          balance_after: number
+          created_at?: string
+          id?: string
+          operation: string
+          project_id?: string | null
+          request_id?: string | null
+          state?: string
+          user_id: string
+        }
+        Update: {
+          amount?: number
+          balance_after?: number
+          created_at?: string
+          id?: string
+          operation?: string
+          project_id?: string | null
+          request_id?: string | null
+          state?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "credit_transactions_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           created_at: string
@@ -102,6 +235,73 @@ export type Database = {
           },
         ]
       }
+      subscription_plans: {
+        Row: {
+          export_rights: string
+          full_exports: boolean
+          monthly_credits: number
+          monthly_price_cents: number
+          monthly_projects: number
+          plan: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          export_rights?: string
+          full_exports?: boolean
+          monthly_credits: number
+          monthly_price_cents: number
+          monthly_projects: number
+          plan: string
+          updated_at?: string
+        }
+        Update: {
+          export_rights?: string
+          full_exports?: boolean
+          monthly_credits?: number
+          monthly_price_cents?: number
+          monthly_projects?: number
+          plan?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      user_credits: {
+        Row: {
+          allowance: number
+          balance: number
+          period_end: string
+          period_start: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          allowance?: number
+          balance?: number
+          period_end: string
+          period_start: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          allowance?: number
+          balance?: number
+          period_end?: string
+          period_start?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "user_credits_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       user_roles: {
         Row: {
           created_at: string
@@ -124,17 +324,89 @@ export type Database = {
         }
         Relationships: []
       }
+      user_subscriptions: {
+        Row: {
+          cancel_at_period_end: boolean
+          payment_environment: string | null
+          period_end: string | null
+          period_start: string | null
+          plan: string
+          provider: string | null
+          provider_subscription_id: string | null
+          status: string
+          updated_at: string
+          user_id: string
+          verified_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          cancel_at_period_end?: boolean
+          payment_environment?: string | null
+          period_end?: string | null
+          period_start?: string | null
+          plan?: string
+          provider?: string | null
+          provider_subscription_id?: string | null
+          status?: string
+          updated_at?: string
+          user_id: string
+          verified_at?: string | null
+        }
+        Update: {
+          cancel_at_period_end?: boolean
+          payment_environment?: string | null
+          period_end?: string | null
+          period_start?: string | null
+          plan?: string
+          provider?: string | null
+          provider_subscription_id?: string | null
+          status?: string
+          updated_at?: string
+          user_id?: string
+          verified_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "user_subscriptions_plan_fkey"
+            columns: ["plan"]
+            isOneToOne: false
+            referencedRelation: "subscription_plans"
+            referencedColumns: ["plan"]
+          },
+          {
+            foreignKeyName: "user_subscriptions_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
+      ensure_billing_account: { Args: { _user_id: string }; Returns: Json }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
           _user_id: string
         }
         Returns: boolean
+      }
+      refund_ai_reservation: {
+        Args: { _request_id: string; _user_id: string }
+        Returns: undefined
+      }
+      reserve_ai_credits: {
+        Args: {
+          _operation: string
+          _project_id: string
+          _request_id: string
+          _user_id: string
+        }
+        Returns: number
       }
     }
     Enums: {
