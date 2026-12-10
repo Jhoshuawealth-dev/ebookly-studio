@@ -30,6 +30,7 @@ import { Route as SignupRouteImport } from './routes/signup'
 import { Route as StudioRouteImport } from './routes/studio'
 import { Route as SupportRouteImport } from './routes/support'
 import { Route as VendorRouteImport } from './routes/vendor'
+import { Route as AccountSubscriptionRouteImport } from './routes/account_.subscription'
 import { Route as BookSlugRouteImport } from './routes/book.$slug'
 import { Route as FactoryEditorialRouteImport } from './routes/factory_.editorial'
 import { Route as FactoryOpportunitiesRouteImport } from './routes/factory_.opportunities'
@@ -179,6 +180,11 @@ const SupportRoute = SupportRouteImport.update({
 const VendorRoute = VendorRouteImport.update({
   id: '/vendor',
   path: '/vendor',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AccountSubscriptionRoute = AccountSubscriptionRouteImport.update({
+  id: '/account_/subscription',
+  path: '/account/subscription',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BookSlugRoute = BookSlugRouteImport.update({
@@ -430,6 +436,7 @@ export interface FileRoutesByFullPath {
   '/studio': typeof StudioRoute
   '/support': typeof SupportRoute
   '/vendor': typeof VendorRoute
+  '/account/subscription': typeof AccountSubscriptionRoute
   '/book/$slug': typeof BookSlugRoute
   '/factory/editorial': typeof FactoryEditorialRoute
   '/factory/opportunities': typeof FactoryOpportunitiesRoute
@@ -498,6 +505,7 @@ export interface FileRoutesByTo {
   '/studio': typeof StudioRoute
   '/support': typeof SupportRoute
   '/vendor': typeof VendorRoute
+  '/account/subscription': typeof AccountSubscriptionRoute
   '/book/$slug': typeof BookSlugRoute
   '/factory/editorial': typeof FactoryEditorialRoute
   '/factory/opportunities': typeof FactoryOpportunitiesRoute
@@ -567,6 +575,7 @@ export interface FileRoutesById {
   '/studio': typeof StudioRoute
   '/support': typeof SupportRoute
   '/vendor': typeof VendorRoute
+  '/account_/subscription': typeof AccountSubscriptionRoute
   '/book/$slug': typeof BookSlugRoute
   '/factory_/editorial': typeof FactoryEditorialRoute
   '/factory_/opportunities': typeof FactoryOpportunitiesRoute
@@ -637,6 +646,7 @@ export interface FileRouteTypes {
     | '/studio'
     | '/support'
     | '/vendor'
+    | '/account/subscription'
     | '/book/$slug'
     | '/factory/editorial'
     | '/factory/opportunities'
@@ -705,6 +715,7 @@ export interface FileRouteTypes {
     | '/studio'
     | '/support'
     | '/vendor'
+    | '/account/subscription'
     | '/book/$slug'
     | '/factory/editorial'
     | '/factory/opportunities'
@@ -773,6 +784,7 @@ export interface FileRouteTypes {
     | '/studio'
     | '/support'
     | '/vendor'
+    | '/account_/subscription'
     | '/book/$slug'
     | '/factory_/editorial'
     | '/factory_/opportunities'
@@ -842,6 +854,7 @@ export interface RootRouteChildren {
   StudioRoute: typeof StudioRoute
   SupportRoute: typeof SupportRoute
   VendorRoute: typeof VendorRoute
+  AccountSubscriptionRoute: typeof AccountSubscriptionRoute
   BookSlugRoute: typeof BookSlugRoute
   FactoryEditorialRoute: typeof FactoryEditorialRoute
   FactoryOpportunitiesRoute: typeof FactoryOpportunitiesRoute
@@ -1036,6 +1049,13 @@ declare module '@tanstack/react-router' {
       path: '/vendor'
       fullPath: '/vendor'
       preLoaderRoute: typeof VendorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/account_/subscription': {
+      id: '/account_/subscription'
+      path: '/account/subscription'
+      fullPath: '/account/subscription'
+      preLoaderRoute: typeof AccountSubscriptionRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/book/$slug': {
@@ -1378,6 +1398,7 @@ const rootRouteChildren: RootRouteChildren = {
   StudioRoute: StudioRoute,
   SupportRoute: SupportRoute,
   VendorRoute: VendorRoute,
+  AccountSubscriptionRoute: AccountSubscriptionRoute,
   BookSlugRoute: BookSlugRoute,
   FactoryEditorialRoute: FactoryEditorialRoute,
   FactoryOpportunitiesRoute: FactoryOpportunitiesRoute,

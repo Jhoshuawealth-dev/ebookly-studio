@@ -11,6 +11,7 @@ import { useCurrentUser } from "@/lib/auth";
 import { generateStudioAI, getAIDraft } from "@/lib/studio-ai.functions";
 import { projectBrief } from "@/lib/studio-ai";
 import type { Project } from "@/lib/store";
+import { AIUsage } from "@/components/billing/AIUsage";
 
 const actions = ["Improve readability", "Correct grammar", "Expand", "Shorten", "Rewrite", "Change tone"] as const;
 export function AISelectionEditor({ editor, project, onSnapshot }: { editor: Editor; project: Project; onSnapshot: () => void }) {
@@ -25,7 +26,7 @@ export function AISelectionEditor({ editor, project, onSnapshot }: { editor: Edi
     setPending(true); setError("");
     try { const result = await generate({ data: { projectId: project.id, brief: { ...projectBrief(project), tone }, operation: "edit", editText: text, editAction: action, replace: true, chapterId: "" } }); client.setQueryData(key, result.draft); if (result.error) setError(result.error); }
     catch (e) { setError(e instanceof Error ? e.message : "Could not finish the suggestion. Check saved results before trying again."); }
-    finally { setPending(false); }
+    finally { setPending(false); void client.invalidateQueries({ queryKey: ["billing", user?.id] }); }
   }
   function accept() {
     const { from, to } = editor.state.selection; const selected = editor.state.doc.textBetween(from, to, "\n");
@@ -35,7 +36,8 @@ export function AISelectionEditor({ editor, project, onSnapshot }: { editor: Edi
   return <section className="mt-6 space-y-3 border-t pt-4"><h3 className="flex items-center gap-2 text-sm font-semibold"><Sparkles className="size-4 text-primary" /> Editorial assistant</h3>
     {!user ? <Button asChild variant="outline" size="sm"><Link to="/signin">Sign in for AI editing</Link></Button> : <>
       <div className="flex flex-wrap items-center gap-2"><select aria-label="Editorial action" value={action} onChange={e => { const next = actions.find(a => a === e.target.value); if (next) setAction(next); }} className="h-9 max-w-full rounded-md border bg-background px-2 text-sm">{actions.map(a => <option key={a}>{a}</option>)}</select>{action === "Change tone" && <Input aria-label="Editorial tone" className="w-40" value={tone} onChange={e => setTone(e.target.value)} maxLength={100} />}<Button size="sm" disabled={busy} onClick={() => void run()}>{busy ? <Loader2 className="animate-spin" /> : <Sparkles />} Suggest edit</Button></div>
-      <p className="text-xs text-muted-foreground">Selected text only · uses AI credits · writing stays unchanged until accepted.</p>
+      <AIUsage operation="edit"/>
+      <p className="text-xs text-muted-foreground">Selected text only · writing stays unchanged until accepted.</p>
       {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
       {output?.body && <details open><summary className="cursor-pointer text-sm font-medium">Saved suggestion</summary><div className="mt-3 max-h-64 overflow-auto whitespace-pre-wrap border-y py-3 text-sm leading-6">{output.body}</div><Button className="mt-3" size="sm" disabled={busy} onClick={accept}><Check /> Replace selected passage</Button></details>}
       <Button variant="link" size="sm" className="px-0" onClick={() => void query.refetch()}>Check saved results</Button>

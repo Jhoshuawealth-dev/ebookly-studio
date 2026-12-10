@@ -15,8 +15,9 @@
 - [x] Phase 4: PDF/EPUB preview generation, contents/page numbering and actionable quality checks.
 - [x] Phase 4: automated rules tests and desktop/mobile browser verification of editing, persistence and actual downloaded books.
 - [ ] Phase 4: live signed-in AI selected-text editing and cover artwork verification — blocked because test-account access was declined.
-- [ ] Phase 5: subscription configuration, private billing records, AI credit ledger and server-enforced usage limits.
-- [ ] Phase 5: billing and usage screens, full PDF/EPUB export entitlement checks; Free remains preview-only.
+- [x] Phase 5: subscription configuration, private billing records, AI credit ledger and server-enforced monthly AI-enabled project limits; existing browser manuscripts remain available.
+- [x] Phase 5: billing and usage screens, credit counters, and full PDF/EPUB export entitlement checks; Free remains preview-only.
+- [x] Phase 5: essential subscription/preview rule checks and owner-only billing access inspection; no browser or live-payment testing performed.
 - [ ] Phase 5: payment provider connection and verified paid subscription activation — awaiting seller country and provider approval.
 - [ ] Final phases: browser/end-to-end verification deferred at the user's request; retain essential rule checks during implementation.
 - [ ] Phases 5–12: subscriptions, marketplace, vendors, finances, marketing, social, factory, launch readiness.

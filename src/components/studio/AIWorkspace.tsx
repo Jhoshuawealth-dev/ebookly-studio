@@ -13,6 +13,7 @@ import { useCurrentUser } from "@/lib/auth";
 import { updateProject, type Project } from "@/lib/store";
 import { approveAIOutline, generateStudioAI, getAIDraft } from "@/lib/studio-ai.functions";
 import { mergeOutlineChapters, projectBrief, type AIDraft, type AIOperation, type OutlineItem } from "@/lib/studio-ai";
+import { AIUsage } from "@/components/billing/AIUsage";
 
 const names: Record<AIOperation, string> = { ideas: "Exploring book ideas", titles: "Finding titles", research: "Researching your topic", outline: "Preparing your outline", chapter: "Drafting your chapter", edit: "Preparing an editorial suggestion", cover: "Creating cover artwork" };
 
@@ -52,7 +53,7 @@ export function AIWorkspace({ project, onManuscript }: { project: Project; onMan
       if (operation === "chapter") updateProject(project.id, { status: "Drafting" });
       toast.success(operation === "chapter" ? "Chapter draft saved" : "AI results saved");
     } catch (e) { setError(e instanceof Error ? e.message : "Writing could not finish. Your work is unchanged."); }
-    finally { setPending(null); }
+    finally { setPending(null); void client.invalidateQueries({ queryKey: ["billing", user.id] }); }
   }
   async function approveOutline() {
     if (!user || busy || !outline.length) return;
@@ -92,6 +93,7 @@ export function AIWorkspace({ project, onManuscript }: { project: Project; onMan
         <h2 className="text-2xl font-semibold">From a spark to your first draft</h2></div>
       <span className="flex items-center gap-2 text-sm text-muted-foreground"><FileText className="size-4" /> {approved ? "Outline approved" : "Author approval pending"}</span>
     </div>
+    {user && <div className="mb-5"><AIUsage/></div>}
     {!user && <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-y bg-secondary/40 px-4 py-3">
       <p className="text-sm">Sign in to create with AI. Your browser manuscripts stay here.</p><Button asChild size="sm"><Link to="/signin">Sign in</Link></Button>
     </div>}

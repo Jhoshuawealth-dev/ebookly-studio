@@ -4,6 +4,14 @@ import JSZip from "jszip";
 import { defaultFormat, markdown, previewProject } from "./book-production";
 import { renderCover } from "./cover-renderer";
 import type { Project } from "./store";
+import { authorizeFullExport } from "./billing.functions";
+
+async function exportProject(original: Project, mode: "preview" | "full") {
+  if (mode === "preview") return previewProject(original);
+  // Every full export checks fresh server evidence, not a client-side plan flag.
+  await authorizeFullExport();
+  return original;
+}
 
 function xml(value: string) { return value.replace(/[<>&"']/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;', "'": '&apos;' })[c] ?? c); }
 function png(canvas: HTMLCanvasElement) { return new Promise<Blob>((resolve, reject) => canvas.toBlob(b => b ? resolve(b) : reject(new Error("Could not prepare image.")), "image/png")); }
@@ -12,8 +20,8 @@ async function imagePng(src: string) {
   const canvas = document.createElement("canvas"); canvas.width = image.naturalWidth; canvas.height = image.naturalHeight;
   const ctx = canvas.getContext("2d"); if (!ctx) throw new Error("Images could not be rendered."); ctx.drawImage(image, 0, 0); return new Uint8Array(await (await png(canvas)).arrayBuffer());
 }
-export async function exportPDF(original: Project): Promise<Blob> {
-  const project = previewProject(original); const format = project.format ?? defaultFormat;
+export async function exportPDF(original: Project, mode: "preview" | "full" = "preview"): Promise<Blob> {
+  const project = await exportProject(original, mode); const format = project.format ?? defaultFormat;
   if (!project.chapters.length) throw new Error("Write a chapter before preparing a preview.");
   const pdf = await PDFDocument.create(); pdf.registerFontkit(fontkit); pdf.setTitle(project.title); pdf.setAuthor(project.author ?? ""); pdf.setCreator("Eboookly");
   const family = format.font === "serif" ? "NotoSerif" : "NotoSans";
@@ -48,7 +56,7 @@ export async function exportPDF(original: Project): Promise<Blob> {
     y -= lineHeight * 1.5;
   }
   drawRuns([{ text: project.title, font: bold }], 24); drawRuns([{ text: project.subtitle, font: regular }]); drawRuns([{ text: project.author ?? "", font: regular }]);
-  drawRuns([{ text: project.copyright ?? "", font: regular }]); drawRuns([{ text: "PREVIEW — First chapter, up to 600 words. Not the complete ebook.", font: italic }]);
+  drawRuns([{ text: project.copyright ?? "", font: regular }]); if (mode === "preview") drawRuns([{ text: "PREVIEW — First chapter, up to 600 words. Not the complete ebook.", font: italic }]);
   if (format.contents) { drawRuns([{ text: "Contents", font: bold }], 18); project.chapters.forEach((c, index) => drawRuns([{ text: `${format.numbering ? `${index + 1}. ` : ""}${c.title}`, font: regular }])); }
   function runs(node: Node, font: PDFFont = regular): { text: string; font: PDFFont }[] {
     if (node.nodeType === Node.TEXT_NODE) return [{ text: node.textContent ?? "", font }];
@@ -71,11 +79,11 @@ export async function exportPDF(original: Project): Promise<Blob> {
     const container = document.createElement("div"); container.innerHTML = markdown.render(chapter.body);
     for (const element of Array.from(container.children)) await block(element);
   }
-  pdf.getPages().forEach((p, index) => { if (index === 0) return; p.drawText("Eboookly · Preview", { x: margin, y: 28, size: 9, font: regular, color: muted }); if (format.pageNumbers) p.drawText(String(index), { x: width - margin - 20, y: 28, size: 9, font: regular, color: muted }); });
+  pdf.getPages().forEach((p, index) => { if (index === 0) return; if (mode === "preview") p.drawText("Eboookly · Preview", { x: margin, y: 28, size: 9, font: regular, color: muted }); if (format.pageNumbers) p.drawText(String(index), { x: width - margin - 20, y: 28, size: 9, font: regular, color: muted }); });
   return new Blob([new Uint8Array(await pdf.save())], { type: "application/pdf" });
 }
-export async function exportEPUB(original: Project): Promise<Blob> {
-  const project = previewProject(original); const format = project.format ?? defaultFormat;
+export async function exportEPUB(original: Project, mode: "preview" | "full" = "preview"): Promise<Blob> {
+  const project = await exportProject(original, mode); const format = project.format ?? defaultFormat;
   if (!project.chapters.length) throw new Error("Write a chapter before preparing a preview.");
   const zip = new JSZip(); zip.file("mimetype", "application/epub+zip", { compression: "STORE" });
   zip.file("META-INF/container.xml", '<?xml version="1.0"?><container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container"><rootfiles><rootfile full-path="OEBPS/package.opf" media-type="application/oebps-package+xml"/></rootfiles></container>');
@@ -84,7 +92,7 @@ export async function exportEPUB(original: Project): Promise<Blob> {
   const document = (title: string, content: string) => `<?xml version="1.0" encoding="utf-8"?><html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="${lang}" xml:lang="${lang}"><head><title>${xml(title)}</title><link rel="stylesheet" type="text/css" href="style.css"/></head><body>${content}</body></html>`;
   zip.file("OEBPS/style.css", `body{font-family:${format.font === "serif" ? "Georgia,serif" : "Arial,sans-serif"};font-size:${format.size}pt;line-height:${format.lineHeight};margin:5%;}h1,h2,h3{line-height:1.25;}img{max-width:100%;height:auto;}blockquote{border-left:2px solid currentColor;padding-left:1em;} .caption{font-style:italic;} .preview{border-top:1px solid currentColor;padding-top:1em;}`);
   zip.file("OEBPS/cover.xhtml", document(project.title, `<img src="cover.png" alt="${xml(project.title)} cover"/>`));
-  zip.file("OEBPS/title.xhtml", document(project.title, `<h1>${xml(project.title)}</h1><p>${xml(project.subtitle)}</p><p>${xml(project.author ?? "")}</p><p>${xml(project.copyright ?? "")}</p><p class="preview">PREVIEW — First chapter, up to 600 words. Not the complete ebook.</p>`));
+  zip.file("OEBPS/title.xhtml", document(project.title, `<h1>${xml(project.title)}</h1><p>${xml(project.subtitle)}</p><p>${xml(project.author ?? "")}</p><p>${xml(project.copyright ?? "")}</p>${mode === "preview" ? '<p class="preview">PREVIEW — First chapter, up to 600 words. Not the complete ebook.</p>' : ""}`));
   let images = 0; let imageManifest = "";
   const items: { id: string; title: string; file: string }[] = [];
   for (const [index, chapter] of project.chapters.entries()) {
@@ -97,6 +105,6 @@ export async function exportEPUB(original: Project): Promise<Blob> {
   }
   zip.file("OEBPS/nav.xhtml", document("Contents", `<nav epub:type="toc"><h1>Contents</h1><ol><li><a href="title.xhtml">Book information</a></li>${items.map(item => `<li><a href="${item.file}">${xml(item.title)}</a></li>`).join("")}</ol></nav>`));
   const modified = new Date().toISOString().replace(/\.\d{3}Z$/, "Z");
-  zip.file("OEBPS/package.opf", `<?xml version="1.0" encoding="utf-8"?><package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="book-id"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:identifier id="book-id">urn:uuid:${xml(project.id)}</dc:identifier><dc:title>${xml(project.title)} — Preview</dc:title><dc:creator>${xml(project.author ?? "")}</dc:creator><dc:language>${lang}</dc:language><meta property="dcterms:modified">${modified}</meta></metadata><manifest><item id="cover-image" href="cover.png" media-type="image/png" properties="cover-image"/><item id="cover" href="cover.xhtml" media-type="application/xhtml+xml"/><item id="title" href="title.xhtml" media-type="application/xhtml+xml"/><item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/><item id="css" href="style.css" media-type="text/css"/>${items.map(item => `<item id="${item.id}" href="${item.file}" media-type="application/xhtml+xml"/>`).join("")}${imageManifest}</manifest><spine><itemref idref="cover"/><itemref idref="title"/>${format.contents ? '<itemref idref="nav"/>' : ""}${items.map(item => `<itemref idref="${item.id}"/>`).join("")}</spine></package>`);
+  zip.file("OEBPS/package.opf", `<?xml version="1.0" encoding="utf-8"?><package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="book-id"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:identifier id="book-id">urn:uuid:${xml(project.id)}</dc:identifier><dc:title>${xml(project.title)}${mode === "preview" ? " — Preview" : ""}</dc:title><dc:creator>${xml(project.author ?? "")}</dc:creator><dc:language>${lang}</dc:language><meta property="dcterms:modified">${modified}</meta></metadata><manifest><item id="cover-image" href="cover.png" media-type="image/png" properties="cover-image"/><item id="cover" href="cover.xhtml" media-type="application/xhtml+xml"/><item id="title" href="title.xhtml" media-type="application/xhtml+xml"/><item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/><item id="css" href="style.css" media-type="text/css"/>${items.map(item => `<item id="${item.id}" href="${item.file}" media-type="application/xhtml+xml"/>`).join("")}${imageManifest}</manifest><spine><itemref idref="cover"/><itemref idref="title"/>${format.contents ? '<itemref idref="nav"/>' : ""}${items.map(item => `<itemref idref="${item.id}"/>`).join("")}</spine></package>`);
   return zip.generateAsync({ type: "blob", mimeType: "application/epub+zip", compression: "DEFLATE" });
 }
