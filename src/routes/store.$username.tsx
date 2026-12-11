@@ -1,7 +1,15 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { Store } from "lucide-react";
-import { BookCover } from "@/components/BookCover";
-import { Button } from "@/components/ui/button";
-import { pageHead, sampleBooks } from "@/lib/product";
-export const Route=createFileRoute("/store/$username")({head:({params})=>{const book=sampleBooks.find(b=>b.store===params.username);return pageHead(book?`${book.author} — Author storefront`:"Store unavailable","Explore an independent author’s sample storefront and ebook catalogue.",`/store/${encodeURIComponent(params.username)}`);},component:Storefront});
-function Storefront(){const {username}=Route.useParams();const books=sampleBooks.filter(b=>b.store===username);const author=books[0]?.author;return <section className="site-container py-12"><div className="border-y bg-secondary/50 px-6 py-10"><Store className="mb-4 size-8 text-primary"/><p className="eyebrow">Independent author · Sample storefront</p><h1 className="text-4xl font-bold">{author ?? "Store unavailable"}</h1><p className="mt-4 text-sm text-muted-foreground">{author ? "An independent voice in the Eboookly sample catalogue. Biography, banner and social links have not been supplied." : "This storefront is not in the sample catalogue."}</p></div><h2 className="mt-10 text-2xl font-bold">Published ebook previews</h2><div className="mt-6 grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-5">{books.map(book=><Link key={book.slug} to="/book/$slug" params={{slug:book.slug}}><BookCover title={book.title} author={book.author} hue={book.hue}/><h3 className="mt-3 font-semibold">{book.title}</h3><p className="mt-1 text-sm text-muted-foreground">${book.price.toFixed(2)} · Sample</p></Link>)}</div><p className="mt-8 text-sm text-muted-foreground">No live ratings, reviews or sales. This is a storefront preview.</p><Button asChild variant="outline" className="mt-6"><Link to="/marketplace">All books</Link></Button></section>;}
+import { createFileRoute } from "@tanstack/react-router";
+import { StorefrontScreen } from "@/components/marketplace/StorefrontScreen";
+import { pageHead, titleFromSlug } from "@/lib/marketplace-title";
+export const Route = createFileRoute("/store/$username")({
+  head: ({ params }) => pageHead(
+    `${titleFromSlug(params.username)} — Vendor storefront`,
+    "Explore the published ebooks in this independent vendor's Eboookly storefront.",
+    `/store/${encodeURIComponent(params.username)}`,
+  ),
+  component: Storefront,
+});
+function Storefront() {
+  const { username } = Route.useParams();
+  return <StorefrontScreen username={username} />;
+}

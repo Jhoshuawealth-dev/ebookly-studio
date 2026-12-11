@@ -17,7 +17,7 @@ describe("App routing", () => {
   });
 });
 
-const paths = ["/", "/how-it-works", "/pricing", "/login", "/signup", "/signin", "/onboarding", "/studio", "/studio/create", "/studio/my-books", "/studio/editor/example", "/marketplace", "/marketplace/category/business", "/book/quiet-leadership", "/store/daniel-ferro", ...pageCatalog.map(page => page.path)];
+const paths = ["/", "/how-it-works", "/pricing", "/login", "/signup", "/signin", "/onboarding", "/studio", "/studio/create", "/studio/my-books", "/studio/editor/example", "/marketplace", "/marketplace/category/business", "/book/quiet-leadership", "/store/daniel-ferro", "/cart", "/library", ...pageCatalog.map(page => page.path)];
 describe("Approved page inventory", () => {
  it.each([...new Set(paths)])("matches %s to its own content page", path => {
   const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });

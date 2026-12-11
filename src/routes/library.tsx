@@ -1,5 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ShellPage } from "@/components/site/ShellPage";
+import { ReaderLibrary } from "@/components/marketplace/ReaderLibrary";
 import { pageHead } from "@/lib/product";
-export const Route = createFileRoute("/library")({ head: () => pageHead("Your reading library", "Purchased books, favourites, downloads and receipts will appear here.", "/library"), component: Page });
-function Page() { return <ShellPage path="/library"/>; }
+export const Route = createFileRoute("/library")({
+  head: () => pageHead("Your reading library", "The ebooks you own, the books you saved and your receipts, all in one place.", "/library"),
+  component: ReaderLibrary,
+});

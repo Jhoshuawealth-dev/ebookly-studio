@@ -11,7 +11,7 @@ export const pageCatalog = [
     "group": "account",
     "label": "Reader library",
     "title": "Your reading library",
-    "description": "Purchased books, favourites, downloads and receipts will appear here."
+    "description": "The ebooks you own, the books you saved and your receipts."
   },
   {
     "path": "/notifications",

@@ -10,11 +10,4 @@ export function pageHead(title: string, description: string, path: string) {
   return { meta: [{ title: `${title} — Eboookly` }, { name: "description", content: description }, { property: "og:title", content: `${title} — Eboookly` }, { property: "og:description", content: description }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }], links: [{ rel: "canonical", href: `${CANONICAL_ORIGIN}${path}` }] };
 }
 export const categories = ["Business", "Technology", "Education", "Health and wellness", "Finance", "Self-development", "Fiction", "Lifestyle", "Marketing", "Religion and spirituality"];
-export const sampleBooks = [
- { slug: "the-balcony-garden", title: "The Balcony Garden", author: "Amara Osei", store: "amara-osei", price: 7.99, hue: 140, category: "Lifestyle", description: "A thoughtful guide to growing a little more green in the spaces we call home." },
- { slug: "quiet-leadership", title: "Quiet Leadership", author: "Daniel Ferro", store: "daniel-ferro", price: 12, hue: 250, category: "Business", description: "A fresh perspective on leading with intention, listening deeply and building trust." },
- { slug: "spice-roads", title: "Spice Roads", author: "Leila Haddad", store: "leila-haddad", price: 9.50, hue: 40, category: "Lifestyle", description: "Discover the stories, traditions and everyday rituals behind a world of flavor." },
- { slug: "code-for-curious-minds", title: "Code for Curious Minds", author: "Tomás Reyes", store: "tomas-reyes", price: 14.99, hue: 200, category: "Technology", description: "An approachable starting point for curious people exploring the world of code." },
- { slug: "small-money-big-plans", title: "Small Money, Big Plans", author: "Grace Mensah", store: "grace-mensah", price: 6.99, hue: 90, category: "Finance", description: "Build a more intentional relationship with money, one small step at a time." },
-];
 export const categorySlug = (category: string) => category.toLowerCase().replaceAll(" ", "-");

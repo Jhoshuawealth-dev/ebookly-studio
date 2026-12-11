@@ -1,5 +1,5 @@
 import { Link, useLocation } from "@tanstack/react-router";
-import { BookOpen, Factory, Home, LayoutDashboard, Megaphone, Menu, PenLine, Store, X } from "lucide-react";
+import { BookOpen, Factory, Home, LayoutDashboard, Megaphone, Menu, PenLine, ShoppingBasket, Store, X } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { AccountMenu } from "./AccountMenu";
 import { Logo } from "./Logo";
@@ -7,7 +7,7 @@ import { Button } from "./ui/button";
 import { PublicLayout } from "./site/PublicLayout";
 import { CreditBadge } from "./billing/CreditBadge";
 const nav = [
- {to:"/dashboard",label:"Overview",icon:LayoutDashboard}, {to:"/studio",label:"Eboookly Studio",icon:PenLine}, {to:"/marketplace",label:"Marketplace",icon:Store}, {to:"/vendor",label:"Vendor Dashboard",icon:Store}, {to:"/marketing",label:"Marketing Studio",icon:Megaphone}, {to:"/library",label:"Reading Library",icon:BookOpen}, {to:"/factory",label:"AI Ebook Factory",icon:Factory},
+ {to:"/dashboard",label:"Overview",icon:LayoutDashboard}, {to:"/studio",label:"Eboookly Studio",icon:PenLine}, {to:"/marketplace",label:"Marketplace",icon:Store}, {to:"/vendor",label:"Vendor Dashboard",icon:Store}, {to:"/marketing",label:"Marketing Studio",icon:Megaphone}, {to:"/library",label:"Reading Library",icon:BookOpen}, {to:"/cart",label:"Basket",icon:ShoppingBasket}, {to:"/factory",label:"AI Ebook Factory",icon:Factory},
 ] as const;
 export function AppShell({ children }: { children: ReactNode }) {
  const { pathname } = useLocation();

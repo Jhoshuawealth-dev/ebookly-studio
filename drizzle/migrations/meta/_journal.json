@@ -29,6 +29,13 @@
       "when": 1796864684793,
       "tag": "0003_phase5_billing_write_grants",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796964699143,
+      "tag": "0004_phase6_marketplace_catalogue",
+      "breakpoints": true
     }
   ]
 }

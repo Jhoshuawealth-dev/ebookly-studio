@@ -102,6 +102,75 @@ export type Database = {
           },
         ]
       }
+      book_reviews: {
+        Row: {
+          comment: string
+          created_at: string
+          id: string
+          listing_id: string
+          rating: number
+          reviewer_name: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          comment?: string
+          created_at?: string
+          id?: string
+          listing_id: string
+          rating: number
+          reviewer_name: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          comment?: string
+          created_at?: string
+          id?: string
+          listing_id?: string
+          rating?: number
+          reviewer_name?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "book_reviews_listing_id_fkey"
+            columns: ["listing_id"]
+            isOneToOne: false
+            referencedRelation: "marketplace_listings"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      cart_items: {
+        Row: {
+          added_at: string
+          listing_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          added_at?: string
+          listing_id: string
+          user_id: string
+        }
+        Update: {
+          added_at?: string
+          listing_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cart_items_listing_id_fkey"
+            columns: ["listing_id"]
+            isOneToOne: false
+            referencedRelation: "marketplace_listings"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       credit_transactions: {
         Row: {
           amount: number
@@ -144,6 +213,181 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "profiles"
             referencedColumns: ["id"]
+          },
+        ]
+      }
+      favourites: {
+        Row: {
+          created_at: string
+          listing_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          listing_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          listing_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "favourites_listing_id_fkey"
+            columns: ["listing_id"]
+            isOneToOne: false
+            referencedRelation: "marketplace_listings"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      library_entries: {
+        Row: {
+          acquired_at: string
+          id: string
+          listing_id: string
+          receipt_url: string | null
+          source: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          acquired_at?: string
+          id?: string
+          listing_id: string
+          receipt_url?: string | null
+          source?: string
+          user_id: string
+        }
+        Update: {
+          acquired_at?: string
+          id?: string
+          listing_id?: string
+          receipt_url?: string | null
+          source?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "library_entries_listing_id_fkey"
+            columns: ["listing_id"]
+            isOneToOne: false
+            referencedRelation: "marketplace_listings"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      marketplace_categories: {
+        Row: {
+          active: boolean
+          created_at: string
+          name: string
+          slug: string
+          sort_order: number
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean
+          created_at?: string
+          name: string
+          slug: string
+          sort_order?: number
+        }
+        Update: {
+          active?: boolean
+          created_at?: string
+          name?: string
+          slug?: string
+          sort_order?: number
+        }
+        Relationships: []
+      }
+      marketplace_listings: {
+        Row: {
+          author: string
+          category_slug: string
+          cover_hue: number
+          cover_url: string | null
+          created_at: string
+          currency: string
+          description: string
+          id: string
+          owner_id: string | null
+          pages: number
+          preview_markdown: string
+          price_cents: number
+          published_at: string | null
+          rating_avg: number | null
+          rating_count: number
+          rating_sum: number
+          sales_count: number
+          slug: string
+          status: string
+          subtitle: string
+          title: string
+          updated_at: string
+          vendor_username: string
+        }
+        ComputedFields: never
+        Insert: {
+          author: string
+          category_slug: string
+          cover_hue?: number
+          cover_url?: string | null
+          created_at?: string
+          currency?: string
+          description?: string
+          id?: string
+          owner_id?: string | null
+          pages?: number
+          preview_markdown?: string
+          price_cents?: number
+          published_at?: string | null
+          rating_avg?: never
+          rating_count?: number
+          rating_sum?: number
+          sales_count?: number
+          slug: string
+          status?: string
+          subtitle?: string
+          title: string
+          updated_at?: string
+          vendor_username: string
+        }
+        Update: {
+          author?: string
+          category_slug?: string
+          cover_hue?: number
+          cover_url?: string | null
+          created_at?: string
+          currency?: string
+          description?: string
+          id?: string
+          owner_id?: string | null
+          pages?: number
+          preview_markdown?: string
+          price_cents?: number
+          published_at?: string | null
+          rating_avg?: never
+          rating_count?: number
+          rating_sum?: number
+          sales_count?: number
+          slug?: string
+          status?: string
+          subtitle?: string
+          title?: string
+          updated_at?: string
+          vendor_username?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "marketplace_listings_category_slug_fkey"
+            columns: ["category_slug"]
+            isOneToOne: false
+            referencedRelation: "marketplace_categories"
+            referencedColumns: ["slug"]
           },
         ]
       }

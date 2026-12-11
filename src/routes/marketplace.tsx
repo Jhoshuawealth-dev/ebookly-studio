@@ -1,4 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { MarketplacePreview } from "@/components/site/MarketplacePreview";
+import { MarketplaceBrowser } from "@/components/marketplace/MarketplaceBrowser";
 import { pageHead } from "@/lib/product";
-export const Route=createFileRoute("/marketplace")({head:()=>pageHead("Marketplace — Discover ebooks","Explore sample books and independent author storefronts in Eboookly Marketplace.","/marketplace"),component:MarketplacePreview});
+export const Route = createFileRoute("/marketplace")({
+  head: () => pageHead("Marketplace — Discover ebooks", "Browse, search and filter ebooks from independent authors and publishers in the Eboookly Marketplace.", "/marketplace"),
+  component: () => <MarketplaceBrowser />,
+});
