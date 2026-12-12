@@ -48,3 +48,5 @@ use the editor.
 - Reserve AI credits and monthly AI-enabled project slots atomically after acquiring the draft lock; refund only confirmed unstarted calls and never replay unknown outcomes, to prevent concurrent overspending and duplicate billing.
 - Keep plan allowances and action costs configurable in protected database configuration; manuscript projects stay browser-local and project quotas govern AI-enabled projects per billing period until the Studio data phase.
 - Keep billing UI outside route modules and preserve the existing subscription URL alongside its account alias, so route splitting and shared navigation stay connected.
+- Marketplace listings, categories, reviews, favourites, basket and library live in Lovable Cloud; listings and library ownership are service-write-only, so books cannot be self-published or self-granted without editorial approval or a verified purchase.
+- Public marketplace reads use the browser client under RLS; reader actions use authenticated server functions, with pure rules in src/lib/marketplace.ts so they stay testable.

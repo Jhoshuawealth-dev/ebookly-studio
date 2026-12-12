@@ -18,6 +18,8 @@
 - [x] Phase 5: subscription configuration, private billing records, AI credit ledger and server-enforced monthly AI-enabled project limits; existing browser manuscripts remain available.
 - [x] Phase 5: billing and usage screens, credit counters, and full PDF/EPUB export entitlement checks; Free remains preview-only.
 - [x] Phase 5: essential subscription/preview rule checks and owner-only billing access inspection; no browser or live-payment testing performed.
-- [ ] Phase 5: Paddle payment connection, plan setup and verified paid subscription activation — Nigeria confirmed as seller country; awaiting owner approval to activate Paddle, then Paddle verification for live payments.
+- [ ] Phase 5: payment connection and verified paid subscription activation — owner chose not to connect Paddle for now (Nigeria is the seller country); billing screens stay unchanged until payments are approved.
+- [x] Phase 6: marketplace catalogue online — categories, search, price filter, sorting, book pages with previews, reviews and ratings, related books, vendor storefronts, multi-vendor basket, saved books and reader library.
+- [ ] Phase 6: checkout, purchased downloads and receipts — waits on a payment connection (Phase 8).
 - [ ] Final phases: browser/end-to-end verification deferred at the user's request; retain essential rule checks during implementation.
 - [ ] Phases 5–12: subscriptions, marketplace, vendors, finances, marketing, social, factory, launch readiness.
