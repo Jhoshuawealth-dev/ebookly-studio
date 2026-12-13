@@ -7,7 +7,8 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { categories, categorySlug } from "@/lib/product";
-import { money, previewParagraphs, ratingOf, relatedListings, uniqueBy, type Listing } from "@/lib/marketplace";
+import { money, ratingOf, relatedListings, uniqueBy, type Listing } from "@/lib/marketplace";
+import { BookReadingPreview } from "./BookReadingPreview";
 import {
   bookListingOptions,
   catalogueOptions,
@@ -55,14 +56,13 @@ export function BookDetail({ slug }: { slug: string }) {
   const inBasket = basket.data?.lines.some((line) => line.listing.id === book.id) ?? false;
   const saved = favourites.data?.listings.some((item) => item.id === book.id) ?? false;
   const ratingValue = ratingOf(book);
-  const paragraphs = previewParagraphs(book.previewMarkdown);
   const categoryName = categories.find((name) => categorySlug(name) === book.categorySlug) ?? book.categorySlug;
 
   return (
     <section className="site-container py-12">
       <Link to="/marketplace" className="text-sm text-primary">← All books</Link>
       <div className="mt-8 grid gap-10 md:grid-cols-[270px_minmax(0,1fr)]">
-        <BookCover title={book.title} author={book.author} hue={book.coverHue} className="mx-auto w-full max-w-[270px]" />
+        <BookCover title={book.title} author={book.author} hue={book.coverHue} coverUrl={book.coverUrl} priority className="mx-auto w-full max-w-[270px]" />
         <div className="min-w-0">
           <p className="eyebrow">Ebook listing</p>
           <h1 className="text-4xl font-bold">{book.title}</h1>
@@ -102,19 +102,7 @@ export function BookDetail({ slug }: { slug: string }) {
           </div>
           {!actions.signedIn && <p className="mt-3 text-xs text-muted-foreground">Sign in to save books, leave a review or keep a basket.</p>}
           {preview && (
-            <div className="mt-6 border-y bg-secondary/30 p-6">
-              <h2 className="font-semibold">Preview</h2>
-              {paragraphs.length > 0 ? (
-                <div className="mt-3 space-y-4">
-                  {paragraphs.map((paragraph, index) => (
-                    <p key={index} className="text-sm leading-7 text-muted-foreground">{paragraph}</p>
-                  ))}
-                  <p className="text-xs text-muted-foreground">This is the author-supplied preview. The complete book is available after purchase.</p>
-                </div>
-              ) : (
-                <p className="mt-2 text-sm leading-6 text-muted-foreground">The author has not supplied a preview for this book yet.</p>
-              )}
-            </div>
+            <BookReadingPreview book={book} />
           )}
         </div>
       </div>

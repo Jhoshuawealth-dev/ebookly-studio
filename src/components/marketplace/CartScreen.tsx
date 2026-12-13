@@ -54,7 +54,7 @@ export function CartScreen() {
                 <ul className="mt-4 divide-y">
                   {group.lines.map((line) => (
                     <li key={line.listing.id} className="flex gap-4 py-4">
-                      <BookCover title={line.listing.title} author={line.listing.author} hue={line.listing.coverHue} className="w-16 shrink-0" />
+                      <BookCover title={line.listing.title} author={line.listing.author} hue={line.listing.coverHue} coverUrl={line.listing.coverUrl} className="w-16 shrink-0" />
                       <div className="min-w-0 flex-1">
                         <Link to="/book/$slug" params={{ slug: line.listing.slug }} className="text-sm font-semibold hover:text-primary">
                           {line.listing.title}

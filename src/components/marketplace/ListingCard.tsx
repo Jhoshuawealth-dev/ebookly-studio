@@ -17,7 +17,7 @@ export function ListingCard({ listing, className = "" }: { listing: Listing; cla
   return (
     <article className={cn("group flex flex-col", className)}>
       <Link to="/book/$slug" params={{ slug: listing.slug }} aria-label={`View ${listing.title}`} className="block">
-        <BookCover title={listing.title} author={listing.author} hue={listing.coverHue} className="transition-transform group-hover:-translate-y-1" />
+        <BookCover title={listing.title} author={listing.author} hue={listing.coverHue} coverUrl={listing.coverUrl} className="transition-transform group-hover:-translate-y-1" />
       </Link>
       <h3 className="mt-4 text-sm font-semibold leading-snug">
         <Link to="/book/$slug" params={{ slug: listing.slug }} className="hover:text-primary">

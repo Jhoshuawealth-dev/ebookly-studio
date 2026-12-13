@@ -64,7 +64,7 @@ export function ReaderLibrary() {
               const receipt = safeReceiptUrl(entry.receiptUrl);
               return (
                 <li key={entry.listing.id} className="flex flex-wrap gap-4 py-5">
-                  <BookCover title={entry.listing.title} author={entry.listing.author} hue={entry.listing.coverHue} className="w-16 shrink-0" />
+                  <BookCover title={entry.listing.title} author={entry.listing.author} hue={entry.listing.coverHue} coverUrl={entry.listing.coverUrl} className="w-16 shrink-0" />
                   <div className="min-w-0 flex-1">
                     <Link to="/book/$slug" params={{ slug: entry.listing.slug }} className="text-sm font-semibold hover:text-primary">
                       {entry.listing.title}
