@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { LovableMark } from "@lovable.dev/cloud-auth-js/react";
 import { lovable } from "@/integrations/lovable/index";
 import { Button } from "@/components/ui/button";
 
@@ -21,9 +20,6 @@ export function SocialSignIn({ onDone }: { onDone: () => void }) {
       <Button type="button" variant="outline" onClick={() => go("google")}
         className="border-[#747775] bg-white text-[#1F1F1F] hover:bg-white/90 hover:text-[#1F1F1F]">
         {googleG}Continue with Google
-      </Button>
-      <Button type="button" variant="outline" onClick={() => go("lovable")}>
-        <LovableMark className="size-[18px]" />Continue with Lovable
       </Button>
       {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
       <div className="my-2 flex items-center gap-3 text-xs text-muted-foreground"><span className="h-px flex-1 bg-border" />or with email<span className="h-px flex-1 bg-border" /></div>
