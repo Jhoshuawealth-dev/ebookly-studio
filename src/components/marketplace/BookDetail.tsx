@@ -65,6 +65,7 @@ export function BookDetail({ slug }: { slug: string }) {
         <BookCover title={book.title} author={book.author} hue={book.coverHue} coverUrl={book.coverUrl} priority className="mx-auto w-full max-w-[270px]" />
         <div className="min-w-0">
           <p className="eyebrow">Ebook listing</p>
+          {book.description.includes("fictional demonstration edition") && <p className="mb-3 rounded-md border bg-secondary/40 px-3 py-2 text-xs text-muted-foreground">Sample edition · Author, content, prices and seeded reviews are fictional examples, not a book currently offered for sale.</p>}
           <h1 className="text-4xl font-bold">{book.title}</h1>
           {book.subtitle && <p className="mt-2 text-lg text-muted-foreground">{book.subtitle}</p>}
           <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
@@ -165,7 +166,7 @@ export function BookDetail({ slug }: { slug: string }) {
             <Store className="size-4 text-primary" />
             <h2 className="text-sm font-semibold">About the vendor</h2>
           </div>
-          <p className="text-sm text-muted-foreground">{book.author} publishes independently on Eboookly.</p>
+          <p className="text-sm text-muted-foreground">{book.description.includes("fictional demonstration edition") ? `${book.author} is a fictional author in this demonstration storefront.` : `${book.author} publishes independently on Eboookly.`}</p>
           <Button asChild variant="outline" size="sm" className="w-full">
             <Link to="/store/$username" params={{ username: book.vendorUsername }}>Visit storefront</Link>
           </Button>

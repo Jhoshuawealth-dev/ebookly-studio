@@ -1,6 +1,6 @@
 # Eboookly roadmap
 
-- [ ] Sample book upgrade: 12 original designed covers, expanded descriptions and formatted reading previews; browser testing remains deferred.
+- [x] Sample book upgrade: 12 original designed covers, expanded descriptions and formatted reading previews; browser testing remains deferred.
 
 - [x] Read the complete updated specification and preserve it verbatim.
 - [x] Record authoritative brand/business rules and obtain approval for the complete architecture and Phase 1 plan.

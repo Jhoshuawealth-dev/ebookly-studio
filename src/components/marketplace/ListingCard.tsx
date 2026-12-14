@@ -7,7 +7,7 @@ import { useCart, useFavourites, useMarketplaceActions } from "@/lib/marketplace
 import { cn } from "@/lib/utils";
 import { Stars } from "./Stars";
 
-export function ListingCard({ listing, className = "" }: { listing: Listing; className?: string }) {
+export function ListingCard({ listing, className = "", priority = false }: { listing: Listing; className?: string; priority?: boolean }) {
   const cart = useCart();
   const favourites = useFavourites();
   const actions = useMarketplaceActions();
@@ -17,8 +17,9 @@ export function ListingCard({ listing, className = "" }: { listing: Listing; cla
   return (
     <article className={cn("group flex flex-col", className)}>
       <Link to="/book/$slug" params={{ slug: listing.slug }} aria-label={`View ${listing.title}`} className="block">
-        <BookCover title={listing.title} author={listing.author} hue={listing.coverHue} coverUrl={listing.coverUrl} className="transition-transform group-hover:-translate-y-1" />
+        <BookCover title={listing.title} author={listing.author} hue={listing.coverHue} coverUrl={listing.coverUrl} priority={priority} className="transition-transform group-hover:-translate-y-1" />
       </Link>
+      {listing.description.includes("fictional demonstration edition") && <p className="mt-3 text-[10px] font-medium uppercase tracking-widest text-muted-foreground">Sample edition</p>}
       <h3 className="mt-4 text-sm font-semibold leading-snug">
         <Link to="/book/$slug" params={{ slug: listing.slug }} className="hover:text-primary">
           {listing.title}

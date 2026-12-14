@@ -108,8 +108,8 @@ export function MarketplaceBrowser({ category }: { category?: string }) {
         </p>
       ) : (
         <div className="mt-8 grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-5">
-          {books.map((book) => (
-            <ListingCard key={book.id} listing={book} />
+          {books.map((book, index) => (
+            <ListingCard key={book.id} listing={book} priority={index === 0} />
           ))}
         </div>
       )}
