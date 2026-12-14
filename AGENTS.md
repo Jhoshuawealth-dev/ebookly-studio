@@ -43,7 +43,8 @@ use the editor.
 - Use a persisted per-draft writing lock and conditional revision updates; never automatically replay an interrupted inference, because its billing outcome may be unknown.
 - Keep manuscript bodies as Markdown shared by the rich editor and exporters; optional formatting, cover and revision fields preserve older browser projects.
 - Generate books client-side with bundled Unicode fonts and EPUB packaging; full export preparation and download must recheck server-verified live paid entitlements, because client plan flags are not evidence of payment.
-- AI edits and cover artwork reuse owner-scoped draft storage and the persisted inference lock; applying suggestions is explicit and auxiliary operations do not invalidate approved outlines.
+- AI edits and cover artwork reuse owner-scoped draft storage and the persisted inference lock; edits and manual cover changes are explicit, while new signed-in projects automatically attach their first cover without replacing an existing image.
+- Automatic covers run only on project creation, reuse saved artwork and never replay a prior attempt; this prevents page loads or ambiguous failures from charging twice.
 - Store subscriptions and credit ledgers as owner-readable, service-write-only data; only verified provider events may activate paid access, because authors cannot grant themselves plans or balances.
 - Reserve AI credits and monthly AI-enabled project slots atomically after acquiring the draft lock; refund only confirmed unstarted calls and never replay unknown outcomes, to prevent concurrent overspending and duplicate billing.
 - Keep plan allowances and action costs configurable in protected database configuration; manuscript projects stay browser-local and project quotas govern AI-enabled projects per billing period until the Studio data phase.

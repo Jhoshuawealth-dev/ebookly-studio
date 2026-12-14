@@ -1,5 +1,7 @@
-import { useState, type FormEvent } from "react";
-import { Sparkles } from "lucide-react";
+import { useRef, useState, type FormEvent } from "react";
+import { Loader2, Sparkles } from "lucide-react";
+import { useServerFn } from "@tanstack/react-start";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import {
@@ -12,7 +14,12 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { createProject, type Project } from "@/lib/store";
+import { createProject, getProject, updateProject, type Project } from "@/lib/store";
+import { useCurrentUser } from "@/lib/auth";
+import { generateStudioAI } from "@/lib/studio-ai.functions";
+import { projectBrief } from "@/lib/studio-ai";
+import { defaultCover, readImage } from "@/lib/book-production";
+import { AIUsage } from "@/components/billing/AIUsage";
 
 const tones = ["Friendly", "Professional", "Inspirational", "Academic", "Conversational"];
 const lengths = ["Short (≈5k words)", "Medium (≈15k words)", "Long (≈40k words)"];
@@ -28,14 +35,25 @@ export function NewProjectDialog({
 }) {
   const [tone, setTone] = useState(tones[0] ?? "Friendly");
   const [length, setLength] = useState(lengths[1] ?? "Medium (≈15k words)");
+  const user = useCurrentUser();
+  const client = useQueryClient();
+  const generate = useServerFn(generateStudioAI);
+  const artwork = useMutation({ mutationFn: generate, retry: false });
+  const submitting = useRef(false);
+  const [busy, setBusy] = useState(false);
 
-  function submit(e: FormEvent<HTMLFormElement>) {
+  async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (submitting.current) return;
     const f = new FormData(e.currentTarget);
     const topic = String(f.get("topic") ?? "").trim();
     if (!topic) return;
-    const project = createProject({
-      title: String(f.get("title") ?? "").trim() || topic,
+    submitting.current = true;
+    setBusy(true);
+    let project: Project;
+    try {
+      project = createProject({
+      title: (String(f.get("title") ?? "").trim() || topic).slice(0, 300),
       topic,
       audience: String(f.get("audience") ?? "").trim(),
       tone,
@@ -44,20 +62,51 @@ export function NewProjectDialog({
       style: String(f.get("style") ?? "Practical guide").trim(),
       language: String(f.get("language") ?? "English").trim() || "English",
       instructions: String(f.get("instructions") ?? "").trim(),
-    });
-    toast.success("Project created", { description: project.title });
+      });
+    } catch {
+      toast.error("Could not save the project. Free some browser storage and try again.");
+      submitting.current = false;
+      setBusy(false);
+      return;
+    }
+    try {
+      if (user) {
+        const result = await artwork.mutateAsync({ data: { projectId: project.id, brief: projectBrief(project), operation: "cover", automaticCover: true } });
+        client.setQueryData(["studio-ai", user.id, project.id], result.draft);
+        if (result.error) throw new Error(result.error);
+        const image = result.draft.results["cover"]?.body;
+        if (!image?.startsWith("data:image/")) throw new Error("No artwork was returned. Your book is saved.");
+        const response = await fetch(image);
+        const blob = await response.blob();
+        const optimized = await readImage(new File([blob], "cover.jpg", { type: blob.type }));
+        const current = getProject(project.id);
+        if (current && !current.cover?.image) {
+          updateProject(project.id, { author: current.author || user.name, cover: { ...defaultCover, ...current.cover, template: "photo", image: optimized } });
+        }
+        toast.success("Book and AI cover created", { description: project.title });
+      } else {
+        toast.success("Project created", { description: "Sign in to generate AI cover artwork in Cover Designer." });
+      }
+    } catch (error) {
+      toast.error("Book saved without automatic artwork", { description: `${error instanceof Error ? error.message : "Cover generation could not finish."} Check Cover Designer before generating again.` });
+    } finally {
+      submitting.current = false;
+      setBusy(false);
+      if (user) void client.invalidateQueries({ queryKey: ["billing", user.id] });
+    }
     onOpenChange(false);
-    onCreated(project);
+    onCreated(getProject(project.id) ?? project);
   }
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
+    <Dialog open={open} onOpenChange={value => { if (!submitting.current) onOpenChange(value); }}>
       <DialogContent className="max-h-[85dvh] overflow-y-auto sm:max-w-xl">
         <DialogHeader>
           <DialogTitle className="font-display text-2xl">Start a new ebook</DialogTitle>
           <DialogDescription>Tell us the idea. You can refine everything later.</DialogDescription>
         </DialogHeader>
         <form onSubmit={submit} className="grid gap-4">
+          <fieldset disabled={busy} className="grid gap-4">
           <div className="grid gap-1.5">
             <Label htmlFor="topic">Ebook idea or topic</Label>
             <Textarea id="topic" name="topic" required minLength={3} maxLength={3000} placeholder="e.g. A beginner's guide to growing vegetables on a balcony" />
@@ -92,9 +141,15 @@ export function NewProjectDialog({
             </div>
           </div>
           <div className="grid gap-1.5"><Label htmlFor="instructions">Additional instructions (optional)</Label><Textarea id="instructions" name="instructions" maxLength={3000} /></div>
-          <Button type="submit" className="mt-2 bg-accent text-accent-foreground hover:bg-accent/90">
-            <Sparkles /> Create project
+          <section className="space-y-2 rounded-md border bg-muted/40 p-3">
+            <p className="text-sm">{user ? "Your cover artwork is generated and attached automatically from this brief. You can change it later in Cover Designer." : "A styled cover is available for your book. Sign in to generate AI artwork in Cover Designer."}</p>
+            {user && <AIUsage operation="cover" />}
+            <p role="status" className="text-xs text-muted-foreground">{busy ? "Saving your book and creating its cover. Keep this page open; this can take a minute or more." : "If artwork cannot finish, your book is still saved. Review every image before publishing."}</p>
+          </section>
+          <Button type="submit" disabled={busy} className="mt-2 bg-accent text-accent-foreground hover:bg-accent/90">
+            {busy ? <Loader2 className="animate-spin" /> : <Sparkles />} {busy ? "Creating book and cover…" : "Create project"}
           </Button>
+          </fieldset>
         </form>
       </DialogContent>
     </Dialog>

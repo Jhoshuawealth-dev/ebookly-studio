@@ -38,6 +38,13 @@ export type AIDraft = {
   results: Record<string, SavedOutput>; state: string; operation: string; error: string;
 };
 
+// Automatic entry points must never replay a previous cover attempt.
+export function automaticCoverAction(draft: AIDraft): "reuse" | "generate" | "stop" {
+  if (draft.results["cover"]?.body.startsWith("data:image/")) return "reuse";
+  if (draft.state === "running" || draft.operation === "cover") return "stop";
+  return "generate";
+}
+
 export function projectBrief(project: Project): BookBrief {
   return { title: project.title, topic: project.topic, audience: project.audience,
     purpose: project.purpose ?? "Teach and inform", style: project.style ?? "Practical guide",

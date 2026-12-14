@@ -1,5 +1,7 @@
 # Eboookly roadmap
 
+- [x] Automatically generate and attach artwork on new signed-in Studio book creation; preserve credit controls, existing covers and manuscripts. Essential rule checks passed; browser/live AI verification remains deferred.
+
 - [x] Sample book upgrade: 12 original designed covers, expanded descriptions and formatted reading previews; browser testing remains deferred.
 
 - [x] Read the complete updated specification and preserve it verbatim.

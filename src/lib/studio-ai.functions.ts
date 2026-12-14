@@ -1,7 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { z } from "zod";
-import { briefSchema, operationSchema, outlineSchema, savedOutputSchema, requireApprovedChapter, type AIDraft } from "./studio-ai";
+import { automaticCoverAction, briefSchema, operationSchema, outlineSchema, savedOutputSchema, requireApprovedChapter, type AIDraft } from "./studio-ai";
 import type { Database } from "@/integrations/supabase/types";
 
 type DraftRow = Database["public"]["Tables"]["studio_ai_drafts"]["Row"];
@@ -29,7 +29,7 @@ export const approveAIOutline = createServerFn({ method: "POST" }).middleware([r
   });
 
 export const generateStudioAI = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth])
-  .inputValidator(input => projectInput.extend({ brief: briefSchema, operation: operationSchema, chapterId: z.string().default(""), replace: z.boolean().default(false), editText: z.string().max(12000).default(""), editAction: z.enum(["Improve readability", "Correct grammar", "Expand", "Shorten", "Rewrite", "Change tone"]).default("Improve readability") }).parse(input))
+  .inputValidator(input => projectInput.extend({ brief: briefSchema, operation: operationSchema, automaticCover: z.boolean().default(false), chapterId: z.string().default(""), replace: z.boolean().default(false), editText: z.string().max(12000).default(""), editAction: z.enum(["Improve readability", "Correct grammar", "Expand", "Shorten", "Rewrite", "Change tone"]).default("Improve readability") }).parse(input))
   .handler(async ({ data, context }) => {
     const db = context.supabase;
     const { error: insertError } = await db.from("studio_ai_drafts").upsert({ user_id: context.userId, project_id: data.projectId, brief: data.brief }, { onConflict: "user_id,project_id", ignoreDuplicates: true });
@@ -37,6 +37,12 @@ export const generateStudioAI = createServerFn({ method: "POST" }).middleware([r
     const { data: row, error } = await db.from("studio_ai_drafts").select("*").eq("user_id", context.userId).eq("project_id", data.projectId).single();
     if (error || !row) throw new Error("Could not load your book brief.");
     const draft = draftDTO(row);
+    if (data.automaticCover) {
+      if (data.operation !== "cover") throw new Error("Automatic cover requests must generate cover artwork.");
+      const action = automaticCoverAction(draft);
+      if (action === "reuse") return { draft, error: "" };
+      if (action === "stop") throw new Error("A previous AI attempt exists. Check saved artwork in Cover Designer; no new attempt was started.");
+    }
     if (data.operation === "edit" && !data.editText.trim()) throw new Error("Select a passage before asking for an edit.");
     if (row.state === "running") throw new Error("A writing attempt is already running. Check its saved results before starting another.");
     if (data.operation === "chapter") {
