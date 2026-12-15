@@ -626,6 +626,146 @@ export type Database = {
           },
         ]
       }
+      vendor_profiles: {
+        Row: {
+          banner_hue: number
+          bio: string
+          created_at: string
+          instagram: string
+          store_name: string
+          updated_at: string
+          user_id: string
+          username: string
+          website: string
+          x_handle: string
+        }
+        ComputedFields: never
+        Insert: {
+          banner_hue?: number
+          bio?: string
+          created_at?: string
+          instagram?: string
+          store_name: string
+          updated_at?: string
+          user_id: string
+          username: string
+          website?: string
+          x_handle?: string
+        }
+        Update: {
+          banner_hue?: number
+          bio?: string
+          created_at?: string
+          instagram?: string
+          store_name?: string
+          updated_at?: string
+          user_id?: string
+          username?: string
+          website?: string
+          x_handle?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "vendor_profiles_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      vendor_submissions: {
+        Row: {
+          author_name: string
+          category_slug: string
+          cover_image: string | null
+          description: string
+          id: string
+          listing_id: string | null
+          manuscript_markdown: string
+          preview_markdown: string
+          price_cents: number
+          reviewed_at: string | null
+          reviewer_notes: string
+          rights_confirmed: boolean
+          source_project_id: string
+          status: string
+          submitted_at: string
+          subtitle: string
+          title: string
+          updated_at: string
+          user_id: string
+          word_count: number
+        }
+        ComputedFields: never
+        Insert: {
+          author_name: string
+          category_slug: string
+          cover_image?: string | null
+          description: string
+          id?: string
+          listing_id?: string | null
+          manuscript_markdown?: string
+          preview_markdown?: string
+          price_cents?: number
+          reviewed_at?: string | null
+          reviewer_notes?: string
+          rights_confirmed?: boolean
+          source_project_id?: string
+          status?: string
+          submitted_at?: string
+          subtitle?: string
+          title: string
+          updated_at?: string
+          user_id: string
+          word_count?: number
+        }
+        Update: {
+          author_name?: string
+          category_slug?: string
+          cover_image?: string | null
+          description?: string
+          id?: string
+          listing_id?: string | null
+          manuscript_markdown?: string
+          preview_markdown?: string
+          price_cents?: number
+          reviewed_at?: string | null
+          reviewer_notes?: string
+          rights_confirmed?: boolean
+          source_project_id?: string
+          status?: string
+          submitted_at?: string
+          subtitle?: string
+          title?: string
+          updated_at?: string
+          user_id?: string
+          word_count?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "vendor_submissions_category_slug_fkey"
+            columns: ["category_slug"]
+            isOneToOne: false
+            referencedRelation: "marketplace_categories"
+            referencedColumns: ["slug"]
+          },
+          {
+            foreignKeyName: "vendor_submissions_listing_id_fkey"
+            columns: ["listing_id"]
+            isOneToOne: false
+            referencedRelation: "marketplace_listings"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "vendor_submissions_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "vendor_profiles"
+            referencedColumns: ["user_id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
