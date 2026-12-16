@@ -629,9 +629,11 @@ export type Database = {
       vendor_profiles: {
         Row: {
           banner_hue: number
+          banner_image: string | null
           bio: string
           created_at: string
           instagram: string
+          logo_image: string | null
           store_name: string
           updated_at: string
           user_id: string
@@ -642,9 +644,11 @@ export type Database = {
         ComputedFields: never
         Insert: {
           banner_hue?: number
+          banner_image?: string | null
           bio?: string
           created_at?: string
           instagram?: string
+          logo_image?: string | null
           store_name: string
           updated_at?: string
           user_id: string
@@ -654,9 +658,11 @@ export type Database = {
         }
         Update: {
           banner_hue?: number
+          banner_image?: string | null
           bio?: string
           created_at?: string
           instagram?: string
+          logo_image?: string | null
           store_name?: string
           updated_at?: string
           user_id?: string
@@ -680,6 +686,8 @@ export type Database = {
           category_slug: string
           cover_image: string | null
           description: string
+          file_name: string
+          file_path: string | null
           id: string
           listing_id: string | null
           manuscript_markdown: string
@@ -703,6 +711,8 @@ export type Database = {
           category_slug: string
           cover_image?: string | null
           description: string
+          file_name?: string
+          file_path?: string | null
           id?: string
           listing_id?: string | null
           manuscript_markdown?: string
@@ -725,6 +735,8 @@ export type Database = {
           category_slug?: string
           cover_image?: string | null
           description?: string
+          file_name?: string
+          file_path?: string | null
           id?: string
           listing_id?: string | null
           manuscript_markdown?: string
@@ -791,6 +803,10 @@ export type Database = {
           _user_id: string
         }
         Returns: number
+      }
+      vendor_dashboard_counts: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
       }
     }
     Enums: {

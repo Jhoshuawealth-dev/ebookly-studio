@@ -43,6 +43,13 @@
       "when": 1797307081115,
       "tag": "0005_phase7_vendor_system",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1797383818505,
+      "tag": "0006_phase7_vendor_files_and_safeguards",
+      "breakpoints": true
     }
   ]
 }
