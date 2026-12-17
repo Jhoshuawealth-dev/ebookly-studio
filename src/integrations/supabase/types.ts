@@ -680,6 +680,49 @@ export type Database = {
           },
         ]
       }
+      vendor_review_history: {
+        Row: {
+          created_at: string
+          decision: string
+          id: string
+          notes: string
+          submission_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          decision: string
+          id?: string
+          notes?: string
+          submission_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          decision?: string
+          id?: string
+          notes?: string
+          submission_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "vendor_review_history_submission_id_fkey"
+            columns: ["submission_id"]
+            isOneToOne: false
+            referencedRelation: "vendor_submissions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "vendor_review_history_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "vendor_profiles"
+            referencedColumns: ["user_id"]
+          },
+        ]
+      }
       vendor_submissions: {
         Row: {
           author_name: string
@@ -783,6 +826,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      decide_vendor_submission: {
+        Args: { _decision: string; _notes: string; _submission_id: string }
+        Returns: string
+      }
       ensure_billing_account: { Args: { _user_id: string }; Returns: Json }
       has_role: {
         Args: {
@@ -803,6 +850,10 @@ export type Database = {
           _user_id: string
         }
         Returns: number
+      }
+      set_vendor_listing_visibility: {
+        Args: { _listing_id: string; _visible: boolean }
+        Returns: undefined
       }
       vendor_dashboard_counts: {
         Args: Record<PropertyKey, never>

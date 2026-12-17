@@ -56,10 +56,10 @@ export function useMyListings() {
   const user = useCurrentUser();
   return useQuery({
     queryKey: ["vendor-listings", user?.id ?? "signed-out"], enabled: !!user,
-    queryFn: async (): Promise<Listing[]> => {
-      const { data, error } = await supabase.from("marketplace_listings").select(LISTING_SELECT).eq("owner_id", user!.id).order("published_at", { ascending: false }).limit(100);
+    queryFn: async (): Promise<(Listing & { status: string })[]> => {
+      const { data, error } = await supabase.from("marketplace_listings").select(`${LISTING_SELECT},status`).eq("owner_id", user!.id).order("published_at", { ascending: false }).limit(100);
       if (error) throw new Error("Could not load your listings.");
-      return (data ?? []).map((r) => listingDTO(r));
+      return (data ?? []).map((r) => ({ ...listingDTO(r), status: r.status }));
     },
   });
 }
@@ -76,7 +76,7 @@ const friendly = (message: string, fallback: string) =>
 export function useVendorActions() {
   const qc = useQueryClient();
   const user = useCurrentUser();
-  const refresh = () => { void qc.invalidateQueries({ queryKey: ["vendor-me"] }); void qc.invalidateQueries({ queryKey: ["vendor-submissions"] }); void qc.invalidateQueries({ queryKey: ["vendor-public"] }); void qc.invalidateQueries({ queryKey: ["vendor-counts"] }); };
+  const refresh = () => { void qc.invalidateQueries({ queryKey: ["vendor-me"] }); void qc.invalidateQueries({ queryKey: ["vendor-submissions"] }); void qc.invalidateQueries({ queryKey: ["vendor-public"] }); void qc.invalidateQueries({ queryKey: ["vendor-counts"] }); void qc.invalidateQueries({ queryKey: ["vendor-listings"] }); void qc.invalidateQueries({ queryKey: ["vendor-store"] }); void qc.invalidateQueries({ queryKey: ["marketplace"] }); void qc.invalidateQueries({ queryKey: ["marketplace-store"] }); void qc.invalidateQueries({ queryKey: ["marketplace-book"] }); };
   const need = () => { if (!user) throw new Error("Please sign in first."); return user.id; };
   return {
     saveProfile: useMutation({
@@ -102,6 +102,14 @@ export function useVendorActions() {
       },
       onSuccess: () => { refresh(); toast.success("Sent for editorial review."); },
       onError: (e) => toast.error(e instanceof Error ? e.message : "Could not submit this book."),
+    }),
+    visibility: useMutation({
+      mutationFn: async ({ id, visible }: { id: string; visible: boolean }) => {
+        need(); const { error } = await supabase.rpc("set_vendor_listing_visibility", { _listing_id: id, _visible: visible });
+        if (error) throw new Error("Could not change this book's visibility.");
+      },
+      onSuccess: (_data, vars) => { refresh(); toast.success(vars.visible ? "Approved book is visible again." : "Book hidden from the marketplace."); },
+      onError: (e) => toast.error(e instanceof Error ? e.message : "Could not change visibility."),
     }),
     withdraw: useMutation({
       mutationFn: async (id: string) => {

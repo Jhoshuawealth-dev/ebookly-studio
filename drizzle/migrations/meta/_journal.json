@@ -50,6 +50,13 @@
       "when": 1797383818505,
       "tag": "0006_phase7_vendor_files_and_safeguards",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1797477723455,
+      "tag": "0007_phase7_editorial_publication",
+      "breakpoints": true
     }
   ]
 }
