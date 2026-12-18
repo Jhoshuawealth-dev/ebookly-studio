@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { Upload, ShieldCheck } from "lucide-react";
@@ -16,6 +16,7 @@ import { money } from "@/lib/marketplace";
 import { parsePriceCents, previewFromManuscript, saleBreakdown, validateSubmission } from "@/lib/vendor";
 import { useVendorActions } from "@/lib/vendor-query";
 import { readImage, wordCount } from "@/lib/book-production";
+import { renderCover } from "@/lib/cover-renderer";
 import { supabase } from "@/integrations/supabase/client";
 
 export function BookSubmissionForm({ selectedProject }: { selectedProject?: string }) {
@@ -31,6 +32,13 @@ export function BookSubmissionForm({ selectedProject }: { selectedProject?: stri
   const [preview, setPreview] = useState(initial ? previewFromManuscript(manuscriptOf(initial)) : "");
   const [file, setFile] = useState<File | null>(null); const [rightsConfirmed, setRightsConfirmed] = useState(false);
   const [busy, setBusy] = useState(false); const [error, setError] = useState("");
+  useEffect(() => {
+    const project = projects.find(p => p.id === projectId);
+    if (!project) return;
+    let active = true;
+    void renderCover(project).then(canvas => { if (active) setCoverImage(canvas.toDataURL("image/jpeg", 0.85)); }).catch(() => { if (active) toast.error("Could not prepare your Studio cover. Upload a finished cover image instead."); });
+    return () => { active = false; };
+  }, [projectId]);
   const commercial = billing.data?.account.rights === "commercial";
   let breakdown = saleBreakdown(0); try { breakdown = saleBreakdown(parsePriceCents(price)); } catch { /* form reports invalid price */ }
   const selectProject = (id: string) => {

@@ -1,4 +1,4 @@
-import { queryOptions, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { queryOptions, useInfiniteQuery, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useCurrentUser } from "./auth";
@@ -41,26 +41,30 @@ export function useMyVendor() {
 
 export function useMySubmissions() {
   const user = useCurrentUser();
-  return useQuery({
-    queryKey: ["vendor-submissions", user?.id ?? "signed-out"], enabled: !!user,
-    queryFn: async (): Promise<Submission[]> => {
-      const { data, error } = await supabase.from("vendor_submissions").select(SUBMISSION_SELECT).eq("user_id", user!.id).order("submitted_at", { ascending: false }).limit(100);
+  return useInfiniteQuery({
+    queryKey: ["vendor-submissions", user?.id ?? "signed-out"], enabled: !!user, initialPageParam: 0,
+    queryFn: async ({ pageParam }) => {
+      const { data, error, count } = await supabase.from("vendor_submissions").select(SUBMISSION_SELECT, { count: "exact" }).eq("user_id", user!.id).order("submitted_at", { ascending: false }).order("id", { ascending: false }).range(pageParam, pageParam + 19);
       if (error) throw new Error("Could not load your books.");
-      return (data ?? []).map((r) => ({ id: r.id, title: r.title, subtitle: r.subtitle, authorName: r.author_name, description: r.description, categorySlug: r.category_slug, priceCents: r.price_cents, coverImage: r.cover_image, filePath: r.file_path, fileName: r.file_name, status: r.status as SubmissionStatus, reviewerNotes: r.reviewer_notes, wordCount: r.word_count, submittedAt: r.submitted_at, listingId: r.listing_id, sourceProjectId: r.source_project_id }));
+      const books: Submission[] = (data ?? []).map((r) => ({ id: r.id, title: r.title, subtitle: r.subtitle, authorName: r.author_name, description: r.description, categorySlug: r.category_slug, priceCents: r.price_cents, coverImage: r.cover_image, filePath: r.file_path, fileName: r.file_name, status: r.status as SubmissionStatus, reviewerNotes: r.reviewer_notes, wordCount: r.word_count, submittedAt: r.submitted_at, listingId: r.listing_id, sourceProjectId: r.source_project_id }));
+      return { books, next: pageParam + books.length, total: count ?? 0 };
     },
+    getNextPageParam: last => last.books.length && last.next < last.total ? last.next : undefined,
   });
 }
 
-/** Published listings owned by the signed-in vendor (created only by editorial approval). */
+/** Owner-readable listings include archived approved books. */
 export function useMyListings() {
   const user = useCurrentUser();
-  return useQuery({
-    queryKey: ["vendor-listings", user?.id ?? "signed-out"], enabled: !!user,
-    queryFn: async (): Promise<(Listing & { status: string })[]> => {
-      const { data, error } = await supabase.from("marketplace_listings").select(`${LISTING_SELECT},status`).eq("owner_id", user!.id).order("published_at", { ascending: false }).limit(100);
+  return useInfiniteQuery({
+    queryKey: ["vendor-listings", user?.id ?? "signed-out"], enabled: !!user, initialPageParam: 0,
+    queryFn: async ({ pageParam }) => {
+      const { data, error, count } = await supabase.from("marketplace_listings").select(`${LISTING_SELECT},status`, { count: "exact" }).eq("owner_id", user!.id).order("created_at", { ascending: false }).order("id", { ascending: false }).range(pageParam, pageParam + 19);
       if (error) throw new Error("Could not load your listings.");
-      return (data ?? []).map((r) => ({ ...listingDTO(r), status: r.status }));
+      const books: (Listing & { status: string })[] = (data ?? []).map((r) => ({ ...listingDTO(r), status: r.status }));
+      return { books, next: pageParam + books.length, total: count ?? 0 };
     },
+    getNextPageParam: last => last.books.length && last.next < last.total ? last.next : undefined,
   });
 }
 

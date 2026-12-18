@@ -52,3 +52,6 @@ use the editor.
 - Marketplace listings, categories, reviews, favourites, basket and library live in Lovable Cloud; listings and library ownership are service-write-only, so books cannot be self-published or self-granted without editorial approval or a verified purchase.
 - Public marketplace reads use the browser client under RLS; reader actions use authenticated server functions, with pure rules in src/lib/marketplace.ts so they stay testable.
 - Render marketplace cover_url through the shared BookCover everywhere, and render previews with raw HTML disabled, so storefronts, baskets and libraries retain consistent safe book presentation.
+
+- Keep vendor storefront setup and submissions under RLS; private PDF/EPUB files use owner-prefixed storage paths, and only service-write editorial decisions create listings, so vendors cannot self-approve.
+- Vendor dashboards use security-invoker aggregate counts and public storefront loaders use anon-safe server reads; never infer historical earnings from current prices or report untracked activity.

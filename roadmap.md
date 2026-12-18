@@ -26,4 +26,10 @@
 - [x] Phase 6: marketplace catalogue online — categories, search, price filter, sorting, book pages with previews, reviews and ratings, related books, vendor storefronts, multi-vendor basket, saved books and reader library.
 - [ ] Phase 6: checkout, purchased downloads and receipts — waits on a payment connection (Phase 8).
 - [ ] Final phases: browser/end-to-end verification deferred at the user's request; retain essential rule checks during implementation.
-- [ ] Phases 5–12: subscriptions, marketplace, vendors, finances, marketing, social, factory, launch readiness.
+- [x] Phase 7: vendor onboarding with unique permanent handles, public bio/logo/banner/social storefronts, connected vendor sections, private PDF/EPUB and manuscript submissions, owner-only revisions and withdrawal, approved-listing hide/restore, reader reviews and exact publishing counts.
+- [x] Phase 7: Studio-to-Marketplace handoff with composed covers and commercial-use entitlement enforcement; no creation subscription for independently created books.
+- [x] Phase 7: 16 new publishing-rule checks (133 total automated checks pass), compilation green, and inspected owner policies/service-only approval grants; full browser/live workflows remain deferred.
+- [x] Phase 7: service-only atomic editorial publication and owner-readable decision history; no admin area or self-approval.
+- [ ] Phase 7: provision a trusted editorial review workflow/reviewer access — waits on the owner's reviewer selection; submissions remain pending safely.
+- [ ] Phase 7: live signed-in uploads, storefront editing, review/publication and visibility verification — deferred with browser testing at the user's request.
+- [ ] Phases 8–12: verified checkout/finance, marketing, social distribution, ebook factory, launch readiness.

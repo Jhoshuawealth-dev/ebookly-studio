@@ -32,6 +32,7 @@ export function canRevise(status: SubmissionStatus): boolean {
 }
 
 export function parsePriceCents(input: string): number {
+  if (!input.trim()) throw new Error("Enter a book price.");
   const value = Number(input);
   if (!Number.isFinite(value) || value < 0) throw new Error("Enter a price of $0 or more.");
   if (value > 1000) throw new Error("Prices are limited to $1,000.");
@@ -54,7 +55,10 @@ export function previewFromManuscript(markdown: string, wordLimit = 600): string
   let words = 0;
   for (const block of blocks) {
     const count = block.trim().split(/\s+/).length;
-    if (words > 0 && words + count > wordLimit) break;
+    if (words + count > wordLimit) {
+      if (words === 0) out.push(block.trim().split(/\s+/).slice(0, wordLimit).join(" "));
+      break;
+    }
     out.push(block.trim());
     words += count;
   }
