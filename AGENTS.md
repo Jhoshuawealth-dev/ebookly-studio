@@ -32,7 +32,7 @@ use the editor.
 ## Project rules
 - Manuscript projects still persist in localStorage via src/lib/store.ts until the Studio data phase moves them to Lovable Cloud.
 - AppShell wraps the root Outlet and chooses public or workspace navigation by pathname; keep one shared layout so product navigation stays connected.
-- Accounts use Lovable Cloud auth via src/lib/auth.ts (email/password, Google, Lovable); profile fields in public.profiles, roles in public.user_roles (reader/author/publisher, no admin) — Phase 2 approved a backend; roles never live on profiles to avoid escalation.
+- Accounts use Lovable Cloud auth via src/lib/auth.ts (email/password, Google, Lovable); profile fields in public.profiles, roles in public.user_roles (reader/author/publisher) — Phase 2 approved a backend; roles never live on profiles to avoid escalation.
 - Preserve the verbatim product reference under `.lovable/knowledge/eboookly-master-specification.txt` and keep phase-scoped plans separate from it, so implementation does not silently discard deferred requirements.
 
 - Use un-nested route filenames for full-page subviews and the shared page catalog for deferred workspace shells, so each URL has its own content and metadata without hiding children behind a parent page.
@@ -55,3 +55,5 @@ use the editor.
 
 - Keep vendor storefront setup and submissions under RLS; private PDF/EPUB files use owner-prefixed storage paths, and only service-write editorial decisions create listings, so vendors cannot self-approve.
 - Vendor dashboards use security-invoker aggregate counts and public storefront loaders use anon-safe server reads; never infer historical earnings from current prices or report untracked activity.
+
+- Planned admin permissions must be protected separately from self-service account roles and checked server-side, so vendors cannot grant themselves book-approval access.
