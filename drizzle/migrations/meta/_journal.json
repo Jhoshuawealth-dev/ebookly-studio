@@ -57,6 +57,13 @@
       "when": 1797477723455,
       "tag": "0007_phase7_editorial_publication",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1797575774960,
+      "tag": "0008_restrict_role_checks_to_caller_visibility",
+      "breakpoints": true
     }
   ]
 }
