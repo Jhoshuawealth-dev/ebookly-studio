@@ -72,6 +72,8 @@ import { Route as VendorOrdersRouteImport } from './routes/vendor_.orders'
 import { Route as VendorPromotionsRouteImport } from './routes/vendor_.promotions'
 import { Route as VendorReviewsRouteImport } from './routes/vendor_.reviews'
 import { Route as VendorSettingsRouteImport } from './routes/vendor_.settings'
+import { Route as VendorSigninRouteImport } from './routes/vendor_.signin'
+import { Route as VendorSignupRouteImport } from './routes/vendor_.signup'
 import { Route as VendorStorefrontRouteImport } from './routes/vendor_.storefront'
 import { Route as VendorWithdrawalsRouteImport } from './routes/vendor_.withdrawals'
 import { Route as MarketplaceCategorySlugRouteImport } from './routes/marketplace_.category.$slug'
@@ -394,6 +396,16 @@ const VendorSettingsRoute = VendorSettingsRouteImport.update({
   path: '/vendor/settings',
   getParentRoute: () => rootRouteImport,
 } as any)
+const VendorSigninRoute = VendorSigninRouteImport.update({
+  id: '/vendor_/signin',
+  path: '/vendor/signin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VendorSignupRoute = VendorSignupRouteImport.update({
+  id: '/vendor_/signup',
+  path: '/vendor/signup',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const VendorStorefrontRoute = VendorStorefrontRouteImport.update({
   id: '/vendor_/storefront',
   path: '/vendor/storefront',
@@ -484,6 +496,8 @@ export interface FileRoutesByFullPath {
   '/vendor/promotions': typeof VendorPromotionsRoute
   '/vendor/reviews': typeof VendorReviewsRoute
   '/vendor/settings': typeof VendorSettingsRoute
+  '/vendor/signin': typeof VendorSigninRoute
+  '/vendor/signup': typeof VendorSignupRoute
   '/vendor/storefront': typeof VendorStorefrontRoute
   '/vendor/withdrawals': typeof VendorWithdrawalsRoute
   '/marketplace/category/$slug': typeof MarketplaceCategorySlugRoute
@@ -554,6 +568,8 @@ export interface FileRoutesByTo {
   '/vendor/promotions': typeof VendorPromotionsRoute
   '/vendor/reviews': typeof VendorReviewsRoute
   '/vendor/settings': typeof VendorSettingsRoute
+  '/vendor/signin': typeof VendorSigninRoute
+  '/vendor/signup': typeof VendorSignupRoute
   '/vendor/storefront': typeof VendorStorefrontRoute
   '/vendor/withdrawals': typeof VendorWithdrawalsRoute
   '/marketplace/category/$slug': typeof MarketplaceCategorySlugRoute
@@ -625,6 +641,8 @@ export interface FileRoutesById {
   '/vendor_/promotions': typeof VendorPromotionsRoute
   '/vendor_/reviews': typeof VendorReviewsRoute
   '/vendor_/settings': typeof VendorSettingsRoute
+  '/vendor_/signin': typeof VendorSigninRoute
+  '/vendor_/signup': typeof VendorSignupRoute
   '/vendor_/storefront': typeof VendorStorefrontRoute
   '/vendor_/withdrawals': typeof VendorWithdrawalsRoute
   '/marketplace_/category/$slug': typeof MarketplaceCategorySlugRoute
@@ -697,6 +715,8 @@ export interface FileRouteTypes {
     | '/vendor/promotions'
     | '/vendor/reviews'
     | '/vendor/settings'
+    | '/vendor/signin'
+    | '/vendor/signup'
     | '/vendor/storefront'
     | '/vendor/withdrawals'
     | '/marketplace/category/$slug'
@@ -767,6 +787,8 @@ export interface FileRouteTypes {
     | '/vendor/promotions'
     | '/vendor/reviews'
     | '/vendor/settings'
+    | '/vendor/signin'
+    | '/vendor/signup'
     | '/vendor/storefront'
     | '/vendor/withdrawals'
     | '/marketplace/category/$slug'
@@ -837,6 +859,8 @@ export interface FileRouteTypes {
     | '/vendor_/promotions'
     | '/vendor_/reviews'
     | '/vendor_/settings'
+    | '/vendor_/signin'
+    | '/vendor_/signup'
     | '/vendor_/storefront'
     | '/vendor_/withdrawals'
     | '/marketplace_/category/$slug'
@@ -908,6 +932,8 @@ export interface RootRouteChildren {
   VendorPromotionsRoute: typeof VendorPromotionsRoute
   VendorReviewsRoute: typeof VendorReviewsRoute
   VendorSettingsRoute: typeof VendorSettingsRoute
+  VendorSigninRoute: typeof VendorSigninRoute
+  VendorSignupRoute: typeof VendorSignupRoute
   VendorStorefrontRoute: typeof VendorStorefrontRoute
   VendorWithdrawalsRoute: typeof VendorWithdrawalsRoute
   MarketplaceCategorySlugRoute: typeof MarketplaceCategorySlugRoute
@@ -1358,6 +1384,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VendorSettingsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/vendor_/signin': {
+      id: '/vendor_/signin'
+      path: '/vendor/signin'
+      fullPath: '/vendor/signin'
+      preLoaderRoute: typeof VendorSigninRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vendor_/signup': {
+      id: '/vendor_/signup'
+      path: '/vendor/signup'
+      fullPath: '/vendor/signup'
+      preLoaderRoute: typeof VendorSignupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/vendor_/storefront': {
       id: '/vendor_/storefront'
       path: '/vendor/storefront'
@@ -1460,6 +1500,8 @@ const rootRouteChildren: RootRouteChildren = {
   VendorPromotionsRoute: VendorPromotionsRoute,
   VendorReviewsRoute: VendorReviewsRoute,
   VendorSettingsRoute: VendorSettingsRoute,
+  VendorSigninRoute: VendorSigninRoute,
+  VendorSignupRoute: VendorSignupRoute,
   VendorStorefrontRoute: VendorStorefrontRoute,
   VendorWithdrawalsRoute: VendorWithdrawalsRoute,
   MarketplaceCategorySlugRoute: MarketplaceCategorySlugRoute,

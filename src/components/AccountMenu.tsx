@@ -1,19 +1,22 @@
-import { Link, useNavigate } from "@tanstack/react-router";
+import { Link, useLocation, useNavigate } from "@tanstack/react-router";
+import { portalSignIn, portalSignUp } from "@/lib/auth-portal";
 import { LogOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { signOut, useCurrentUser } from "@/lib/auth";
 
 export function AccountMenu({ compact = false }: { compact?: boolean }) {
+  const { pathname } = useLocation();
+  const portal = pathname.startsWith("/vendor") ? "vendor" : "reader";
   const user = useCurrentUser();
   const navigate = useNavigate();
   if (!user) {
     return (
       <div className={compact ? "flex gap-2" : "grid gap-2"}>
         <Button asChild size="sm" className="bg-sidebar-primary text-sidebar-primary-foreground hover:bg-sidebar-primary/90">
-          <Link to="/signup">Create account</Link>
+          <Link to={portalSignUp(portal)}>Create account</Link>
         </Button>
         <Button asChild size="sm" variant="ghost" className="hover:bg-sidebar-accent hover:text-sidebar-accent-foreground">
-          <Link to="/signin">Sign in</Link>
+          <Link to={portalSignIn(portal)}>Sign in</Link>
         </Button>
       </div>
     );
@@ -30,7 +33,7 @@ export function AccountMenu({ compact = false }: { compact?: boolean }) {
         </span>
       )}
       <Button size="icon" variant="ghost" aria-label="Sign out" className="size-8 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
-        onClick={async () => { await signOut(); navigate({ to: "/signin", replace: true }); }}>
+        onClick={async () => { await signOut(); navigate({ to: portalSignIn(portal), replace: true }); }}>
         <LogOut />
       </Button>
     </div>

@@ -1,5 +1,8 @@
 # Eboookly roadmap
 
+- [x] Separate reader/vendor sign-in and registration, premium vendor design, connected navigation and portal-specific confirmation/continuation. Essential checks passed (139 tests); browser and live email/Google verification remain deferred.
+- [ ] Next: proceed one phase at a time through Phases 8–12, retaining the pause on payment activation until the owner approves.
+
 - [x] Selected security review: role checks now obey caller access rules; own-role and other-account regression checks passed in the migration. Public storefront profile access is intentional and retained.
 
 - [x] Automatically generate and attach artwork on new signed-in Studio book creation; preserve credit controls, existing covers and manuscripts. Essential rule checks passed; browser/live AI verification remains deferred.

@@ -1,3 +1,4 @@
+import { portalSignIn, type AuthPortal } from "./auth-portal";
 import { useSyncExternalStore } from "react";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -66,12 +67,12 @@ export function useCurrentUser(): User | null {
   );
 }
 
-export async function signUp(name: string, email: string, password: string): Promise<{ needsConfirmation: boolean }> {
+export async function signUp(name: string, email: string, password: string, portal?: AuthPortal): Promise<{ needsConfirmation: boolean }> {
   if (password.length < 8) throw new Error("Password must be at least 8 characters.");
   const { data, error } = await supabase.auth.signUp({
     email: email.trim().toLowerCase(),
     password,
-    options: { emailRedirectTo: `${window.location.origin}/onboarding`, data: { name: name.trim() } },
+    options: { emailRedirectTo: `${window.location.origin}${portal ? portalSignIn(portal) : "/onboarding"}`, data: { name: name.trim() } },
   });
   if (error) throw new Error(error.message);
   if (data.session) await refresh();
