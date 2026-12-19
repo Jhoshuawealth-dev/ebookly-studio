@@ -1,7 +1,9 @@
 # Eboookly roadmap
 
 - [x] Separate reader/vendor sign-in and registration, premium vendor design, connected navigation and portal-specific confirmation/continuation. Essential checks passed (139 tests); browser and live email/Google verification remain deferred.
+- [ ] Phase 7.5: extended 10-section landing page, catalogue previews, audience paths, FAQ, no landing-page commission figures, and vendor earnings guide.
 - [ ] Next: proceed one phase at a time through Phases 8–12, retaining the pause on payment activation until the owner approves.
+- [ ] Phase 8/production access: protect full generated-ebook reading as well as downloads behind verified payment; introductory/About the Book fragments only for unpaid access. Existing browser-local manuscripts and export caps are not full-reading protection.
 
 - [x] Selected security review: role checks now obey caller access rules; own-role and other-account regression checks passed in the migration. Public storefront profile access is intentional and retained.
 
@@ -35,6 +37,6 @@
 - [x] Phase 7: Studio-to-Marketplace handoff with composed covers and commercial-use entitlement enforcement; no creation subscription for independently created books.
 - [x] Phase 7: 16 new publishing-rule checks (133 total automated checks pass), compilation green, and inspected owner policies/service-only approval grants; full browser/live workflows remain deferred.
 - [x] Phase 7: service-only atomic editorial publication and owner-readable decision history; no vendor self-approval.
-- [ ] Phase 7: add an Eboookly admin panel for admin-led book review and protected admin access — owner selected admins as reviewers; scheduled for future admin implementation, with submissions pending until then.
+- [ ] Deferred, outside active phases: add an Eboookly admin panel for admin-led book review and protected admin access — owner selected admins as reviewers; scheduled for future admin implementation, with submissions pending until then.
 - [ ] Phase 7: live signed-in uploads, storefront editing, review/publication and visibility verification — deferred with browser testing at the user's request.
 - [ ] Phases 8–12: verified checkout/finance, marketing, social distribution, ebook factory, launch readiness.
