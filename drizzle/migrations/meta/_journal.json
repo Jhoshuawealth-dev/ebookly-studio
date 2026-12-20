@@ -64,6 +64,20 @@
       "when": 1797575774960,
       "tag": "0008_restrict_role_checks_to_caller_visibility",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1797727988204,
+      "tag": "0009_phase8_private_generated_chapters",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1797728048073,
+      "tag": "0010_phase8_finance_and_book_delivery",
+      "breakpoints": true
     }
   ]
 }

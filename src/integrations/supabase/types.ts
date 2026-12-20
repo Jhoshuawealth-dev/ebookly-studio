@@ -248,7 +248,9 @@ export type Database = {
           acquired_at: string
           id: string
           listing_id: string
+          order_item_id: string | null
           receipt_url: string | null
+          revoked_at: string | null
           source: string
           user_id: string
         }
@@ -257,7 +259,9 @@ export type Database = {
           acquired_at?: string
           id?: string
           listing_id: string
+          order_item_id?: string | null
           receipt_url?: string | null
+          revoked_at?: string | null
           source?: string
           user_id: string
         }
@@ -265,7 +269,9 @@ export type Database = {
           acquired_at?: string
           id?: string
           listing_id?: string
+          order_item_id?: string | null
           receipt_url?: string | null
+          revoked_at?: string | null
           source?: string
           user_id?: string
         }
@@ -276,6 +282,56 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "marketplace_listings"
             referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "library_entries_order_item_id_fkey"
+            columns: ["order_item_id"]
+            isOneToOne: false
+            referencedRelation: "marketplace_order_items"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      marketplace_book_assets: {
+        Row: {
+          created_at: string
+          file_name: string
+          file_path: string | null
+          listing_id: string
+          manuscript_markdown: string
+          vendor_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          file_name?: string
+          file_path?: string | null
+          listing_id: string
+          manuscript_markdown?: string
+          vendor_id: string
+        }
+        Update: {
+          created_at?: string
+          file_name?: string
+          file_path?: string | null
+          listing_id?: string
+          manuscript_markdown?: string
+          vendor_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "marketplace_book_assets_listing_id_fkey"
+            columns: ["listing_id"]
+            isOneToOne: true
+            referencedRelation: "marketplace_listings"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "marketplace_book_assets_vendor_id_fkey"
+            columns: ["vendor_id"]
+            isOneToOne: false
+            referencedRelation: "vendor_profiles"
+            referencedColumns: ["user_id"]
           },
         ]
       }
@@ -301,6 +357,22 @@ export type Database = {
           name?: string
           slug?: string
           sort_order?: number
+        }
+        Relationships: []
+      }
+      marketplace_finance_config: {
+        Row: {
+          id: boolean
+          withdrawals_enabled: boolean
+        }
+        ComputedFields: never
+        Insert: {
+          id?: boolean
+          withdrawals_enabled?: boolean
+        }
+        Update: {
+          id?: boolean
+          withdrawals_enabled?: boolean
         }
         Relationships: []
       }
@@ -391,6 +463,135 @@ export type Database = {
           },
         ]
       }
+      marketplace_order_items: {
+        Row: {
+          buyer_id: string
+          commission_bps: number
+          commission_cents: number | null
+          created_at: string
+          id: string
+          listing_id: string
+          order_id: string
+          price_cents: number
+          title: string
+          vendor_cents: number | null
+          vendor_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          buyer_id: string
+          commission_bps?: number
+          commission_cents?: never
+          created_at?: string
+          id?: string
+          listing_id: string
+          order_id: string
+          price_cents: number
+          title: string
+          vendor_cents?: never
+          vendor_id?: string | null
+        }
+        Update: {
+          buyer_id?: string
+          commission_bps?: number
+          commission_cents?: never
+          created_at?: string
+          id?: string
+          listing_id?: string
+          order_id?: string
+          price_cents?: number
+          title?: string
+          vendor_cents?: never
+          vendor_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "marketplace_order_items_buyer_id_fkey"
+            columns: ["buyer_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "marketplace_order_items_listing_id_fkey"
+            columns: ["listing_id"]
+            isOneToOne: false
+            referencedRelation: "marketplace_listings"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "marketplace_order_items_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "marketplace_orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "marketplace_order_items_vendor_id_fkey"
+            columns: ["vendor_id"]
+            isOneToOne: false
+            referencedRelation: "vendor_profiles"
+            referencedColumns: ["user_id"]
+          },
+        ]
+      }
+      marketplace_orders: {
+        Row: {
+          buyer_id: string
+          created_at: string
+          currency: string
+          id: string
+          payment_environment: string | null
+          provider: string | null
+          provider_transaction_id: string | null
+          receipt_url: string | null
+          status: string
+          subtotal_cents: number
+          tax_cents: number
+          total_cents: number
+          verified_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          buyer_id: string
+          created_at?: string
+          currency?: string
+          id?: string
+          payment_environment?: string | null
+          provider?: string | null
+          provider_transaction_id?: string | null
+          receipt_url?: string | null
+          status?: string
+          subtotal_cents: number
+          tax_cents?: number
+          total_cents: number
+          verified_at?: string | null
+        }
+        Update: {
+          buyer_id?: string
+          created_at?: string
+          currency?: string
+          id?: string
+          payment_environment?: string | null
+          provider?: string | null
+          provider_transaction_id?: string | null
+          receipt_url?: string | null
+          status?: string
+          subtotal_cents?: number
+          tax_cents?: number
+          total_cents?: number
+          verified_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "marketplace_orders_buyer_id_fkey"
+            columns: ["buyer_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           created_at: string
@@ -472,6 +673,46 @@ export type Database = {
         Relationships: [
           {
             foreignKeyName: "studio_ai_drafts_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      studio_chapter_outputs: {
+        Row: {
+          chapter_id: string
+          draft_id: string
+          output: NonNullable<Json>
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          chapter_id: string
+          draft_id: string
+          output: NonNullable<Json>
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          chapter_id?: string
+          draft_id?: string
+          output?: NonNullable<Json>
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "studio_chapter_outputs_draft_id_fkey"
+            columns: ["draft_id"]
+            isOneToOne: false
+            referencedRelation: "studio_ai_drafts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "studio_chapter_outputs_user_id_fkey"
             columns: ["user_id"]
             isOneToOne: false
             referencedRelation: "profiles"
@@ -622,6 +863,81 @@ export type Database = {
             columns: ["user_id"]
             isOneToOne: true
             referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      vendor_financial_entries: {
+        Row: {
+          available_at: string
+          commission_cents: number
+          created_at: string
+          currency: string
+          gross_cents: number
+          id: string
+          kind: string
+          order_item_id: string | null
+          reverses_id: string | null
+          vendor_cents: number
+          vendor_id: string
+          withdrawal_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          available_at?: string
+          commission_cents: number
+          created_at?: string
+          currency: string
+          gross_cents: number
+          id?: string
+          kind: string
+          order_item_id?: string | null
+          reverses_id?: string | null
+          vendor_cents: number
+          vendor_id: string
+          withdrawal_id?: string | null
+        }
+        Update: {
+          available_at?: string
+          commission_cents?: number
+          created_at?: string
+          currency?: string
+          gross_cents?: number
+          id?: string
+          kind?: string
+          order_item_id?: string | null
+          reverses_id?: string | null
+          vendor_cents?: number
+          vendor_id?: string
+          withdrawal_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "vendor_financial_entries_order_item_id_fkey"
+            columns: ["order_item_id"]
+            isOneToOne: false
+            referencedRelation: "marketplace_order_items"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "vendor_financial_entries_reverses_id_fkey"
+            columns: ["reverses_id"]
+            isOneToOne: true
+            referencedRelation: "vendor_financial_entries"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "vendor_financial_entries_vendor_id_fkey"
+            columns: ["vendor_id"]
+            isOneToOne: false
+            referencedRelation: "vendor_profiles"
+            referencedColumns: ["user_id"]
+          },
+          {
+            foreignKeyName: "vendor_financial_entries_withdrawal_id_fkey"
+            columns: ["withdrawal_id"]
+            isOneToOne: false
+            referencedRelation: "vendor_withdrawals"
             referencedColumns: ["id"]
           },
         ]
@@ -821,16 +1137,72 @@ export type Database = {
           },
         ]
       }
+      vendor_withdrawals: {
+        Row: {
+          amount_cents: number
+          created_at: string
+          currency: string
+          id: string
+          note: string
+          provider_reference: string | null
+          request_key: string
+          status: string
+          updated_at: string
+          vendor_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount_cents: number
+          created_at?: string
+          currency: string
+          id?: string
+          note?: string
+          provider_reference?: string | null
+          request_key: string
+          status?: string
+          updated_at?: string
+          vendor_id: string
+        }
+        Update: {
+          amount_cents?: number
+          created_at?: string
+          currency?: string
+          id?: string
+          note?: string
+          provider_reference?: string | null
+          request_key?: string
+          status?: string
+          updated_at?: string
+          vendor_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "vendor_withdrawals_vendor_id_fkey"
+            columns: ["vendor_id"]
+            isOneToOne: false
+            referencedRelation: "vendor_profiles"
+            referencedColumns: ["user_id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
+      can_read_marketplace_book: {
+        Args: { _listing_id: string }
+        Returns: boolean
+      }
       decide_vendor_submission: {
         Args: { _decision: string; _notes: string; _submission_id: string }
         Returns: string
       }
       ensure_billing_account: { Args: { _user_id: string }; Returns: Json }
+      has_full_studio_access: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -842,6 +1214,10 @@ export type Database = {
         Args: { _request_id: string; _user_id: string }
         Returns: undefined
       }
+      request_vendor_withdrawal: {
+        Args: { _amount_cents: number; _currency: string; _request_key: string }
+        Returns: string
+      }
       reserve_ai_credits: {
         Args: {
           _operation: string
@@ -851,11 +1227,29 @@ export type Database = {
         }
         Returns: number
       }
+      save_private_ai_chapter: {
+        Args: {
+          _chapter_id: string
+          _draft_id: string
+          _output: Json
+          _request_id: string
+          _user_id: string
+        }
+        Returns: undefined
+      }
       set_vendor_listing_visibility: {
         Args: { _listing_id: string; _visible: boolean }
         Returns: undefined
       }
+      studio_preview_output: {
+        Args: { _ordinal: number; _output: Json; _title: string }
+        Returns: Json
+      }
       vendor_dashboard_counts: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      vendor_finance_summary: {
         Args: Record<PropertyKey, never>
         Returns: Json
       }
