@@ -1,7 +1,7 @@
 # Eboookly roadmap
 
 - [x] Separate reader/vendor sign-in and registration, premium vendor design, connected navigation and portal-specific confirmation/continuation. Essential checks passed (139 tests); browser and live email/Google verification remain deferred.
-- [ ] Phase 7.5: extended 10-section landing page, catalogue previews, audience paths, FAQ, no landing-page commission figures, and vendor earnings guide.
+- [x] Phase 7.5: extended 10-section landing page, catalogue preview dialogs, audience paths, FAQ, no landing-page commission figures, and signed-in vendor earnings guide. Publishing-desk image retained as confirmed; compilation and 34 relevant rule checks pass. Browser verification stays deferred.
 - [ ] Next: proceed one phase at a time through Phases 8–12, retaining the pause on payment activation until the owner approves.
 - [ ] Phase 8/production access: protect full generated-ebook reading as well as downloads behind verified payment; introductory/About the Book fragments only for unpaid access. Existing browser-local manuscripts and export caps are not full-reading protection.
 

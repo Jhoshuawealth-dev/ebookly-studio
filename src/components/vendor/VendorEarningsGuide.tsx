@@ -1,0 +1,16 @@
+import { ReceiptText } from "lucide-react";
+import { money } from "@/lib/marketplace";
+import { MARKETPLACE_COMMISSION_PERCENT } from "@/lib/product";
+import { saleBreakdown } from "@/lib/vendor";
+
+export function VendorEarningsGuide() {
+  const examples = [1000, 2500, 5000];
+  return <section aria-labelledby="vendor-earnings-guide" className="mt-8 rounded-2xl border bg-secondary/25 p-6 sm:p-8">
+    <div className="flex items-center gap-3"><ReceiptText className="size-6 shrink-0 text-primary"/><h2 id="vendor-earnings-guide" className="text-xl font-bold">Your earnings & commission guide</h2></div>
+    <p className="mt-4 max-w-3xl text-sm leading-7 text-muted-foreground">One standard rate applies to every eligible successful third-party ebook sale, regardless of your creation plan or where the book was made. There are no subscription-based commission discounts.</p>
+    <div className="mt-6 grid gap-4 sm:grid-cols-2"><article className="rounded-xl border bg-card p-5"><p className="text-3xl font-bold text-primary">{100 - MARKETPLACE_COMMISSION_PERCENT}%</p><h3 className="mt-2 font-semibold">Your share before adjustments</h3><p className="mt-3 text-sm leading-6 text-muted-foreground">The vendor portion of an eligible sale—not a guaranteed take-home amount or an available balance.</p></article><article className="rounded-xl border bg-card p-5"><p className="text-3xl font-bold text-primary">{MARKETPLACE_COMMISSION_PERCENT}%</p><h3 className="mt-2 font-semibold">Eboookly marketplace commission</h3><p className="mt-3 text-sm leading-6 text-muted-foreground">The platform portion of the eligible sale price. Free downloads generate no commission.</p></article></div>
+    <h3 className="mt-7 font-semibold">Illustrative sale breakdowns</h3>
+    <div className="mt-4 overflow-x-auto rounded-lg border"><table className="w-full min-w-80 text-left text-sm"><caption className="sr-only">Examples before processing fees, taxes, refunds or other adjustments</caption><thead className="bg-secondary/60"><tr><th className="p-3 font-medium">Book price</th><th className="p-3 font-medium">Platform fee</th><th className="p-3 font-medium">Your share</th></tr></thead><tbody>{examples.map(price => { const split = saleBreakdown(price); return <tr key={price} className="border-t bg-card"><td className="p-3">{money(split.gross)}</td><td className="p-3 text-muted-foreground">{money(split.commission)}</td><td className="p-3 font-semibold">{money(split.vendor)}</td></tr>; })}</tbody></table></div>
+    <div className="mt-5 space-y-3 text-sm leading-7 text-muted-foreground"><p>Payment processing fees, applicable taxes, refunds and chargebacks are separate adjustments. A reversed sale requires the corresponding earnings and commission to be reversed.</p><p>You do not need a creation subscription to sell independently created PDF or EPUB books. Studio-created books require applicable commercial-use rights, and all submissions need editorial approval.</p><p className="rounded-lg border bg-card px-4 py-3 font-medium">These are examples, not recorded earnings. Checkout, paid-plan activation and payouts remain paused; no money is available to withdraw from these examples.</p></div>
+  </section>;
+}
