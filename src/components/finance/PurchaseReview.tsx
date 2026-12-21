@@ -1,0 +1,18 @@
+import { Link } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
+import { LockKeyhole, ShoppingBasket } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { useCurrentUser } from "@/lib/auth";
+import { getPurchaseReview } from "@/lib/finance.functions";
+import { formatFinancialMoney } from "@/lib/finance";
+
+export function PurchaseReview({ listingId }: { listingId?: string }) {
+  const user = useCurrentUser(); const read = useServerFn(getPurchaseReview);
+  const review = useQuery({ queryKey: ["purchase-review",user?.id,listingId], enabled: !!user, retry: false, staleTime: 0,
+    queryFn: () => read({ data: listingId ? { listingId } : {} }) });
+  const totals = new Map<string,number>(); for (const book of review.data?.books ?? []) totals.set(book.currency,(totals.get(book.currency) ?? 0)+book.priceCents);
+  return <section className="site-container py-14"><p className="eyebrow">Eboookly Marketplace</p><h1 className="mt-3 text-4xl font-bold">Review your books</h1><p className="mt-4 max-w-2xl text-sm leading-7 text-muted-foreground">Readers do not need a creation subscription to buy books. Review the current published prices here; no payment is taken on this page.</p>
+    {!user ? <div className="mt-8 rounded-xl border p-7"><p>Sign in to review your basket.</p><Button asChild className="mt-5"><Link to="/signin">Reader sign in</Link></Button></div> : review.isPending ? <p className="mt-8" role="status">Checking current prices…</p> : review.isError ? <div className="mt-8" role="alert"><p>Could not review these books.</p><Button variant="outline" className="mt-4" onClick={() => void review.refetch()}>Try again</Button></div> : <div className="mt-10 grid gap-8 lg:grid-cols-[minmax(0,1fr)_340px]"><div><ul className="divide-y">{review.data.books.map(book => <li key={book.id} className="grid gap-3 py-5 sm:grid-cols-[minmax(0,1fr)_auto]"><div><Link className="font-semibold text-primary" to="/book/$slug" params={{slug:book.slug}}>{book.title}</Link><p className="mt-2 text-sm text-muted-foreground">{book.author}</p>{book.sample && <p className="mt-2 text-xs text-muted-foreground">Demonstration sample—not offered for sale.</p>}{book.ownBook && <p className="mt-2 text-xs text-muted-foreground">This is your own book.</p>}</div><p className="font-semibold">{formatFinancialMoney(book.priceCents,book.currency)}</p></li>)}</ul>{!review.data.books.length && <p className="rounded-xl border p-8">No available books to review.</p>}<Button asChild variant="outline" className="mt-6"><Link to="/cart"><ShoppingBasket/>Back to basket</Link></Button></div><aside className="h-fit rounded-xl border bg-secondary/25 p-6"><LockKeyhole className="size-6 text-primary"/><h2 className="mt-4 text-xl font-semibold">Payment unavailable</h2><p className="mt-3 text-sm leading-6 text-muted-foreground">{review.data.availability}</p><dl className="mt-5 space-y-3">{Array.from(totals).map(([currency,total]) => <div key={currency} className="flex justify-between gap-3 text-sm"><dt>{currency} book subtotal</dt><dd className="font-semibold">{formatFinancialMoney(total,currency)}</dd></div>)}</dl><p className="mt-4 text-xs leading-5 text-muted-foreground">Tax and any applicable checkout fees will be confirmed by the supported payment provider. These are book subtotals, not a final payable amount.</p><Button className="mt-5 w-full" disabled>Pay securely</Button><p className="mt-3 text-xs leading-5 text-muted-foreground">Only a verified successful purchase unlocks complete marketplace reading, downloads and a receipt. A return page or button click cannot grant ownership.</p></aside></div>}
+  </section>;
+}

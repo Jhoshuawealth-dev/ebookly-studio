@@ -1,0 +1,44 @@
+import { useState } from "react";
+import { useServerFn } from "@tanstack/react-start";
+import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { toast } from "sonner";
+import { Wallet, LockKeyhole, Receipt } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { useCurrentUser } from "@/lib/auth";
+import { formatFinancialMoney, PAYMENT_AVAILABILITY, withdrawalAllowed } from "@/lib/finance";
+import { getFinancialEntries, getVendorFinance, getWithdrawals, requestWithdrawal } from "@/lib/finance.functions";
+
+export function VendorFinance({ section }: { section: "earnings" | "orders" | "withdrawals" }) {
+  const user = useCurrentUser(); const client = useQueryClient();
+  const read = useServerFn(getVendorFinance); const entriesFn = useServerFn(getFinancialEntries); const withdrawalsFn = useServerFn(getWithdrawals); const request = useServerFn(requestWithdrawal);
+  const summary = useQuery({ queryKey: ["vendor-finance", user?.id], queryFn: () => read(), enabled: !!user, retry: false });
+  const entries = useInfiniteQuery({ queryKey: ["vendor-financial-entries", user?.id], enabled: !!user, initialPageParam: 0,
+    queryFn: ({ pageParam }) => entriesFn({ data: { offset: pageParam } }), getNextPageParam: page => page.nextOffset ?? undefined });
+  const withdrawals = useInfiniteQuery({ queryKey: ["vendor-withdrawals", user?.id], enabled: !!user && section === "withdrawals", initialPageParam: 0,
+    queryFn: ({ pageParam }) => withdrawalsFn({ data: { offset: pageParam } }), getNextPageParam: page => page.nextOffset ?? undefined });
+  const [amount, setAmount] = useState(""); const [currency, setCurrency] = useState("USD"); const [requestKey, setRequestKey] = useState<string | null>(null);
+  const mutation = useMutation({ mutationFn: request, onSuccess: () => { setAmount(""); setRequestKey(null); void client.invalidateQueries({ queryKey: ["vendor-finance"] }); void client.invalidateQueries({ queryKey: ["vendor-withdrawals"] }); toast.success("Withdrawal requested. It has not been paid yet."); }, onError: e => toast.error(e instanceof Error ? e.message : "Could not request withdrawal.") });
+  const balances = summary.data?.balances ?? []; const selected = balances.find(b => b.currency === currency);
+  const amountCents = /^\d+(\.\d{1,2})?$/.test(amount) ? Math.round(Number(amount) * 100) : 0;
+  const allowed = withdrawalAllowed(amountCents, selected?.available_balance ?? 0, summary.data?.withdrawalsEnabled === true);
+  if (summary.isPending) return <p role="status" className="py-8">Loading financial records…</p>;
+  if (summary.isError) return <div role="alert"><p>Could not load financial records.</p><Button variant="outline" onClick={() => void summary.refetch()}>Try again</Button></div>;
+  return <div className="space-y-8">
+    <div className="flex gap-3 rounded-xl border bg-secondary/30 p-5"><LockKeyhole className="size-5 shrink-0 text-primary"/><div><h2 className="font-semibold">Protected financial records</h2><p className="mt-2 text-sm leading-6 text-muted-foreground">{PAYMENT_AVAILABILITY} Balances come only from verified transactions—not current book prices or sample sales counters.</p></div></div>
+    {section !== "orders" && (balances.length ? balances.map(balance => <section key={balance.currency} className="rounded-xl border p-5"><h2 className="mb-5 font-semibold">{balance.currency} balance</h2><dl className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{[
+      ["Lifetime gross sales",balance.lifetime_gross], ["Historical platform commission",balance.lifetime_commission], ["Net balance after reversals & payouts",balance.net_balance],
+      ["Available to request",balance.available_balance], ["Pending settlement",balance.pending_balance], ["Reserved withdrawals",balance.reserved_balance],
+    ].map(([label,value]) => <div key={label}><dt className="text-xs text-muted-foreground">{label}</dt><dd className="mt-2 text-xl font-semibold">{formatFinancialMoney(Number(value),balance.currency)}</dd></div>)}</dl></section>) : <section className="rounded-xl border p-8"><Wallet className="size-7 text-primary"/><h2 className="mt-4 text-xl font-semibold">No settled sales yet</h2><p className="mt-3 text-sm leading-6 text-muted-foreground">Your real balances will appear here once supported payments are connected and sales are verified. Each currency stays separate.</p></section>)}
+    {section === "withdrawals" ? <>
+      <form className="grid max-w-xl gap-4 rounded-xl border p-6" onSubmit={e => { e.preventDefault(); if (!allowed) return; const key = requestKey ?? crypto.randomUUID(); setRequestKey(key); mutation.mutate({ data: { amountCents, currency, requestKey: key } }); }}>
+        <h2 className="text-lg font-semibold">Request a withdrawal</h2><p className="text-sm leading-6 text-muted-foreground">Requests reserve your available earnings. They are not instant transfers. Payout methods will be added with a supported provider; no bank details are collected now.</p>
+        <Label htmlFor="withdrawal-currency">Currency</Label><select id="withdrawal-currency" className="h-10 rounded-md border bg-background px-3 text-sm" disabled={!summary.data?.withdrawalsEnabled || mutation.isPending} value={currency} onChange={e => { setCurrency(e.target.value); setRequestKey(null); }}>{(balances.length ? balances.map(b => b.currency) : ["USD"]).map(c => <option key={c}>{c}</option>)}</select>
+        <Label htmlFor="withdrawal-amount">Amount</Label><Input id="withdrawal-amount" inputMode="decimal" disabled={!summary.data?.withdrawalsEnabled || mutation.isPending} value={amount} onChange={e => { setAmount(e.target.value); setRequestKey(null); }}/><Button disabled={!allowed || mutation.isPending}>{mutation.isPending ? "Requesting…" : "Request withdrawal"}</Button>
+      </form>
+      <section><h2 className="text-xl font-semibold">Withdrawal history</h2>{withdrawals.isPending ? <p role="status" className="mt-5">Loading withdrawals…</p> : withdrawals.isError ? <p role="alert" className="mt-5">Could not load withdrawals.</p> : <><ul className="mt-5 divide-y">{withdrawals.data.pages.flatMap(p => p.withdrawals).map(w => <li key={w.id} className="grid gap-2 py-5 sm:grid-cols-[minmax(0,1fr)_auto]"><div><p className="font-medium">{formatFinancialMoney(w.amount_cents,w.currency)} · {w.status}</p><p className="mt-2 text-xs text-muted-foreground">{new Date(w.created_at).toLocaleDateString()} · {w.note}</p></div></li>)}</ul>{!withdrawals.data.pages.some(p => p.withdrawals.length) && <p className="mt-5 text-sm text-muted-foreground">No withdrawal requests.</p>}{withdrawals.hasNextPage && <Button variant="outline" disabled={withdrawals.isFetchingNextPage} onClick={() => void withdrawals.fetchNextPage()}>Load older withdrawals</Button>}</>}</section>
+    </> : <section><h2 className="flex items-center gap-2 text-xl font-semibold"><Receipt className="size-5 text-primary"/>{section === "orders" ? "Verified sales & reversals" : "Financial history"}</h2>{entries.isPending ? <p role="status" className="mt-5">Loading transactions…</p> : entries.isError ? <p role="alert" className="mt-5">Could not load transactions.</p> : <><ul className="mt-4 divide-y">{entries.data.pages.flatMap(p => p.entries).map(entry => <li key={entry.id} className="grid gap-3 py-5 sm:grid-cols-[minmax(0,1fr)_auto]"><div className="min-w-0"><p className="font-medium">{entry.item?.title ?? "Vendor payout"} · {entry.kind}</p><p className="mt-2 text-xs text-muted-foreground">{new Date(entry.created_at).toLocaleDateString()} · {entry.item?.order_id ? `Order ${entry.item.order_id.slice(0,8)}` : "Payout record"}</p><p className="mt-2 text-xs text-muted-foreground">Gross {formatFinancialMoney(entry.gross_cents,entry.currency)} · Commission {formatFinancialMoney(entry.commission_cents,entry.currency)}</p></div><p className="font-semibold">{formatFinancialMoney(entry.vendor_cents,entry.currency)}</p></li>)}</ul>{!entries.data.pages.some(p => p.entries.length) && <p className="mt-5 text-sm text-muted-foreground">No verified transactions yet.</p>}{entries.hasNextPage && <Button variant="outline" disabled={entries.isFetchingNextPage} onClick={() => void entries.fetchNextPage()}>Load older transactions</Button>}</>}</section>}
+    <p className="text-xs leading-6 text-muted-foreground">Refunds and chargebacks reverse the original commission and vendor earnings. A negative balance is shown honestly and cannot be withdrawn. Provider fees and taxes will follow the supported payment agreement; no payout promises are made.</p>
+  </div>;
+}

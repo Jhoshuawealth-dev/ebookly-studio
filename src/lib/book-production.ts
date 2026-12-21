@@ -1,5 +1,6 @@
 import MarkdownIt from "markdown-it";
 import type { BookFormat, Chapter, CoverDesign, Project } from "./store";
+import { introductoryFragment, isIntroductorySection } from "./ebook-access";
 
 export const defaultFormat: BookFormat = { font: "serif", size: 12, lineHeight: 1.6, pageSize: "A4", numbering: true, contents: true, pageNumbers: true };
 export const defaultCover: CoverDesign = { template: "editorial", palette: "violet", font: "serif", genre: "Non-fiction" };
@@ -10,11 +11,14 @@ export const PREVIEW_WORD_LIMIT = 600;
 export function plainText(body: string) { return markdown.render(body).replace(/<[^>]*>/g, " ").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/\s+/g, " ").trim(); }
 export function wordCount(body: string) { const text = plainText(body); return text ? text.split(/\s+/).length : 0; }
 export function previewProject(project: Project): Project {
-  const first = project.chapters.find(c => wordCount(c.body) > 0);
-  const tokens = Array.from((first?.body ?? "").matchAll(/\S+/g));
-  const last = tokens[PREVIEW_WORD_LIMIT - 1];
-  const body = tokens.length > PREVIEW_WORD_LIMIT && last ? first?.body.slice(0, (last.index ?? 0) + last[0].length) ?? "" : first?.body ?? "";
-  return { ...project, chapters: first ? [{ ...first, body }] : [] };
+  let remaining = PREVIEW_WORD_LIMIT;
+  const chapters = project.chapters.flatMap((chapter, index) => {
+    if (!isIntroductorySection(chapter.title, index) || !chapter.body.trim() || remaining <= 0) return [];
+    const body = introductoryFragment(chapter.body, remaining);
+    remaining -= body.match(/\S+/g)?.length ?? 0;
+    return [{ ...chapter, body, revisions: [] }];
+  });
+  return { ...project, chapters };
 }
 export function moveChapter(chapters: Chapter[], id: string, direction: number) {
   const next = [...chapters]; const index = next.findIndex(c => c.id === id); const a = next[index]; const b = next[index + direction];

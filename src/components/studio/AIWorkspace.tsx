@@ -51,7 +51,7 @@ export function AIWorkspace({ project, onManuscript }: { project: Project; onMan
       if (result.error) { setError(result.error); return; }
       if (operation === "outline") updateProject(project.id, { status: "Outlining" });
       if (operation === "chapter") updateProject(project.id, { status: "Drafting" });
-      toast.success(operation === "chapter" ? "Chapter draft saved" : "AI results saved");
+      toast.success(operation === "chapter" ? "Chapter saved securely; unpaid access is introductory preview only" : "AI results saved");
     } catch (e) { setError(e instanceof Error ? e.message : "Writing could not finish. Your work is unchanged."); }
     finally { setPending(null); void client.invalidateQueries({ queryKey: ["billing", user.id] }); }
   }
@@ -94,6 +94,7 @@ export function AIWorkspace({ project, onManuscript }: { project: Project; onMan
       <span className="flex items-center gap-2 text-sm text-muted-foreground"><FileText className="size-4" /> {approved ? "Outline approved" : "Author approval pending"}</span>
     </div>
     {user && <div className="mb-5"><AIUsage/></div>}
+    <div className="mb-6 rounded-lg border bg-secondary/30 p-4 text-sm leading-6"><p>Complete generated chapters are saved privately. Unpaid access includes only Introduction/About the Book fragments, up to 600 words combined. A verified active paid creation plan unlocks the complete book; marketplace purchases are separate.</p><Button asChild variant="link" size="sm" className="px-0"><Link to="/account/subscription">View creation plans</Link></Button></div>
     {!user && <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-y bg-secondary/40 px-4 py-3">
       <p className="text-sm">Sign in to create with AI. Your browser manuscripts stay here.</p><Button asChild size="sm"><Link to="/signin">Sign in</Link></Button>
     </div>}
@@ -168,9 +169,10 @@ export function AIWorkspace({ project, onManuscript }: { project: Project; onMan
               <div className="mt-3 grid gap-3 sm:pl-8">
                 <Textarea aria-label={`Outline chapter ${index + 1} description`} maxLength={2000} value={item.description} disabled={busy} onChange={e => editOutline(item.id, { description: e.target.value })} />
                 <Textarea aria-label={`Outline chapter ${index + 1} sections`} value={item.sections.join("\n")} disabled={busy} onChange={e => editOutline(item.id, { sections: e.target.value.split("\n").slice(0, 12).map(s => s.slice(0, 300)) })} className="min-h-20 text-sm" />
-                <div className="flex flex-wrap gap-2"><Button size="sm" variant="outline" disabled={!user || busy || !approved} onClick={() => void run("chapter", item.id)}><Sparkles /> {output?.body ? "New chapter draft" : "Generate chapter"}</Button>
-                  {output?.body && <Button size="sm" disabled={busy || !approved} onClick={() => useChapter(item.id)}><FileText /> Use saved draft</Button>}
+                <div className="flex flex-wrap gap-2"><Button size="sm" variant="outline" disabled={!user || busy || !approved} onClick={() => void run("chapter", item.id)}><Sparkles /> {output ? "New chapter draft" : "Generate chapter"}</Button>
+                  {output?.body && <Button size="sm" disabled={busy || !approved} onClick={() => useChapter(item.id)}><FileText /> {output.locked ? "Use preview fragment" : "Use saved draft"}</Button>}
                 </div>
+                {output?.locked && <p className="rounded-md border bg-secondary/30 p-3 text-sm">Complete chapter saved privately. <Link to="/account/subscription" className="font-medium text-primary underline">Paid access required for full reading and download.</Link></p>}
                 {output?.body && <details><summary className="cursor-pointer text-sm font-medium text-primary">Saved chapter draft</summary><div className="mt-3 max-h-96 overflow-auto whitespace-pre-wrap break-words border-y py-4 text-sm leading-7">{output.body}</div>{output.warnings.map((warning, i) => <p key={i} className="mt-2 text-xs text-muted-foreground">{warning}</p>)}</details>}
               </div>
             </li>;

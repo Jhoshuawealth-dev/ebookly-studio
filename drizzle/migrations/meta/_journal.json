@@ -78,6 +78,13 @@
       "when": 1797728048073,
       "tag": "0010_phase8_finance_and_book_delivery",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1797811532289,
+      "tag": "0011_phase8_private_edits_and_payout_safeguards",
+      "breakpoints": true
     }
   ]
 }

@@ -31,7 +31,7 @@ export const outputSchema = z.object({
 });
 export type AIOutput = z.infer<typeof outputSchema>;
 export const sourceSchema = z.object({ title: z.string(), url: z.string().url() });
-export const savedOutputSchema = outputSchema.extend({ sources: z.array(sourceSchema), original: z.string().optional() });
+export const savedOutputSchema = outputSchema.extend({ sources: z.array(sourceSchema), original: z.string().optional(), locked: z.boolean().optional() });
 export type SavedOutput = z.infer<typeof savedOutputSchema>;
 export type AIDraft = {
   id: string; brief: BookBrief; outline: OutlineItem[]; approved: boolean;

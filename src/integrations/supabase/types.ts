@@ -720,6 +720,43 @@ export type Database = {
           },
         ]
       }
+      studio_edit_outputs: {
+        Row: {
+          draft_id: string
+          output: NonNullable<Json>
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          draft_id: string
+          output: NonNullable<Json>
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          draft_id?: string
+          output?: NonNullable<Json>
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "studio_edit_outputs_draft_id_fkey"
+            columns: ["draft_id"]
+            isOneToOne: true
+            referencedRelation: "studio_ai_drafts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "studio_edit_outputs_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       subscription_plans: {
         Row: {
           export_rights: string
@@ -1227,9 +1264,22 @@ export type Database = {
         }
         Returns: number
       }
+      restrict_studio_results: {
+        Args: { _outline: Json; _results: Json }
+        Returns: Json
+      }
       save_private_ai_chapter: {
         Args: {
           _chapter_id: string
+          _draft_id: string
+          _output: Json
+          _request_id: string
+          _user_id: string
+        }
+        Returns: undefined
+      }
+      save_private_ai_edit: {
+        Args: {
           _draft_id: string
           _output: Json
           _request_id: string

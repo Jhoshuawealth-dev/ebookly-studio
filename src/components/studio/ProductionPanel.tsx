@@ -7,7 +7,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
-import { defaultFormat, deliverFile, filename, markdown, qualityReport } from "@/lib/book-production";
+import { defaultFormat, deliverFile, filename, markdown, qualityReport, previewProject } from "@/lib/book-production";
 import { updateProject, type BookFormat, type Project } from "@/lib/store";
 import { useBillingAccount } from "@/lib/billing-query";
 import { useCurrentUser } from "@/lib/auth";
@@ -16,6 +16,7 @@ export function ProductionPanel({ project }: { project: Project }) {
   const format = project.format ?? defaultFormat; const [preview, setPreview] = useState(false); const [check, setCheck] = useState(false);
   const [busy, setBusy] = useState(""); const [prepared, setPrepared] = useState<{ blob: Blob; extension: string; source: number; mode: "preview" | "full"; owner: string } | null>(null);
   const user = useCurrentUser(); const billing = useBillingAccount(); const fullExports = billing.data?.account.fullExports === true;
+  const readingProject = fullExports ? project : previewProject(project);
   const patch = (value: Partial<BookFormat>) => updateProject(project.id, { format: { ...format, ...value } });
   const report = qualityReport(project); const validPrepared = prepared?.source === project.updatedAt && (prepared.mode === "preview" || prepared.owner === user?.id) ? prepared : null;
   async function prepare(extension: "pdf" | "epub", mode: "preview" | "full" = "preview") { setBusy(`${extension}-${mode}`); setPrepared(null); try { const exports = await import("@/lib/book-export"); const blob = extension === "pdf" ? await exports.exportPDF(project, mode) : await exports.exportEPUB(project, mode); setPrepared({ blob, extension, source: project.updatedAt, mode, owner: user?.id ?? "" }); toast.success(`${extension.toUpperCase()} ${mode === "preview" ? "preview" : "book"} ready`); } catch (error) { toast.error(error instanceof Error ? error.message : "Could not prepare the book."); } finally { setBusy(""); } }
@@ -35,7 +36,7 @@ export function ProductionPanel({ project }: { project: Project }) {
     </section>
     <section className="space-y-3 border-t pt-4"><h3 className="flex items-center gap-2 font-semibold"><FileCheck2 className="size-4" /> Production</h3>
       <div className="grid grid-cols-2 gap-2"><Button variant="outline" size="sm" onClick={() => setPreview(true)}><Eye /> Preview</Button><Button variant="outline" size="sm" onClick={() => setCheck(true)}><FileCheck2 /> Quality</Button></div>
-      <p className="text-xs text-muted-foreground">Free preview: first chapter, up to 600 words. Complete exports require a verified active paid subscription.</p>
+      <p className="text-xs text-muted-foreground">Free preview: Introduction/About the Book, up to 600 words combined. Complete generated-book reading and exports require a verified active paid creation plan.</p>
       <div className="grid grid-cols-2 gap-2">{(["pdf", "epub"] as const).map(extension => <Button key={extension} variant="secondary" size="sm" disabled={!!busy} onClick={() => void prepare(extension)}>{busy === `${extension}-preview` ? <Loader2 className="animate-spin" /> : <Download />} {extension.toUpperCase()} preview</Button>)}</div>
       {fullExports && <div className="grid grid-cols-2 gap-2">{(["pdf", "epub"] as const).map(extension => <Button key={extension} size="sm" disabled={!!busy} onClick={() => void prepare(extension, "full")}>{busy === `${extension}-full` ? <Loader2 className="animate-spin"/> : <Download/>}Full {extension.toUpperCase()}</Button>)}</div>}
       {validPrepared && <Button className="w-full" size="sm" onClick={async () => { try { if (validPrepared.mode === "full") { const { authorizeFullExport } = await import("@/lib/billing.functions"); await authorizeFullExport(); } const name = filename(project.title, validPrepared.extension); await deliverFile(validPrepared.blob, validPrepared.mode === "preview" ? name : name.replace(`-preview.${validPrepared.extension}`, `.${validPrepared.extension}`)); } catch (error) { setPrepared(null); toast.error(error instanceof Error ? error.message : "Could not verify export access."); } }}><Download /> Download {validPrepared.extension.toUpperCase()} {validPrepared.mode === "preview" ? "preview" : "book"}</Button>}

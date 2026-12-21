@@ -5,7 +5,7 @@ import type { Project } from "@/lib/store";
 const project: Project = { id: "book", title: "My book", subtitle: "", topic: "Gardening", audience: "Beginners", tone: "Friendly", length: "Short", coverHue: 120, status: "Drafting", updatedAt: 1, chapters: [{ id: "a", title: "Introduction", body: "An existing manuscript." }, { id: "b", title: "Next chapter", body: "Keep this chapter." }] };
 describe("Ebook production", () => {
   it("caps Free export previews at 600 words", () => {
-    const long = { ...project, chapters: [{ id: "a", title: "Long chapter", body: Array.from({ length: 800 }, (_, i) => `word${i}`).join(" ") }] };
+    const long = { ...project, chapters: [{ id: "a", title: "Introduction", body: Array.from({ length: 800 }, (_, i) => `word${i}`).join(" ") }] };
     expect(wordCount(previewProject(long).chapters[0]?.body ?? "")).toBe(600);
     expect(previewProject(long).chapters[0]?.body).not.toContain("word600");
   });
