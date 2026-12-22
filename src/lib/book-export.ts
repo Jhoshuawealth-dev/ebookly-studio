@@ -56,7 +56,7 @@ export async function exportPDF(original: Project, mode: "preview" | "full" = "p
     y -= lineHeight * 1.5;
   }
   drawRuns([{ text: project.title, font: bold }], 24); drawRuns([{ text: project.subtitle, font: regular }]); drawRuns([{ text: project.author ?? "", font: regular }]);
-  drawRuns([{ text: project.copyright ?? "", font: regular }]); if (mode === "preview") drawRuns([{ text: "PREVIEW — First chapter, up to 600 words. Not the complete ebook.", font: italic }]);
+  drawRuns([{ text: project.copyright ?? "", font: regular }]); if (mode === "preview") drawRuns([{ text: "PREVIEW — Introduction/About the Book, up to 600 words combined. Not the complete ebook.", font: italic }]);
   if (format.contents) { drawRuns([{ text: "Contents", font: bold }], 18); project.chapters.forEach((c, index) => drawRuns([{ text: `${format.numbering ? `${index + 1}. ` : ""}${c.title}`, font: regular }])); }
   function runs(node: Node, font: PDFFont = regular): { text: string; font: PDFFont }[] {
     if (node.nodeType === Node.TEXT_NODE) return [{ text: node.textContent ?? "", font }];
@@ -92,7 +92,7 @@ export async function exportEPUB(original: Project, mode: "preview" | "full" = "
   const document = (title: string, content: string) => `<?xml version="1.0" encoding="utf-8"?><html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="${lang}" xml:lang="${lang}"><head><title>${xml(title)}</title><link rel="stylesheet" type="text/css" href="style.css"/></head><body>${content}</body></html>`;
   zip.file("OEBPS/style.css", `body{font-family:${format.font === "serif" ? "Georgia,serif" : "Arial,sans-serif"};font-size:${format.size}pt;line-height:${format.lineHeight};margin:5%;}h1,h2,h3{line-height:1.25;}img{max-width:100%;height:auto;}blockquote{border-left:2px solid currentColor;padding-left:1em;} .caption{font-style:italic;} .preview{border-top:1px solid currentColor;padding-top:1em;}`);
   zip.file("OEBPS/cover.xhtml", document(project.title, `<img src="cover.png" alt="${xml(project.title)} cover"/>`));
-  zip.file("OEBPS/title.xhtml", document(project.title, `<h1>${xml(project.title)}</h1><p>${xml(project.subtitle)}</p><p>${xml(project.author ?? "")}</p><p>${xml(project.copyright ?? "")}</p>${mode === "preview" ? '<p class="preview">PREVIEW — First chapter, up to 600 words. Not the complete ebook.</p>' : ""}`));
+  zip.file("OEBPS/title.xhtml", document(project.title, `<h1>${xml(project.title)}</h1><p>${xml(project.subtitle)}</p><p>${xml(project.author ?? "")}</p><p>${xml(project.copyright ?? "")}</p>${mode === "preview" ? '<p class="preview">PREVIEW — Introduction/About the Book, up to 600 words combined. Not the complete ebook.</p>' : ""}`));
   let images = 0; let imageManifest = "";
   const items: { id: string; title: string; file: string }[] = [];
   for (const [index, chapter] of project.chapters.entries()) {

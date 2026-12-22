@@ -36,6 +36,7 @@ export function ReaderLibrary() {
       <p className="eyebrow">Eboookly reader</p>
       <h1 className="text-4xl font-bold">Your reading library</h1>
       <p className="mt-3 text-sm text-muted-foreground">The books you own, the books you saved and the receipts behind them.</p>
+      <Button asChild variant="outline" size="sm" className="mt-5"><Link to="/library/orders"><Receipt/>Orders & receipts</Link></Button>
 
       <nav className="mt-8 flex flex-wrap gap-2" aria-label="Library sections">
         <Button variant={tab === "library" ? "secondary" : "ghost"} size="sm" onClick={() => setTab("library")}>
@@ -75,9 +76,7 @@ export function ReaderLibrary() {
                     <p className="mt-1 text-xs text-muted-foreground">{money(entry.listing.priceCents)}</p>
                   </div>
                   <div className="flex flex-wrap items-center gap-2">
-                    <Button variant="outline" size="sm" disabled title="The downloadable file is attached when checkout is connected">
-                      <Download />Download
-                    </Button>
+                    <Button asChild variant="outline" size="sm"><Link to="/library/read/$listingId" params={{listingId:entry.listing.id}}><BookOpen />Read & download</Link></Button>
                     {receipt ? (
                       <Button asChild variant="ghost" size="sm">
                         <a href={receipt} target="_blank" rel="noopener noreferrer"><Receipt />Receipt</a>

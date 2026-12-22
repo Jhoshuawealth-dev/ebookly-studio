@@ -125,6 +125,7 @@ export const getLibrary = createServerFn({ method: "POST" })
       .from("library_entries")
       .select(`acquired_at, source, receipt_url, listing:marketplace_listings(${LISTING_SELECT})`)
       .eq("user_id", context.userId)
+      .is("revoked_at", null)
       .order("acquired_at", { ascending: false });
     if (error) throw new Error("Could not load your reading library.");
     const entries = (data ?? [])

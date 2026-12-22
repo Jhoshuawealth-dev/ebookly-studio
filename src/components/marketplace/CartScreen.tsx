@@ -88,9 +88,7 @@ export function CartScreen() {
             <p className="text-xs leading-5 text-muted-foreground">
               Checkout opens when payments are connected. Prices, taxes and the final total are shown then.
             </p>
-            <Button className="w-full" disabled>
-              <ShoppingBasket />Checkout
-            </Button>
+            <Button asChild className="w-full"><Link to="/checkout"><ShoppingBasket />Review books</Link></Button>
             <Button variant="ghost" size="sm" className="w-full" disabled={actions.emptyBasket.isPending} onClick={() => actions.emptyBasket.mutate()}>
               Empty basket
             </Button>

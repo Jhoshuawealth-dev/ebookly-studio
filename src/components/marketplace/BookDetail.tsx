@@ -82,9 +82,7 @@ export function BookDetail({ slug }: { slug: string }) {
           </dl>
           <p className="mt-7 text-3xl font-bold">{money(book.priceCents)}</p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Button disabled title="Checkout opens when payments are connected">
-              <ShoppingBasket />Buy now
-            </Button>
+            <Button asChild><Link to="/checkout" search={{book:book.id}}><ShoppingBasket />Review purchase</Link></Button>
             <Button
               variant={inBasket ? "secondary" : "outline"}
               disabled={actions.addToBasket.isPending || actions.removeFromBasket.isPending}

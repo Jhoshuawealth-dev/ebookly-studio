@@ -53,6 +53,7 @@ import { Route as LegalRefundsRouteImport } from './routes/legal_.refunds'
 import { Route as LegalSubscriptionBillingRouteImport } from './routes/legal_.subscription-billing'
 import { Route as LegalTermsRouteImport } from './routes/legal_.terms'
 import { Route as LegalVendorAgreementRouteImport } from './routes/legal_.vendor-agreement'
+import { Route as LibraryOrdersRouteImport } from './routes/library_.orders'
 import { Route as MarketingAccountsRouteImport } from './routes/marketing_.accounts'
 import { Route as MarketingArticlesRouteImport } from './routes/marketing_.articles'
 import { Route as MarketingCalendarRouteImport } from './routes/marketing_.calendar'
@@ -77,6 +78,7 @@ import { Route as VendorSigninRouteImport } from './routes/vendor_.signin'
 import { Route as VendorSignupRouteImport } from './routes/vendor_.signup'
 import { Route as VendorStorefrontRouteImport } from './routes/vendor_.storefront'
 import { Route as VendorWithdrawalsRouteImport } from './routes/vendor_.withdrawals'
+import { Route as LibraryReadListingIdRouteImport } from './routes/library_.read.$listingId'
 import { Route as MarketplaceCategorySlugRouteImport } from './routes/marketplace_.category.$slug'
 import { Route as StudioEditorIdRouteImport } from './routes/studio_.editor.$id'
 import { Route as VendorBooksNewRouteImport } from './routes/vendor_.books_.new'
@@ -302,6 +304,11 @@ const LegalVendorAgreementRoute = LegalVendorAgreementRouteImport.update({
   path: '/legal/vendor-agreement',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LibraryOrdersRoute = LibraryOrdersRouteImport.update({
+  id: '/library_/orders',
+  path: '/library/orders',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MarketingAccountsRoute = MarketingAccountsRouteImport.update({
   id: '/marketing_/accounts',
   path: '/marketing/accounts',
@@ -422,6 +429,11 @@ const VendorWithdrawalsRoute = VendorWithdrawalsRouteImport.update({
   path: '/vendor/withdrawals',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LibraryReadListingIdRoute = LibraryReadListingIdRouteImport.update({
+  id: '/library_/read/$listingId',
+  path: '/library/read/$listingId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MarketplaceCategorySlugRoute = MarketplaceCategorySlugRouteImport.update({
   id: '/marketplace_/category/$slug',
   path: '/marketplace/category/$slug',
@@ -483,6 +495,7 @@ export interface FileRoutesByFullPath {
   '/legal/subscription-billing': typeof LegalSubscriptionBillingRoute
   '/legal/terms': typeof LegalTermsRoute
   '/legal/vendor-agreement': typeof LegalVendorAgreementRoute
+  '/library/orders': typeof LibraryOrdersRoute
   '/marketing/accounts': typeof MarketingAccountsRoute
   '/marketing/articles': typeof MarketingArticlesRoute
   '/marketing/calendar': typeof MarketingCalendarRoute
@@ -507,6 +520,7 @@ export interface FileRoutesByFullPath {
   '/vendor/signup': typeof VendorSignupRoute
   '/vendor/storefront': typeof VendorStorefrontRoute
   '/vendor/withdrawals': typeof VendorWithdrawalsRoute
+  '/library/read/$listingId': typeof LibraryReadListingIdRoute
   '/marketplace/category/$slug': typeof MarketplaceCategorySlugRoute
   '/studio/editor/$id': typeof StudioEditorIdRoute
   '/vendor/books/new': typeof VendorBooksNewRoute
@@ -556,6 +570,7 @@ export interface FileRoutesByTo {
   '/legal/subscription-billing': typeof LegalSubscriptionBillingRoute
   '/legal/terms': typeof LegalTermsRoute
   '/legal/vendor-agreement': typeof LegalVendorAgreementRoute
+  '/library/orders': typeof LibraryOrdersRoute
   '/marketing/accounts': typeof MarketingAccountsRoute
   '/marketing/articles': typeof MarketingArticlesRoute
   '/marketing/calendar': typeof MarketingCalendarRoute
@@ -580,6 +595,7 @@ export interface FileRoutesByTo {
   '/vendor/signup': typeof VendorSignupRoute
   '/vendor/storefront': typeof VendorStorefrontRoute
   '/vendor/withdrawals': typeof VendorWithdrawalsRoute
+  '/library/read/$listingId': typeof LibraryReadListingIdRoute
   '/marketplace/category/$slug': typeof MarketplaceCategorySlugRoute
   '/studio/editor/$id': typeof StudioEditorIdRoute
   '/vendor/books/new': typeof VendorBooksNewRoute
@@ -630,6 +646,7 @@ export interface FileRoutesById {
   '/legal_/subscription-billing': typeof LegalSubscriptionBillingRoute
   '/legal_/terms': typeof LegalTermsRoute
   '/legal_/vendor-agreement': typeof LegalVendorAgreementRoute
+  '/library_/orders': typeof LibraryOrdersRoute
   '/marketing_/accounts': typeof MarketingAccountsRoute
   '/marketing_/articles': typeof MarketingArticlesRoute
   '/marketing_/calendar': typeof MarketingCalendarRoute
@@ -654,6 +671,7 @@ export interface FileRoutesById {
   '/vendor_/signup': typeof VendorSignupRoute
   '/vendor_/storefront': typeof VendorStorefrontRoute
   '/vendor_/withdrawals': typeof VendorWithdrawalsRoute
+  '/library_/read/$listingId': typeof LibraryReadListingIdRoute
   '/marketplace_/category/$slug': typeof MarketplaceCategorySlugRoute
   '/studio_/editor/$id': typeof StudioEditorIdRoute
   '/vendor_/books_/new': typeof VendorBooksNewRoute
@@ -705,6 +723,7 @@ export interface FileRouteTypes {
     | '/legal/subscription-billing'
     | '/legal/terms'
     | '/legal/vendor-agreement'
+    | '/library/orders'
     | '/marketing/accounts'
     | '/marketing/articles'
     | '/marketing/calendar'
@@ -729,6 +748,7 @@ export interface FileRouteTypes {
     | '/vendor/signup'
     | '/vendor/storefront'
     | '/vendor/withdrawals'
+    | '/library/read/$listingId'
     | '/marketplace/category/$slug'
     | '/studio/editor/$id'
     | '/vendor/books/new'
@@ -778,6 +798,7 @@ export interface FileRouteTypes {
     | '/legal/subscription-billing'
     | '/legal/terms'
     | '/legal/vendor-agreement'
+    | '/library/orders'
     | '/marketing/accounts'
     | '/marketing/articles'
     | '/marketing/calendar'
@@ -802,6 +823,7 @@ export interface FileRouteTypes {
     | '/vendor/signup'
     | '/vendor/storefront'
     | '/vendor/withdrawals'
+    | '/library/read/$listingId'
     | '/marketplace/category/$slug'
     | '/studio/editor/$id'
     | '/vendor/books/new'
@@ -851,6 +873,7 @@ export interface FileRouteTypes {
     | '/legal_/subscription-billing'
     | '/legal_/terms'
     | '/legal_/vendor-agreement'
+    | '/library_/orders'
     | '/marketing_/accounts'
     | '/marketing_/articles'
     | '/marketing_/calendar'
@@ -875,6 +898,7 @@ export interface FileRouteTypes {
     | '/vendor_/signup'
     | '/vendor_/storefront'
     | '/vendor_/withdrawals'
+    | '/library_/read/$listingId'
     | '/marketplace_/category/$slug'
     | '/studio_/editor/$id'
     | '/vendor_/books_/new'
@@ -925,6 +949,7 @@ export interface RootRouteChildren {
   LegalSubscriptionBillingRoute: typeof LegalSubscriptionBillingRoute
   LegalTermsRoute: typeof LegalTermsRoute
   LegalVendorAgreementRoute: typeof LegalVendorAgreementRoute
+  LibraryOrdersRoute: typeof LibraryOrdersRoute
   MarketingAccountsRoute: typeof MarketingAccountsRoute
   MarketingArticlesRoute: typeof MarketingArticlesRoute
   MarketingCalendarRoute: typeof MarketingCalendarRoute
@@ -949,6 +974,7 @@ export interface RootRouteChildren {
   VendorSignupRoute: typeof VendorSignupRoute
   VendorStorefrontRoute: typeof VendorStorefrontRoute
   VendorWithdrawalsRoute: typeof VendorWithdrawalsRoute
+  LibraryReadListingIdRoute: typeof LibraryReadListingIdRoute
   MarketplaceCategorySlugRoute: typeof MarketplaceCategorySlugRoute
   StudioEditorIdRoute: typeof StudioEditorIdRoute
   VendorBooksNewRoute: typeof VendorBooksNewRoute
@@ -1264,6 +1290,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LegalVendorAgreementRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/library_/orders': {
+      id: '/library_/orders'
+      path: '/library/orders'
+      fullPath: '/library/orders'
+      preLoaderRoute: typeof LibraryOrdersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/marketing_/accounts': {
       id: '/marketing_/accounts'
       path: '/marketing/accounts'
@@ -1432,6 +1465,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VendorWithdrawalsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/library_/read/$listingId': {
+      id: '/library_/read/$listingId'
+      path: '/library/read/$listingId'
+      fullPath: '/library/read/$listingId'
+      preLoaderRoute: typeof LibraryReadListingIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/marketplace_/category/$slug': {
       id: '/marketplace_/category/$slug'
       path: '/marketplace/category/$slug'
@@ -1501,6 +1541,7 @@ const rootRouteChildren: RootRouteChildren = {
   LegalSubscriptionBillingRoute: LegalSubscriptionBillingRoute,
   LegalTermsRoute: LegalTermsRoute,
   LegalVendorAgreementRoute: LegalVendorAgreementRoute,
+  LibraryOrdersRoute: LibraryOrdersRoute,
   MarketingAccountsRoute: MarketingAccountsRoute,
   MarketingArticlesRoute: MarketingArticlesRoute,
   MarketingCalendarRoute: MarketingCalendarRoute,
@@ -1525,6 +1566,7 @@ const rootRouteChildren: RootRouteChildren = {
   VendorSignupRoute: VendorSignupRoute,
   VendorStorefrontRoute: VendorStorefrontRoute,
   VendorWithdrawalsRoute: VendorWithdrawalsRoute,
+  LibraryReadListingIdRoute: LibraryReadListingIdRoute,
   MarketplaceCategorySlugRoute: MarketplaceCategorySlugRoute,
   StudioEditorIdRoute: StudioEditorIdRoute,
   VendorBooksNewRoute: VendorBooksNewRoute,
